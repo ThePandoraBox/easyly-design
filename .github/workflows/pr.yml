@@ -1,0 +1,147 @@
+name: pr
+
+# Pull-request checks: build, interaction and accessibility tests, screenshots, the test-kinds count and the canary.
+# The job preview deploys the built Storybook; it needs the repository secret CLOUDFLARE_API_TOKEN.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+env:
+  VITEST_MAX_THREADS: 2
+  VITEST_MAX_FORKS: 2
+  VITEST_MIN_THREADS: 1
+  VITEST_MIN_FORKS: 1
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Actions are pinned by full commit id.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The pnpm version is the one package.json pins; corepack reads it.
+      - run: corepack enable
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      # The one tool that needs a browser binary is playwright; the install scripts of no other package run.
+      - name: Browser for playwright
+        run: pnpm exec playwright install --with-deps chromium
+
+      # Fonts for Devanagari and Gurmukhi (SIL OFL-1.1), installed on the runner only; screenshots are made on this runner.
+      - name: Fonts
+        run: |
+          sudo apt-get install -y fonts-noto-core
+          fc-list :lang=hi family | sort -u
+          fc-list :lang=pa family | sort -u
+          grep -m3 -i -E '^(License|Copyright)' /usr/share/doc/fonts-noto-core/copyright
+
+      - name: Build
+        run: pnpm run build
+
+      - name: Interaction and accessibility tests
+        run: pnpm run test
+
+      - name: Screenshots
+        run: pnpm run screenshots
+
+      - name: story-kinds
+        run: pnpm run kinds
+
+      # A run that fails because a snapshot is new or changed leaves the drawn files here; the builder commits them.
+      - name: Drawn screenshots
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: drawn-screenshots
+          path: |
+            snapshots/
+            test-results/
+          if-no-files-found: ignore
+
+  kinds-canary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: corepack enable
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Browser for playwright
+        run: pnpm exec playwright install --with-deps chromium
+      - name: Fonts
+        run: sudo apt-get install -y fonts-noto-core
+      - name: Canary
+        run: pnpm run canary
+
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pull-requests: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+      HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+      PR_NUMBER: ${{ github.event.pull_request.number }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - run: corepack enable
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: Install
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Build
+        run: pnpm run build
+
+      - name: Secret present
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "The repository secret CLOUDFLARE_API_TOKEN is not set; the preview cannot be made."
+            exit 1
+          fi
+
+      # The preview is public and carries noindex; its data is made up. Workers static assets serve the built Storybook.
+      - name: Deploy
+        run: |
+          printf '/*\n  X-Robots-Tag: noindex\n' > storybook-static/_headers
+          printf '{\n  "assets": { "directory": "../storybook-static" }\n}\n' > .github/preview.jsonc
+          npx --yes wrangler@4.174.0 deploy -c .github/preview.jsonc --name "easyly-design-pr-$PR_NUMBER" --compatibility-date "$(date -u +%F)" 2>&1 | tee deploy.log
+          URL=$(grep -o 'https://[^ ]*\.workers\.dev' deploy.log | head -1)
+          test -n "$URL"
+          echo "PREVIEW_URL=$URL" >> "$GITHUB_ENV"
+
+      # One comment per pull request: the earlier ones that start with the marker are deleted, then the one for this head is posted.
+      - name: Comment
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate --jq '.[]|select(.body|startswith("preview-of: "))|.id' | while read -r id; do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/comments/$id"
+          done
+          gh pr comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body "preview-of: $HEAD_SHA $PREVIEW_URL"

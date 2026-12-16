@@ -1,0 +1,36 @@
+# AGENTS.md
+
+Guidance for an agent or a person working in easyly-design: Easyly's design library, Storybook 11 with web components (Lit), and the mandi sample kit as its first content.
+
+## Layout
+
+- `src/screens/<id>.stories.ts` is one story file per kit screen: `title: 'Screens/<id>'`, one export `Default`, a `play` function with `expect`.
+- `src/parts/` holds the Lit parts. A part takes every string as an argument and imports no fixture.
+- `src/fixtures/data.sample.ts` is the one fixture: made-up data, figures fixed in it, a `provenance:` line in its first lines.
+- `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it).
+- `.storybook/preview.ts` switches the accessibility test to `error` for every story. A story file never changes it.
+- `snapshots/` holds the committed screenshots `<storyId>__<view>.png`, view `desktop`, `phone` or `print`. They are made on the CI runner only.
+- `scripts/` holds `shots.ts` (the screenshots), `kinds.mjs` (the test-kinds count) and `canary.mjs` (the breakage proof).
+- `.github/workflows/pr.yml` is the pull-request check. The commands below are the ones it runs.
+
+## Commands
+
+Run from the repository root, in this order:
+
+- Install: `pnpm install --frozen-lockfile --ignore-scripts`, then once `pnpm exec playwright install chromium` for the browser
+- Build: `pnpm run build`
+- Test (interaction and accessibility, every story): `pnpm run test`
+- Screenshots (compare with `snapshots/`, after the build): `pnpm run screenshots`
+- Kinds (every story has all three kinds of test, after the build): `pnpm run kinds`
+- Canary (the tests fail on three breakages and pass untouched): `pnpm run canary`
+
+## Rules
+
+- Do not make or update snapshots on your own machine; the runner's fonts and rendering are the reference. A new or changed screen takes its snapshots from the CI run's artifact.
+- No money maths, sentence reading, tokens file or font file belongs here. A screen takes its figures from the fixture.
+- Data is made up. No real name, number, address or port in any file.
+- Add no dependency with a licence outside MIT, Apache-2.0, ISC, BSD-2-Clause, BSD-3-Clause, 0BSD, except `axe-core` (MPL-2.0). Ask before adding any other.
+
+## Changes
+
+Open a pull request to `main`. The job `check` must pass.
