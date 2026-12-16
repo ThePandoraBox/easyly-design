@@ -137,6 +137,7 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
+          set -o pipefail
           printf '/*\n  X-Robots-Tag: noindex\n' > storybook-static/_headers
           printf '{\n  "assets": { "directory": "../storybook-static" }\n}\n' > .github/preview.jsonc
           pnpm exec wrangler deploy -c .github/preview.jsonc --name "easyly-design-pr-$PR_NUMBER" --compatibility-date "$(date -u +%F)" 2>&1 | tee deploy.log
