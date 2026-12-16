@@ -25,6 +25,7 @@
     "storybook": "^11",
     "typescript": "^5.9",
     "vite": "^7",
-    "vitest": "^4"
+    "vitest": "^4",
+    "wrangler": "4.174.0"
   }
 }

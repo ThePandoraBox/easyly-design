@@ -21,7 +21,7 @@ env:
 jobs:
   check:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 30 # E16 changeable: builder's choice, not a paper constant
     steps:
       # Actions are pinned by full commit id.
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
@@ -78,7 +78,7 @@ jobs:
 
   kinds-canary:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 40 # E16 changeable: builder's choice, not a paper constant
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
@@ -99,16 +99,14 @@ jobs:
 
   preview:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 20 # E16 changeable: builder's choice, not a paper constant
     permissions:
       contents: read
       pull-requests: write
+    # Job level: no secret and no token. Install and build run without one.
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
       HEAD_SHA: ${{ github.event.pull_request.head.sha }}
       PR_NUMBER: ${{ github.event.pull_request.number }}
-      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
@@ -124,6 +122,8 @@ jobs:
         run: pnpm run build
 
       - name: Secret present
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
             echo "The repository secret CLOUDFLARE_API_TOKEN is not set; the preview cannot be made."
@@ -131,17 +131,23 @@ jobs:
           fi
 
       # The preview is public and carries noindex; its data is made up. Workers static assets serve the built Storybook.
+      # wrangler 4.174.0 is pinned exact in devDependencies and the lockfile; the local bin runs, nothing is fetched.
       - name: Deploy
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
         run: |
           printf '/*\n  X-Robots-Tag: noindex\n' > storybook-static/_headers
           printf '{\n  "assets": { "directory": "../storybook-static" }\n}\n' > .github/preview.jsonc
-          npx --yes wrangler@4.174.0 deploy -c .github/preview.jsonc --name "easyly-design-pr-$PR_NUMBER" --compatibility-date "$(date -u +%F)" 2>&1 | tee deploy.log
+          pnpm exec wrangler deploy -c .github/preview.jsonc --name "easyly-design-pr-$PR_NUMBER" --compatibility-date "$(date -u +%F)" 2>&1 | tee deploy.log
           URL=$(grep -o 'https://[^ ]*\.workers\.dev' deploy.log | head -1)
           test -n "$URL"
           echo "PREVIEW_URL=$URL" >> "$GITHUB_ENV"
 
       # One comment per pull request: the earlier ones that start with the marker are deleted, then the one for this head is posted.
       - name: Comment
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/issues/$PR_NUMBER/comments" --paginate --jq '.[]|select(.body|startswith("preview-of: "))|.id' | while read -r id; do
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/issues/comments/$id"
