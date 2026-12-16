@@ -58,9 +58,11 @@ jobs:
         run: pnpm run test
 
       - name: Screenshots
+        if: ${{ !cancelled() }}
         run: pnpm run screenshots
 
       - name: story-kinds
+        if: ${{ !cancelled() }}
         run: pnpm run kinds
 
       # A run that fails because a snapshot is new or changed leaves the drawn files here; the builder commits them.

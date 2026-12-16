@@ -24,8 +24,12 @@ const failures = [];
 const expectPass = (name, ok) => { console.log('canary', name, ok ? 'passed as it should' : 'FAILED but should pass'); if (!ok) failures.push(name); };
 const expectFail = (name, ok) => { console.log('canary', name, ok ? 'PASSED but should fail' : 'failed as it should'); if (ok) failures.push(name); };
 
+const stop = () => { fs.rmSync(copy, { recursive: true, force: true }); console.error('canary failed:', failures.join('; ')); process.exit(1); };
+
 expectPass('untouched, interaction and accessibility', tests());
+if (failures.length) stop();
 expectPass('untouched, visual', visual());
+if (failures.length) stop();
 
 let undo = edit('src/parts/em-screen.ts', (s) => s.replace("html`<div class=\"em\"", "html`<img src=\"missing.png\"><div class=\"em\""));
 expectFail('image without alternative text', tests());
@@ -39,6 +43,6 @@ undo = edit('src/parts/em-screen.ts', (s) => s.replace('<div class="em"', '<div 
 expectFail('changed render', visual());
 undo();
 
+if (failures.length) stop();
 fs.rmSync(copy, { recursive: true, force: true });
-if (failures.length) { console.error('canary failed:', failures.join('; ')); process.exit(1); }
 console.log('canary: every kind of test fails on its breakage and passes untouched');

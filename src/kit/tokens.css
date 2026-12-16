@@ -1,7 +1,7 @@
 /* MODULE tokens: every colour, size and radius the sample uses. Change here, nowhere else. */
 .em{
-  --paper:#f5f1e6;--card:#fffdf8;--sunk:#efe9da;--ink:#1c2b24;--mut:#627068;--line:#e2d9c6;
-  --brand:#13503d;--brand2:#1e6a51;--on:#ffffff;--onmut:#b9d1c6;
+  --paper:#f5f1e6;--card:#fffdf8;--sunk:#efe9da;--ink:#1c2b24;--mut:#55635b;--line:#e2d9c6;
+  --brand:#13503d;--brand2:#1e6a51;--on:#ffffff;--onmut:#d6e6de;
   --gold:#b3852b;--gold2:#f4e8c8;
   --ok:#1b7548;--okbg:#e2f2e8;--bad:#b23b2a;--badbg:#f9e5e0;--warn:#94620d;--warnbg:#f8eed2;
   --shadow:0 12px 32px rgba(19,60,45,.14);--r:14px;--r2:10px;--fs:1;--tap:44px;
