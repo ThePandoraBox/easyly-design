@@ -34,21 +34,15 @@ test.afterAll(() => {
   server.close();
 });
 
-const views = ['desktop', 'phone', 'print'] as const;
-
+// The view is the project of playwright.config.ts: desktop, phone (360 wide) or print (794 wide, print media).
+// The file written is snapshots/<storyId>__<view>.png, for the print view snapshots/<storyId>__print.png.
 for (const id of ids) {
-  for (const view of views) {
-    test(id + ' ' + view, async ({ page }) => {
-      const size = page.viewportSize()!;
-      if (view === 'phone') await page.setViewportSize({ width: 360, height: size.height });
-      if (view === 'print') {
-        await page.setViewportSize({ width: 794, height: size.height });
-        await page.emulateMedia({ media: 'print' });
-      }
-      await page.goto(origin + '/iframe.html?id=' + id + '&viewMode=story');
-      await page.waitForSelector('.sb-show-main .em');
-      await page.evaluate(() => document.fonts.ready);
-      await expect(page).toHaveScreenshot(id + '__' + view + '.png', { fullPage: true });
-    });
-  }
+  test(id, async ({ page }, info) => {
+    if (info.project.name === 'print') await page.emulateMedia({ media: 'print' });
+    await page.goto(origin + '/iframe.html?id=' + id + '&viewMode=story');
+    // The kit hides every screen but a paper when printing, so the element is waited for as attached, not visible.
+    await page.waitForSelector('.sb-show-main .em', { state: 'attached' });
+    await page.evaluate(() => document.fonts.ready);
+    await expect(page).toHaveScreenshot(id + '.png', { fullPage: true });
+  });
 }
