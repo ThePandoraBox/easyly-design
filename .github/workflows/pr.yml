@@ -24,14 +24,14 @@ jobs:
     timeout-minutes: 30
     steps:
       # Actions are pinned by full commit id.
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
           persist-credentials: false
 
       # The pnpm version is the one package.json pins; corepack reads it.
       - run: corepack enable
 
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
           node-version: 22
           cache: pnpm
@@ -68,7 +68,7 @@ jobs:
       # A run that fails because a snapshot is new or changed leaves the drawn files here; the builder commits them.
       - name: Drawn screenshots
         if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2 E16 source: gh api repos/actions/upload-artifact/commits/v7.0.2
         with:
           name: drawn-screenshots
           path: |
@@ -80,11 +80,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
           persist-credentials: false
       - run: corepack enable
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
           node-version: 22
           cache: pnpm
@@ -110,11 +110,11 @@ jobs:
       PR_NUMBER: ${{ github.event.pull_request.number }}
       GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
           persist-credentials: false
       - run: corepack enable
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
         with:
           node-version: 22
           cache: pnpm
