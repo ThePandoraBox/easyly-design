@@ -43,7 +43,7 @@ jobs:
       - name: Browser for playwright
         run: pnpm exec playwright install --with-deps chromium
 
-      # Fonts for Devanagari and Gurmukhi (SIL OFL-1.1) are vendored in src/kit/fonts/; nothing is installed on the runner.
+      # Devanagari and Gurmukhi fonts (SIL OFL-1.1): downloaded from pinned notofonts releases into the runner user's font folder, sha256 checked; no sudo, nothing committed.
       - name: Fonts
         run: pnpm run fonts
 

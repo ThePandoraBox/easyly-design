@@ -1,3 +1,1 @@
-/* Noto Sans Devanagari v2.007 and Noto Sans Gurmukhi v2.004, SIL OFL-1.1, unmodified, vendored in fonts/ with their licence texts. Source: github.com/notofonts releases. */
-@font-face{font-family:'Noto Sans Devanagari';font-weight:100 900;font-style:normal;font-display:block;src:url('./fonts/NotoSansDevanagari-wght.ttf') format('truetype')}
-@font-face{font-family:'Noto Sans Gurmukhi';font-weight:100 900;font-style:normal;font-display:block;src:url('./fonts/NotoSansGurmukhi-wght.ttf') format('truetype')}
+/* Noto Sans Devanagari and Noto Sans Gurmukhi (SIL OFL-1.1) are named by family in tokens.css (--f). They are installed on the runner by scripts/fonts.mjs and are not in the repository. */
