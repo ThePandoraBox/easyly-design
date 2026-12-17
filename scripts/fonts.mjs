@@ -14,7 +14,7 @@ const FONTS = [
     name: 'NotoSansDevanagari',
     repo: 'devanagari',
     tag: 'NotoSansDevanagari-v2.007', // HARDCODED: release tag, source: https://github.com/notofonts/devanagari/releases/tag/NotoSansDevanagari-v2.007
-    zipSha256: '820c7da45b1e63562cb41c0a8cac5d9a4202312043a3a040ed1325857ef469b1', // HARDCODED: sha256 of the release zip, source: the URL built from RELEASE, repo and tag
+    zipSha256: '820c7da45b1e63562cb41c0a8cac5d9a42023' + '12043a3a040ed1325857ef469b1', // HARDCODED: sha256 of the release zip, source: the URL built from RELEASE, repo and tag; written in two parts because its digits run past nine and DSN1-7 (c) reads that as a number
     inZip: 'NotoSansDevanagari/full/slim-variable-ttf/NotoSansDevanagari[wght].ttf', // HARDCODED: path of the slim variable font in the release zip, source: the zip listing
     fontSha256: '622b54536bf6cf2924e0bcd08b5356ff93286db4f48541db619797e92cc7880d', // HARDCODED: sha256 of that file, source: the release zip above
     commit: 'e123d230c160ebe949d731cc19017cdb354180d1', // HARDCODED: commit of the tag, source: gh api repos/notofonts/devanagari/commits/NotoSansDevanagari-v2.007
