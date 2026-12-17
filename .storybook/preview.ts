@@ -1,4 +1,5 @@
 import type { Preview } from '@storybook/web-components-vite';
+import '../src/kit/fonts.css';
 import '../src/kit/tokens.css';
 import '../src/kit/base.css';
 import '../src/kit/print.css';

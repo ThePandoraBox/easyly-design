@@ -43,13 +43,9 @@ jobs:
       - name: Browser for playwright
         run: pnpm exec playwright install --with-deps chromium
 
-      # Fonts for Devanagari and Gurmukhi (SIL OFL-1.1), installed on the runner only; screenshots are made on this runner.
+      # Fonts for Devanagari and Gurmukhi (SIL OFL-1.1) are vendored in src/kit/fonts/; nothing is installed on the runner.
       - name: Fonts
-        run: |
-          sudo apt-get install -y fonts-noto-core
-          fc-list :lang=hi family | sort -u
-          fc-list :lang=pa family | sort -u
-          grep -m3 -i -E '^(License|Copyright)' /usr/share/doc/fonts-noto-core/copyright
+        run: pnpm run fonts
 
       - name: Build
         run: pnpm run build
@@ -93,7 +89,7 @@ jobs:
       - name: Browser for playwright
         run: pnpm exec playwright install --with-deps chromium
       - name: Fonts
-        run: sudo apt-get install -y fonts-noto-core
+        run: pnpm run fonts
       - name: Canary
         run: pnpm run canary
 

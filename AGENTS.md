@@ -7,10 +7,10 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 - `src/screens/<id>.stories.ts` is one story file per kit screen: `title: 'Screens/<id>'`, one export `Default`, a `play` function with `expect`.
 - `src/parts/` holds the Lit parts. A part takes every string as an argument and imports no fixture.
 - `src/fixtures/data.sample.ts` is the one fixture: made-up data, figures fixed in it, a `provenance:` line in its first lines.
-- `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it).
+- `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it) and `src/kit/fonts/`, the vendored Noto Sans Devanagari and Gurmukhi files (SIL OFL-1.1) with their licence texts.
 - `.storybook/preview.ts` switches the accessibility test to `error` for every story. A story file never changes it.
 - `snapshots/` holds the committed screenshots `<storyId>__<view>.png`, view `desktop`, `phone` or `print`. They are made on the CI runner only.
-- `scripts/` holds `shots.ts` (the screenshots), `kinds.mjs` (the test-kinds count) and `canary.mjs` (the breakage proof).
+- `scripts/` holds `fonts.mjs` (the vendored-fonts check), `shots.ts` (the screenshots), `kinds.mjs` (the test-kinds count) and `canary.mjs` (the breakage proof).
 - `.github/workflows/pr.yml` is the pull-request check. The commands below are the ones it runs.
 
 ## Commands
@@ -18,6 +18,7 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 Run from the repository root, in this order:
 
 - Install: `pnpm install --frozen-lockfile --ignore-scripts`, then once `pnpm exec playwright install chromium` for the browser
+- Fonts (vendored files and licence texts are present): `pnpm run fonts`
 - Build: `pnpm run build`
 - Test (interaction and accessibility, every story): `pnpm run test`
 - Screenshots (compare with `snapshots/`, after the build): `pnpm run screenshots`
@@ -27,7 +28,7 @@ Run from the repository root, in this order:
 ## Rules
 
 - Do not make or update snapshots on your own machine; the runner's fonts and rendering are the reference. A new or changed screen takes its snapshots from the CI run's artifact.
-- No money maths, sentence reading, tokens file or font file belongs here. A screen takes its figures from the fixture.
+- No money maths, sentence reading, tokens file belongs here, and the only font files are the vendored Noto ones in `src/kit/fonts/` (ruling M msg_30c6eec6541b). A screen takes its figures from the fixture.
 - Data is made up. No real name, number, address or port in any file.
 - Add no dependency with a licence outside MIT, Apache-2.0, ISC, BSD-2-Clause, BSD-3-Clause, 0BSD. An expression joined by ` OR ` passes when every arm is on that list (so `MIT OR Apache-2.0` passes; `(MIT OR GPL-3.0-only)`, an ` AND ` expression and `UNKNOWN` do not). Exceptions, each for the named package only: `axe-core` (MPL-2.0); `@speed-highlight/core` (CC0-1.0, runner/CI only, decisions.log line 7607); `@img/sharp-libvips-*` (LGPL-3.0-or-later, runner/CI only, unmodified, prebuilt, dynamically loaded, decisions.log line 7522). A runner/CI-only package is never in `src/`, the built Storybook or the Worker bundle, never vendored or patched. Ask before adding any other.
 

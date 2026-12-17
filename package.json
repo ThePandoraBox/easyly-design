@@ -10,6 +10,7 @@
     "build": "storybook build -o storybook-static",
     "test": "vitest run",
     "screenshots": "playwright test",
+    "fonts": "node scripts/fonts.mjs",
     "kinds": "node scripts/kinds.mjs",
     "canary": "node scripts/canary.mjs"
   },
