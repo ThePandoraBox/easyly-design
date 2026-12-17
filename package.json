@@ -1,0 +1,32 @@
+{
+  "name": "easyly-design",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "storybook build -o storybook-static",
+    "test": "vitest run",
+    "screenshots": "playwright test",
+    "fonts": "node scripts/fonts.mjs",
+    "kinds": "node scripts/kinds.mjs",
+    "canary": "node scripts/canary.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@storybook/addon-a11y": "^11",
+    "@storybook/addon-vitest": "^11",
+    "@storybook/web-components-vite": "^11",
+    "@vitest/browser": "^4",
+    "@vitest/browser-playwright": "^4",
+    "lit": "^3.3.3",
+    "playwright": "^1.66.0",
+    "storybook": "^11",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^4",
+    "wrangler": "4.174.0"
+  }
+}

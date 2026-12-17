@@ -1,0 +1,14 @@
+/* MODULE tokens: every colour, size and radius the sample uses. Change here, nowhere else. */
+.em{
+  --paper:#f5f1e6;--card:#fffdf8;--sunk:#efe9da;--ink:#1c2b24;--mut:#55635b;--line:#e2d9c6;
+  --brand:#13503d;--brand2:#1e6a51;--on:#ffffff;--onmut:#d6e6de;
+  --gold:#b3852b;--gold2:#f4e8c8;
+  --ok:#1b7548;--okbg:#e2f2e8;--bad:#b23b2a;--badbg:#f9e5e0;--warn:#94620d;--warnbg:#f8eed2;
+  --shadow:0 12px 32px rgba(19,60,45,.14);--r:14px;--r2:10px;--fs:1;--tap:44px;
+  --f:'Mukta','Noto Sans Devanagari','Noto Sans Gurmukhi',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+.em[data-theme=kesar]{--paper:#fbf2e6;--card:#fffdf9;--sunk:#f3e6d3;--ink:#2e1d14;--mut:#7a665a;--line:#ead9c3;--brand:#7d3410;--brand2:#a9501c;--onmut:#f0cfb8;--gold:#b88a22;--gold2:#f8e9c4;--shadow:0 12px 32px rgba(90,40,10,.14)}
+.em[data-theme=neel]{--paper:#f0f3f9;--card:#ffffff;--sunk:#e6eaf3;--ink:#18223d;--mut:#5d6883;--line:#dce2ef;--brand:#1f3470;--brand2:#2f4c9c;--onmut:#c1cdee;--gold:#a9822f;--gold2:#f1e7cd;--shadow:0 12px 32px rgba(25,40,90,.14)}
+.em[data-theme=raat]{--paper:#121815;--card:#1a231e;--sunk:#222d27;--ink:#edf2ee;--mut:#9aaaa1;--line:#2d3a33;--brand:#0e3a2c;--brand2:#2f9070;--onmut:#9cc3b3;--gold:#d6ab52;--gold2:#3a321f;--ok:#62c898;--okbg:#173a2b;--bad:#f08c7a;--badbg:#42231d;--warn:#e2b759;--warnbg:#3a3016;--shadow:0 12px 32px rgba(0,0,0,.45)}
+.em[data-scale="2"]{--fs:1.12;--tap:48px}
+.em[data-scale="3"]{--fs:1.26;--tap:54px}
