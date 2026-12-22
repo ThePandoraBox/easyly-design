@@ -61,6 +61,10 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm run kinds
 
+      # A clean consumer installs packages/design-kit from this commit and resolves every export.
+      - name: Kit install
+        run: node scripts/kit-install.mjs "$PWD"
+
       # A run that fails because a snapshot is new or changed leaves the drawn files here; the builder commits them.
       - name: Drawn screenshots
         if: failure()
