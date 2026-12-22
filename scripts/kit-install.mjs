@@ -34,8 +34,7 @@ function mask(text, css, unread) {
       const divides = /[\w$)\]}"`\u0080-\uffff]$/.test(before) && !/(?<![\w$.#])(?:return|default|extends|typeof|case|in|of|delete|void|throw|new|else|do|instanceof|yield|await)$/.test(before);
       // After }, a type's > or the word of, or first on a line, a slash may divide or start a regular expression; it matters only when a quote or a comment mark follows.
       if ((/(?:\}|(?<!=)>|(?<![\w$.#])of)$/.test(before) || (divides && /[\n\r]\s*$/.test(out))) && /\/.*(?:["'`]|\/[*/]).*\//y.test(text.slice(at))) throw unread('a slash that may start a regular expression');
-      if ((m = !divides && take(/\/(?:\\.|\[(?:\\.|[^\]\\\n\r])*\]|[^/\\[\n\r])+\/\w*/y)) && /(?<![\w$])(?:im|ex)port(?![\w$])/.test(m[0])) throw unread('a regular expression that may hold an import');
-      out += m ? '0' : text[at++];
+      out += !divides && take(/\/(?:\\.|\[(?:\\.|[^\]\\\n\r])*\]|[^/\\[\n\r])+\/\w*/y) ? '0' : text[at++];
     } else {
       const [char] = take(/\\[^]|[^]/y);
       if (/["']/.test(char[0])) throw unread('a string that does not end');
@@ -56,6 +55,7 @@ const JS_IMPORT = /(?<![\w$#]|(?<!\.\.)\.)(?:import(?![\w$]|\s*\.\s*meta(?![\w$]
 function importsOf(key, text, css) {
   const unread = (what) => new Error(`${key} holds a form this script cannot read: ${what}`);
   const { out, names } = mask(text, css, unread);
+  if (((w) => text.match(w)?.length !== out.match(w)?.length)(/(?<![\w$])(?:im|ex)port(?![\w$])/g)) throw unread('the word import or export in a comment, a string or a regular expression');
   return [...out.matchAll(css ? CSS_IMPORT : JS_IMPORT)].map((m) => {
     const name = names[m[1] ?? m[2]];
     if (name === undefined || name.includes('\\')) throw unread(`an import: ${out.slice(m.index, m.index + 60).replace(/\s+/g, ' ')}`);
