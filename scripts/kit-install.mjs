@@ -26,21 +26,22 @@ function mask(text, css, unread) {
     return end[1];
   };
   for (let m; at < text.length; ) {
-    if (take(css ? /\/\*[^]*?(?:\*\/|$)/y : /\/\*[^]*?\*\/|\/\/.*/y)) out += ' ';
+    if ((m = take(css ? /\/\*[^]*?(?:\*\/|$)/y : /\/\*[^]*?\*\/|\/\/.*/y))) out += /[\n\r]/.test(m[0]) ? '\n' : ' ';
     else if ((m = take(/"((?:\\[^]|[^"\\\n\r])*)"|'((?:\\[^]|[^'\\\n\r])*)'/y))) out += keep(m[1] ?? m[2]);
     else if (css && (m = take(/url\(\s*(?!["'\s])((?:\\[^]|[^\\)])*)\)/iy))) out += `url(${keep(m[1].trim())})`;
     else if (!css && text[at] === '/') {
-      const before = out.trimEnd().replace(/(?<=[\w$)\]}"`]\s*)(?:\+\+|--|!)$/, '').trimEnd(); // the value before a postfix mark
-      // After } a slash may divide or start a regular expression; it matters only when a quote or a comment mark follows.
-      if (/\}$/.test(before) && /\/.*(?:["'`]|\/\*).*\//y.test(text.slice(at))) throw unread('a slash that may start a regular expression');
-      const divides = /[\w$)\]}"`]$/.test(before) && !/(?<![\w$.])(?:return|typeof|case|in|of|delete|void|throw|new|else|do|instanceof|yield|await)$/.test(before);
-      out += !divides && take(/\/(?:\\.|\[(?:\\.|[^\]\\\n\r])*\]|[^/\\[\n\r])+\/\w*/y) ? '0' : text[at++];
+      const before = out.trimEnd().replace(/(?:(?<=[\w$)\]}"`]\s*)(?:\+\+|--)|(?<=[\w$)\]}"`][^\S\n\r]*)!)$/, '').trimEnd(); // the value before a postfix mark
+      const divides = /[\w$)\]}"`\u0080-\uffff]$/.test(before) && !/(?<![\w$.#])(?:return|default|extends|typeof|case|in|of|delete|void|throw|new|else|do|instanceof|yield|await)$/.test(before);
+      // After }, a type's > or the word of, or first on a line, a slash may divide or start a regular expression; it matters only when a quote or a comment mark follows.
+      if ((/(?:\}|(?<!=)>|(?<![\w$.#])of)$/.test(before) || (divides && /[\n\r]\s*$/.test(out))) && /\/.*(?:["'`]|\/[*/]).*\//y.test(text.slice(at))) throw unread('a slash that may start a regular expression');
+      if ((m = !divides && take(/\/(?:\\.|\[(?:\\.|[^\]\\\n\r])*\]|[^/\\[\n\r])+\/\w*/y)) && /(?<![\w$])(?:im|ex)port(?![\w$])/.test(m[0])) throw unread('a regular expression that may hold an import');
+      out += m ? '0' : text[at++];
     } else {
       const [char] = take(/\\[^]|[^]/y);
       if (/["']/.test(char[0])) throw unread('a string that does not end');
       out += char[1] ? '\\_' : char;
       if (char === '`' && !css) out += template();
-      else if (char === '(') parens.push(/(?<![\w$.])(?:if|while|for|for\s+await|with)\s*\($/.test(out));
+      else if (char === '(') parens.push(/(?<![\w$.#])(?:if|while|for|for\s+await|with)\s*\($/.test(out));
       else if (char === ')' && parens.pop()) out += ';'; // a statement starts here, so a slash is a regular expression
       else if (char === '{' && templates.length) templates[templates.length - 1]++;
       else if (char === '}' && templates.length && templates[templates.length - 1]-- === 0) out += (templates.pop(), template());
@@ -88,7 +89,6 @@ function check(root, temp) {
     if (!inside(file, consumer)) throw new Error(`${key} resolves outside the consumer: ${file}`);
     const bytes = fs.readFileSync(file);
     if (bytes.length === 0 || !bytes.equals(fs.readFileSync(path.join(root, FOLDER, key)))) throw new Error(`${key} is empty or differs from the package folder (HEAD is installed: commit a change first)`);
-
     const fromFile = createRequire(file);
     const css = key.endsWith('.css'); // its names are relative to the file, with or without ./
     for (const name of importsOf(key, bytes.toString('utf8'), css)) {
