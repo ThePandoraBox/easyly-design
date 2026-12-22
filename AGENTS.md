@@ -19,12 +19,12 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 Run from the repository root, in this order:
 
 - Install: `pnpm install --frozen-lockfile --ignore-scripts`, then once `pnpm exec playwright install chromium` for the browser
-- Kit install (a clean consumer installs the committed HEAD of `packages/design-kit` and resolves every export): `node scripts/kit-install.mjs "$PWD"`
 - Fonts (downloads the two pinned Noto fonts into the user font folder, checks sha256 and licence text): `pnpm run fonts`
 - Build: `pnpm run build`
 - Test (interaction and accessibility, every story): `pnpm run test`
 - Screenshots (compare with `snapshots/`, after the build): `pnpm run screenshots`
 - Kinds (every story has all three kinds of test, after the build): `pnpm run kinds`
+- Kit install (a clean consumer installs the committed HEAD of `packages/design-kit` and resolves every export): `node scripts/kit-install.mjs "$PWD"`
 - Canary (the tests fail on three breakages and pass untouched): `pnpm run canary`
 
 ## Rules

@@ -39,10 +39,6 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile --ignore-scripts
 
-      # A clean consumer installs packages/design-kit from this commit and resolves every export.
-      - name: Kit install
-        run: node scripts/kit-install.mjs "$PWD"
-
       # The one tool that needs a browser binary is playwright; the install scripts of no other package run.
       - name: Browser for playwright
         run: pnpm exec playwright install --with-deps chromium
@@ -64,6 +60,10 @@ jobs:
       - name: story-kinds
         if: ${{ !cancelled() }}
         run: pnpm run kinds
+
+      # A clean consumer installs packages/design-kit from this commit and resolves every export.
+      - name: Kit install
+        run: node scripts/kit-install.mjs "$PWD"
 
       # A run that fails because a snapshot is new or changed leaves the drawn files here; the builder commits them.
       - name: Drawn screenshots

@@ -8,7 +8,8 @@ import path from 'node:path';
 
 const FOLDER = 'packages/design-kit';
 
-const importsOf = (text) => [...text.matchAll(/^\s*(?:import|export)\s(?:[^'";]*?\sfrom\s+)?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+// The names in the import and re-export lines of a part and in the @import lines of a stylesheet.
+const importsOf = (text) => [...text.matchAll(/^\s*(?:@?import|export)\s+(?:[^'";]*?\sfrom\s+|url\(\s*)?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
 const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile() ?? false;
 const inside = (file, dir) => file.startsWith(dir + path.sep);
 
@@ -33,7 +34,7 @@ function check(root, temp) {
     const file = fs.realpathSync(fromConsumer.resolve(pkg.name + key.slice(1)));
     if (!inside(file, consumer)) throw new Error(`${key} resolves outside the consumer: ${file}`);
     const bytes = fs.readFileSync(file);
-    if (bytes.length === 0 || !bytes.equals(fs.readFileSync(path.join(root, FOLDER, key)))) throw new Error(`${key} is empty or differs from the package folder`);
+    if (bytes.length === 0 || !bytes.equals(fs.readFileSync(path.join(root, FOLDER, key)))) throw new Error(`${key} is empty or differs from the package folder (HEAD is installed: commit a change first)`);
 
     const fromFile = createRequire(file);
     for (const name of importsOf(bytes.toString('utf8'))) {
