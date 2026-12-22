@@ -1,0 +1,39 @@
+{
+  "package": "@easyly/design-kit",
+  "version": "0.1.0",
+  "sourceRepository": "ThePandoraBox/easyly-design",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "0a424255d35afade49f3e5b4b0ee5fd4888ef20f013ec1c86925943856791d59"
+    },
+    {
+      "path": "kit/base.css",
+      "sha256": "6d27bdc6f0d4a99f883bdf362cbc7cebcaa3de817630e0dd7e9577d1f7fdf518"
+    },
+    {
+      "path": "kit/fonts.css",
+      "sha256": "8b7a1d2e7a6b29f4e71228d27f66731d0e921e43a00364778843568f2a20ebf5"
+    },
+    {
+      "path": "kit/print.css",
+      "sha256": "b9617d40e10d0aa81789c33a9a5b45eb13d57af76e2bc05d3b428ae809733471"
+    },
+    {
+      "path": "kit/tokens.css",
+      "sha256": "073f0b864ab52b005b7f7df0b76002251418d4009b8ded6dd3040c9f09c3b2e3"
+    },
+    {
+      "path": "package.json",
+      "sha256": "843e9a0bcd26453c98ae4c4be9f65b5dc6f549ec3d1a485d03dd9f72e6a6caa7"
+    },
+    {
+      "path": "parts/em-screen.ts",
+      "sha256": "8db6961e7f42361efe79d963a460d6360714f968c73a3acc1cc922d5c8484697"
+    },
+    {
+      "path": "parts/icons.ts",
+      "sha256": "d7fa840b39630656d9fb8e4a0ae054709f5bd80fd49107c252e41cb0a93cfeda"
+    }
+  ]
+}

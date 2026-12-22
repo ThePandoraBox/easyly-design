@@ -1,0 +1,17 @@
+{
+  "name": "@easyly/design-kit",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./kit/base.css": "./kit/base.css",
+    "./kit/fonts.css": "./kit/fonts.css",
+    "./kit/print.css": "./kit/print.css",
+    "./kit/tokens.css": "./kit/tokens.css",
+    "./parts/em-screen.ts": "./parts/em-screen.ts",
+    "./parts/icons.ts": "./parts/icons.ts"
+  },
+  "peerDependencies": {
+    "lit": "^3.3.3"
+  }
+}
