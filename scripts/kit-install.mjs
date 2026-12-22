@@ -8,15 +8,68 @@ import path from 'node:path';
 
 const FOLDER = 'packages/design-kit';
 
-// The names in the import and re-export lines of a part and in the @import lines of a stylesheet.
-const importsOf = (text) => [...text.matchAll(/^\s*(?:@?import|export)\s+(?:[^'";]*?\sfrom\s+|url\(\s*)?['"]([^'"]+)['"]/gm)].map((m) => m[1]);
+// The text with comments blanked and every string or unquoted url() replaced by "<index into names>"; template text is dropped, its ${} code kept.
+function mask(text, css, unread) {
+  // templates: the open braces inside the ${} of each template around this place; parens: for each open one, is it the head of an if or a loop?
+  const [names, templates, parens] = [[], [], []];
+  let [out, at] = ['', 0];
+  const take = (pattern) => {
+    const match = text.slice(at).match(pattern);
+    at += match?.[0].length ?? 0;
+    return match;
+  };
+  const keep = (name) => `"${names.push(name) - 1}"`;
+  const template = () => {
+    const end = take(/(?:\\[^]|\$(?!\{)|[^\\`$])*(`|\$\{)/y);
+    if (!end) throw unread('a template that does not end');
+    if (end[1] === '${') templates.push(0);
+    return end[1];
+  };
+  for (let m; at < text.length; ) {
+    if (take(css ? /\/\*[^]*?(?:\*\/|$)/y : /\/\*[^]*?\*\/|\/\/.*/y)) out += ' ';
+    else if ((m = take(/"((?:\\[^]|[^"\\\n\r])*)"|'((?:\\[^]|[^'\\\n\r])*)'/y))) out += keep(m[1] ?? m[2]);
+    else if (css && (m = take(/url\(\s*(?!["'\s])((?:\\[^]|[^\\)])*)\)/iy))) out += `url(${keep(m[1].trim())})`;
+    else if (!css && text[at] === '/') {
+      const before = out.trimEnd().replace(/(?<=[\w$)\]}"`]\s*)(?:\+\+|--|!)$/, '').trimEnd(); // the value before a postfix mark
+      // After } a slash may divide or start a regular expression; it matters only when a quote or a comment mark follows.
+      if (/\}$/.test(before) && /\/.*(?:["'`]|\/\*).*\//y.test(text.slice(at))) throw unread('a slash that may start a regular expression');
+      const divides = /[\w$)\]}"`]$/.test(before) && !/(?<![\w$.])(?:return|typeof|case|in|of|delete|void|throw|new|else|do|instanceof|yield|await)$/.test(before);
+      out += !divides && take(/\/(?:\\.|\[(?:\\.|[^\]\\\n\r])*\]|[^/\\[\n\r])+\/\w*/y) ? '0' : text[at++];
+    } else {
+      const [char] = take(/\\[^]|[^]/y);
+      if (/["']/.test(char[0])) throw unread('a string that does not end');
+      out += char[1] ? '\\_' : char;
+      if (char === '`' && !css) out += template();
+      else if (char === '(') parens.push(/(?<![\w$.])(?:if|while|for|for\s+await|with)\s*\($/.test(out));
+      else if (char === ')' && parens.pop()) out += ';'; // a statement starts here, so a slash is a regular expression
+      else if (char === '{' && templates.length) templates[templates.length - 1]++;
+      else if (char === '}' && templates.length && templates[templates.length - 1]-- === 0) out += (templates.pop(), template());
+    }
+  }
+  return { out, names };
+}
+
+// The names a stylesheet or a part imports or re-exports. A form that is not read (a computed name, an escape) is an error, never skipped.
+const CSS_IMPORT = /@[\w-]*\\|@import(?![\w-])(?:\s*(?:url\(\s*)?"(\d+)")?/gi;
+const JS_IMPORT = /(?<![\w$#]|(?<!\.\.)\.)(?:import(?![\w$]|\s*\.\s*meta(?![\w$])|\s*\??\s*:)|export\s*(?:type\s*)?(?:\*\s*as\s*"\d+"\s*(?=from)|(?=\*|\{[^{}]*\}\s*from(?![\w$]))))(?:\s*\(\s*"(\d+)"\s*(?=[,)])|(?:[^"`;(){}=]|\{[^{}]*\})*"(\d+)")?/g;
+function importsOf(key, text, css) {
+  const unread = (what) => new Error(`${key} holds a form this script cannot read: ${what}`);
+  const { out, names } = mask(text, css, unread);
+  return [...out.matchAll(css ? CSS_IMPORT : JS_IMPORT)].map((m) => {
+    const name = names[m[1] ?? m[2]];
+    if (name === undefined || name.includes('\\')) throw unread(`an import: ${out.slice(m.index, m.index + 60).replace(/\s+/g, ' ')}`);
+    return name;
+  });
+}
 const isFile = (file) => fs.statSync(file, { throwIfNoEntry: false })?.isFile() ?? false;
 const inside = (file, dir) => file.startsWith(dir + path.sep);
 
 function check(root, temp) {
-  const readJson = (file) => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' });
+  const head = git('rev-parse', 'HEAD').trim();
+  // Read from the commit that is installed, so an uncommitted edit changes neither the exports nor their count.
+  const readJson = (file) => JSON.parse(git('show', `${head}:${file}`));
   const pkg = readJson(FOLDER + '/package.json');
-  const head = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: root, encoding: 'utf8' }).trim();
   const spec = `git+file://${root}#${head}&path:/${FOLDER}`;
   console.log('spec ' + spec);
 
@@ -37,8 +90,9 @@ function check(root, temp) {
     if (bytes.length === 0 || !bytes.equals(fs.readFileSync(path.join(root, FOLDER, key)))) throw new Error(`${key} is empty or differs from the package folder (HEAD is installed: commit a change first)`);
 
     const fromFile = createRequire(file);
-    for (const name of importsOf(bytes.toString('utf8'))) {
-      if (name.startsWith('.')) {
+    const css = key.endsWith('.css'); // its names are relative to the file, with or without ./
+    for (const name of importsOf(key, bytes.toString('utf8'), css)) {
+      if (css || name.startsWith('.')) {
         const target = path.resolve(path.dirname(file), name);
         if (!isFile(target) || !inside(fs.realpathSync(target), consumer)) throw new Error(`${key} imports ${name}, not installed`);
       } else if (!inside(fs.realpathSync(fromFile.resolve(name)), consumer)) {
