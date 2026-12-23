@@ -33,6 +33,10 @@ export const ICONS: Record<string, string> = {
   alert: '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
   copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>',
   back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+  cloth: '<path d="M4 5c3-2 5 2 8 0s5 2 8 0v13c-3 2-5-2-8 0s-5-2-8 0z"/><path d="M4 11c3-2 5 2 8 0s5 2 8 0"/>',
+  tooth: '<path d="M8 3c-3 0-4 2.500-4 5 0 3 1.500 4 2 7 .400 3 .800 6 2.300 6 1.700 0 1.200-6 3.700-6s2 6 3.700 6c1.500 0 1.900-3 2.300-6 .500-3 2-4 2-7 0-2.500-1-5-4-5-2 0-2.500 1-4 1s-2-1-4-1z"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+  truck: '<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',
 };
 
 export function icon(name: string): string {

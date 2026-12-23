@@ -1,0 +1,39 @@
+/* Ticks and the settings page. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.chl{display:grid;grid-template-columns:auto 1fr 110px;gap:10px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.chl:last-child{border:0}
+.chl.b{grid-template-columns:auto 1fr auto}
+.chl.off{opacity:.5}
+.chl small{color:var(--mut)}
+.tg{width:40px;height:24px;border-radius:12px;background:var(--line);position:relative;flex:none;transition:background .15s}
+.tg::after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .15s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.tg.on{background:var(--lena)}
+.tg.on::after{left:19px}
+.set{display:grid;grid-template-columns:150px 1fr;gap:0;flex:1;min-height:0}
+.snav{background:var(--card);border-right:1px solid var(--line);padding:10px 8px;display:flex;flex-direction:column;gap:3px;overflow:auto}
+.snav button{display:flex;gap:8px;align-items:center;padding:8px 10px;border-radius:9px;font-weight:600;color:var(--mut)}
+.snav button.on{background:var(--shade);color:var(--ink)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw button{border:2px solid var(--line)!important;border-radius:12px;padding:6px;width:86px;text-align:center;font-size:calc(12px*var(--fs));font-weight:600;background:var(--card)}
+.sw button.on{border-color:var(--katha)!important}
+.sw u{display:flex;height:30px;border-radius:7px;overflow:hidden;margin-bottom:4px;text-decoration:none}
+.sw u b{flex:1}
+.crt{display:grid;grid-template-columns:1.3fr repeat(4,.8fr) 44px;gap:6px;align-items:center;padding:4px 0}
+.crt.h{color:var(--mut);font-size:calc(11px*var(--fs));font-weight:700}
+.crt .inp{min-height:34px;padding:4px 8px}
+.cht{display:grid;grid-template-columns:44px 1.4fr .8fr 1fr;gap:8px;align-items:center;padding:5px 0;border-bottom:1px dashed var(--line)}
+.cht .inp,.cht select{min-height:34px;padding:4px 8px}
+@media(max-width:700px){
+  .set{grid-template-columns:1fr}
+  .snav{flex-direction:row;border-right:0;border-bottom:1px solid var(--line)}
+  .crt{grid-template-columns:1fr 1fr 1fr}
+  .crt.h{display:none}
+}
+[data-theme=dark] .snav button.on{color:var(--dena)}
+[data-theme=dark] .tg.on::after{color:var(--dena)}
+.chl{padding:2px 0;border-bottom:1px solid var(--line)}
+.tg,.tg.on{width:24px;height:24px;border:1.5px solid var(--ink)!important;border-radius:var(--r2);background:none;margin:8px 4px}
+.tg::after,.tg.on::after{left:0;top:0;width:100%;height:100%;background:none;box-shadow:none;border-radius:0}
+.tg.on::after{content:'✓';display:grid;place-items:center;font:700 17px/1 var(--f);color:var(--act);transition:none}
+.snav{background:none}
+.snav button{border-radius:0;padding:7px 8px}
+.snav button.on{background:none;color:var(--act);text-decoration:underline;text-underline-offset:4px}

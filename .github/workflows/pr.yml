@@ -47,6 +47,10 @@ jobs:
       - name: Fonts
         run: pnpm run fonts
 
+      # The ledger look's files per part are the design artifact, split; a drift between the two fails here.
+      - name: Bahi matches the artifact
+        run: pnpm run bahi
+
       - name: Build
         run: pnpm run build
 

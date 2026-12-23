@@ -1,0 +1,54 @@
+/* A label and its answer on one ruled line. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.fld{display:flex;flex-direction:column;gap:3px;min-width:0}
+.fld label{font-size:calc(11.5px*var(--fs));color:var(--mut);white-space:nowrap}
+.inp{width:100%;min-height:calc(var(--tap) - 6px);border:1.5px solid var(--line);border-radius:10px;background:var(--card);padding:6px 10px;outline:0;font-size:calc(14.5px*var(--fs));font-weight:600}
+.inp:focus{border-color:var(--katha);box-shadow:0 0 0 3px color-mix(in srgb,var(--katha) 18%,transparent)}
+.inp.num{text-align:right}
+.fg{display:grid;gap:8px;grid-template-columns:repeat(5,1fr);align-items:end;margin-top:8px}
+.fg2{display:grid;gap:8px;grid-template-columns:1fr 1fr}
+.fg3{display:grid;gap:8px;grid-template-columns:1fr 1fr 1fr}
+.outl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:8px;padding-top:7px;border-top:1px dashed var(--line)}
+.outl span{color:var(--mut);font-size:calc(12px*var(--fs))}
+.outl b{font-size:calc(16px*var(--fs))}
+.ta{position:relative}
+.ta .ic.s{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--mut);pointer-events:none}
+.ta .inp{padding-left:34px}
+.tal{position:absolute;left:0;right:0;top:calc(100% + 4px);background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);z-index:5;max-height:210px;overflow:auto;padding:4px}
+.tal button{display:flex;justify-content:space-between;gap:8px;width:100%;padding:7px 10px;border-radius:8px}
+.tal button:hover,.tal button.hl{background:var(--shade)}
+.tal small{color:var(--mut)}
+.who{display:flex;align-items:center;gap:10px}
+.who i{width:38px;height:38px;border-radius:50%;background:var(--shade);color:var(--katha);display:grid;place-items:center;flex:none;font-style:normal;font-weight:700}
+.who div{flex:1;min-width:0;line-height:1.25}
+.who b{display:block}
+.who small{color:var(--mut)}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+@media(max-width:700px){
+  .fg{grid-template-columns:1fr 1fr}
+  .fg3{grid-template-columns:1fr 1fr}
+}
+.fg3 .inp.num,.fg2 .inp.num{text-align:left}
+.ln{display:grid;grid-template-columns:minmax(92px,30%) minmax(0,1fr);gap:0 12px;align-items:center;border-bottom:1px solid var(--line);min-height:var(--tap)}
+.ln>label,.ln>span{color:var(--mut);font-size:calc(14.5px*var(--fs));line-height:1.25}
+.ln:focus-within{border-color:var(--act);box-shadow:0 1px 0 var(--act)}
+.ln .inp{border:0;border-radius:0;background:none;box-shadow:none;padding:4px 0;min-height:calc(var(--tap) - 2px);font-size:calc(17px*var(--fs))}
+.ln .inp.num{text-align:left}
+.ln select.inp{margin-left:-3px}
+.ln .pick{margin:5px 0}
+.ln .inp:focus,.ln .inp:focus-visible{outline:0}
+.em select option{background:var(--card);color:var(--ink)}
+.inp,.inp:focus{border:0;border-bottom:1px solid var(--mut);border-radius:0;background:none;box-shadow:none;padding:4px 2px}
+.inp:focus{border-bottom:2px solid var(--act);outline:0}
+textarea.inp{border:1px solid var(--mut);padding:10px;border-radius:var(--r2)}
+.ta .inp{padding-left:30px}
+.ta .ic.s{left:4px}
+.tal{background:var(--card);border-radius:var(--r)}
+.tal button{border-radius:0}
+.fld label{font-size:calc(13px*var(--fs))}
+.who{padding:6px 0}
+.who>i{display:none}
+@media(max-width:700px){
+  .ln{grid-template-columns:96px minmax(0,1fr)}
+  .fg3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fg3 .fld label{white-space:normal}
+}

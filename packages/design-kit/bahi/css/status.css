@@ -1,0 +1,14 @@
+/* A word that says where a thing stands. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.tag{display:inline-flex;gap:4px;align-items:center;border-radius:6px;padding:1px 7px;font-size:calc(11px*var(--fs));font-weight:600;white-space:nowrap}
+.tag .ic{width:11px;height:11px}
+.tag.lena{background:var(--lena-bg)}
+.tag.dena{background:var(--dena-bg)}
+.tag.warn{background:var(--wait-bg);color:var(--wait)}
+.tag.n{background:var(--sunk);color:var(--mut)}
+.stat{display:flex;gap:6px;align-items:center;margin-top:6px}
+.stat u{flex:1;height:5px;border-radius:3px;background:var(--line);text-decoration:none}
+.stat u.on{background:var(--lena)}
+.tag{border-radius:var(--r2)}
+.tag.warn{color:var(--wait)}
+.stat u{height:3px;border-radius:0}
+.stat u.on{background:var(--ink)}

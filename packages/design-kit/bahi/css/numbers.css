@@ -1,0 +1,33 @@
+/* The ruled strip of figures. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:12px 16px 0;flex:none}
+.kpi{background:var(--card);border:1px solid var(--line)!important;border-radius:var(--r);padding:8px 11px;min-width:0;display:flex;flex-direction:column;gap:1px;transition:transform .12s,box-shadow .12s}
+.kpi:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.kpi span{font-size:calc(11.5px*var(--fs));color:var(--mut);display:flex;gap:5px;align-items:center;white-space:nowrap;overflow:hidden}
+.kpi b{font-size:calc(18px*var(--fs));font-weight:700;white-space:nowrap;line-height:1.2}
+.kpi small{font-size:calc(11px*var(--fs));color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi.lena span{color:var(--lena)}
+.kpi.dena span{color:var(--dena)}
+.kpi.warn span{color:var(--wait)}
+@media(max-width:700px){
+  .kpis{grid-template-columns:repeat(2,1fr)}
+  .kpis .kpi:last-child{grid-column:1/-1}
+}
+.kpis{gap:0;padding:0;border-bottom:3px double var(--cloth)}
+.kpi,.kpi:hover{background:none;border:0!important;border-right:1px solid var(--line)!important;border-radius:0;box-shadow:none;transform:none;padding:9px 14px 7px;gap:0}
+.kpi:last-child{border-right:0!important}
+.kpi span .ic{display:none}
+.kpi span,.kpi small{font-size:calc(12.5px*var(--fs))}
+.kpi b{font-size:calc(21px*var(--fs))}
+.kpi.lena b{color:var(--lena)}
+.kpi.dena b{color:var(--dena)}
+.kpi.lena span,.kpi.dena span,.kpi.warn span{color:var(--mut)}
+.kpi.warn b{color:var(--wait)}
+@media(max-width:700px){
+  .kpis{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .kpi{grid-column:span 2;padding:6px 10px 5px}
+  .kpi:nth-child(-n+2){grid-column:span 3;border-bottom:1px solid var(--line)!important}
+  .kpis .kpi:last-child{grid-column:span 2}
+  .kpi:nth-child(2){border-right:0!important}
+  .kpi b{font-size:calc(17px*var(--fs))}
+  .kpi:nth-child(-n+2) b{font-size:calc(22px*var(--fs))}
+}
