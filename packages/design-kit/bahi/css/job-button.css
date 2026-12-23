@@ -1,0 +1,19 @@
+/* The jobs of a screen, one tap each. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.dock{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:8px 14px 0;flex:none}
+.job{display:flex;align-items:center;gap:9px;min-height:var(--tap);padding:6px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line)!important;font-weight:600;font-size:calc(13.5px*var(--fs));line-height:1.15;min-width:0}
+.job i{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;flex:none;background:var(--shade);color:var(--katha)}
+.job:hover{border-color:var(--katha)!important;box-shadow:var(--shadow)}
+.job.pri{background:var(--act);color:var(--on);border-color:var(--act)!important}
+.job.pri i{background:rgba(255,255,255,.18);color:#fff}
+@media(max-width:700px){
+  .dock{grid-template-columns:1fr 1fr}
+}
+.dock{gap:8px;padding:8px 16px 0;border-top:1px solid var(--ink)}
+.job,.job:hover{background:none;border:1px solid var(--mut)!important;border-radius:var(--r);box-shadow:none;justify-content:center;gap:7px;padding:5px 8px;font-size:calc(14.5px*var(--fs))}
+.job i{width:auto;height:auto;background:none;color:inherit}
+.job.pri{border-color:var(--act)!important;background:var(--act);color:var(--on)}
+.job.pri i{background:none}
+.job:not(.pri):hover{background:var(--shade)}
+@media(max-width:700px){
+  .dock{padding:8px 12px 0;gap:6px}
+}

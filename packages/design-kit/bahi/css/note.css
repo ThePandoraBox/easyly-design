@@ -1,0 +1,5 @@
+/* One line that warns or explains. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.note{display:flex;gap:8px;align-items:flex-start;background:var(--wait-bg);color:var(--wait);border-radius:10px;padding:7px 10px;font-size:calc(12.5px*var(--fs));margin-top:8px}
+.note.info{background:var(--sunk);color:var(--mut)}
+.note{background:none;border:0;border-radius:0;padding:5px 0;margin-top:4px;color:var(--wait);font-size:calc(13.5px*var(--fs))}
+.note.info{background:none}

@@ -1,0 +1,16 @@
+/* A plain ruled table. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.tbl{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r2);overflow:hidden;table-layout:fixed;font-size:calc(12.5px*var(--fs))}
+.tbl th{background:var(--sunk);color:var(--mut);font-weight:700;font-size:calc(11px*var(--fs));text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:7px 8px}
+.tbl td{padding:7px 8px;border-top:1px solid var(--line);overflow:hidden;text-overflow:ellipsis;vertical-align:top}
+.tbl .r{text-align:right;white-space:nowrap}
+.tbl tfoot td{font-weight:700;background:var(--sunk)}
+.tbl tr.c{cursor:pointer}
+.tbl tr.c:hover td{background:var(--shade)}
+.tbl td small{display:block;color:var(--mut)}
+.tbl{background:none;border:0;border-radius:0;font-size:calc(14px*var(--fs))}
+.tbl th{background:none;text-transform:none;letter-spacing:0;font-size:calc(12.5px*var(--fs));border-bottom:1px solid var(--ink);padding:5px 6px}
+.tbl td{padding:6px}
+.tbl tfoot td{background:none;border-top:1px solid var(--ink);border-bottom:3px double var(--ink)}
+@media(max-width:700px){
+  .tbl{min-width:560px}
+}

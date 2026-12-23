@@ -1,0 +1,15 @@
+/* The same parts as a wireframe. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.em.wire .msgs,.em.wire .solo,.em.wire .khata{background-image:none}
+.em.wire.wire{--paper:#f4f4f4;--card:#fff;--sunk:#ececec;--ink:#222;--mut:#666;--line:#bdbdbd;--cloth:#4a4a4a;--act:#5c5c5c;--on:#fff;--onmut:#d8d8d8;--katha:#777;--shade:#e4e4e4;--lena:#333;--lena-bg:#e6e6e6;--dena:#333;--dena-bg:#e6e6e6;--wait:#333;--wait-bg:#e6e6e6;--shadow:none;--fibre:none;--weave:none;--f:system-ui,sans-serif;--t:system-ui,sans-serif}
+.wire .logo{background:#888}
+.wire .dotc{background:#8a8a8a!important}
+.wire .btn.wa{background:#5c5c5c;border-color:#5c5c5c!important}
+.wire .bubwa{background:#ececec;border-color:#bdbdbd;color:#222}
+.wire .kpi,.wire .pane,.wire .row,.wire .tile,.wire .job,.wire .card,.wire .draft{border-style:dashed!important}
+.wire .kpis,.wire .dock,.wire .comp,.wire .pane,.wire .sheet{position:relative}
+.wire .kpis::after,.wire .dock::after,.wire .comp::after,.wire .det::after,.wire .sheet::after{position:absolute;right:6px;top:-2px;background:#222;color:#fff;font:600 11px/1.5 var(--f);padding:0 7px;border-radius:4px;z-index:3;pointer-events:none}
+.wire .kpis::after{content:'Numbers';right:18px;top:3px}
+.wire .dock::after{content:'Job buttons';right:16px;top:-1px}
+.wire .comp::after{content:'Say it';top:-10px;right:100px}
+.wire .det::after{content:'Detail';top:4px}
+.wire .sheet::after{content:'Popup';top:3px;right:60px}
