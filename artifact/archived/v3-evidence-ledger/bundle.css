@@ -1,0 +1,206 @@
+/* Easyly v3 — component stylesheet (v2 merged with the strongest v1 rules). Every value comes from tokens.css; nothing here declares a colour.
+   Two voices: sans for people and the business, mono for the machine (what was recorded, measured or proposed). */
+
+[hidden] { display: none !important; }
+body { background: var(--canvas); color: var(--ink); font-family: var(--font-sans); font-size: 1rem; line-height: 1.6; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; }
+h1, h2, h3, h4 { font-family: var(--font-sans); font-weight: 600; margin: 0; text-wrap: balance; color: var(--ink); }
+h1 { font-size: clamp(2.6rem, 1.6rem + 4.4vw, 4.5rem); line-height: 1.02; letter-spacing: -.045em; max-width: 14ch; }
+h2 { font-size: clamp(2rem, 1.4rem + 2.4vw, 3rem); line-height: 1.06; letter-spacing: -.035em; max-width: 22ch; }
+h3 { font-size: 1.5rem; line-height: 1.2; letter-spacing: -.02em; }
+h4 { font-size: 1.125rem; line-height: 1.35; letter-spacing: -.01em; }
+p { margin: 0 0 var(--space-4); max-width: var(--measure); }
+a { color: var(--brand); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+a:hover { color: var(--ink); }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+::selection { background: var(--signal-quiet); color: var(--ink); }
+code, kbd, samp { font-family: var(--font-mono); font-size: .9em; }
+
+.ez-wrap { width: 100%; max-width: var(--wrap-max); margin-inline: auto; padding-inline: max(var(--space-4), 4vw); box-sizing: border-box; }
+.ez-section { padding-block: clamp(var(--space-8), 9vw, var(--space-9)); }
+.ez-eyebrow { font-family: var(--font-mono); font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--brand); margin: 0 0 var(--space-4); }
+.ez-lede { font-size: 1.25rem; line-height: 1.55; color: var(--ink-soft); max-width: 60ch; }
+.ez-small { font-size: .875rem; color: var(--ink-soft); }
+.ez-fine { font-size: .8125rem; color: var(--ink-faint); }
+.ez-mono { font-family: var(--font-mono); font-size: .8125rem; }
+
+/* ---- Button -------------------------------------------------------------- */
+.ez-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-3) var(--space-5); border-radius: var(--radius-sm); border: 1px solid var(--rule-strong); background: transparent; color: var(--ink); font: 600 .9375rem/1.3 var(--font-sans); text-decoration: none; cursor: pointer; transition: background-color var(--duration-fast) var(--ease), border-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease); box-sizing: border-box; }
+.ez-btn:hover { border-color: var(--ink); color: var(--ink); }
+.ez-btn:active { transform: translateY(1px); }
+.ez-btn:disabled, .ez-btn[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.ez-btn-primary { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+.ez-btn-primary:hover { color: var(--canvas); background: var(--brand); border-color: var(--brand); }
+.ez-btn-signal { background: var(--signal); border-color: var(--signal); color: var(--signal-ink); }
+.ez-btn-signal:hover { color: var(--signal-ink); border-color: var(--ink); }
+.ez-btn-danger { color: var(--danger); border-color: var(--danger); }
+.ez-btn-danger:hover { background: var(--danger-quiet); color: var(--danger); border-color: var(--danger); }
+.ez-btn-quiet { border-color: transparent; color: var(--brand); padding-inline: var(--space-2); text-decoration: underline; text-underline-offset: 4px; }
+.ez-btn-quiet:hover { border-color: transparent; }
+.ez-btn-sm { min-height: 40px; padding: var(--space-2) var(--space-4); font-size: .875rem; }
+.ez-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; }
+
+/* ---- Truth label: every claim says what it is ------------------------------ */
+.ez-truth { display: inline-flex; align-items: center; gap: 6px; padding: 3px var(--space-2); border-radius: var(--radius-sm); border: 1px solid transparent; font: 500 .75rem/1.4 var(--font-mono); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; }
+.ez-truth::before { content: ""; width: 7px; height: 7px; flex: none; }
+.ez-truth-verified { color: var(--brand); border-color: var(--brand); }
+.ez-truth-verified::before { background: var(--brand); border-radius: 50%; }
+.ez-truth-proposed { background: var(--signal-quiet); color: var(--ink); border-color: var(--rule-strong); }
+.ez-truth-proposed::before { border: 1.5px solid var(--ink); border-radius: 50%; box-sizing: border-box; }
+.ez-truth-simulation { background: var(--amber); color: var(--on-amber); }
+.ez-truth-simulation::before { background: var(--on-amber); transform: rotate(45deg); width: 6px; height: 6px; }
+.ez-truth-unverified { color: var(--ink-soft); border: 1px dashed var(--rule-strong); }
+.ez-truth-unverified::before { border: 1.5px dashed var(--ink-soft); border-radius: 50%; box-sizing: border-box; }
+.ez-truth-refused { color: var(--danger); background: var(--danger-quiet); }
+.ez-truth-refused::before { height: 2px; background: var(--danger); }
+
+/* ---- Evidence ladder: Built → Running → Validated → Paid → Scaled ---------- */
+.ez-ladder { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-2); counter-reset: rung; }
+.ez-rung { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--surface); min-width: 0; }
+.ez-rung::before { counter-increment: rung; content: "0" counter(rung); font: .75rem/1 var(--font-mono); color: var(--ink-faint); }
+.ez-rung h4 { font-size: 1.125rem; }
+.ez-rung p { margin: 0; font-size: .875rem; color: var(--ink-soft); }
+.ez-rung .ez-truth { margin-top: auto; align-self: flex-start; }
+.ez-rung.is-reached { border-color: var(--brand); }
+.ez-rung.is-current { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+
+/* ---- Agent proposal: the machine proposes, a person decides --------------- */
+.ez-proposal { border: 1px solid var(--rule-strong); border-radius: var(--radius-lg); background: var(--surface); overflow: hidden; }
+.ez-proposal-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); flex-wrap: wrap; padding: var(--space-3) var(--space-5); background: var(--signal-quiet); border-bottom: 1px solid var(--rule); font: .8125rem/1.45 var(--font-mono); color: var(--ink-soft); }
+.ez-proposal-body { padding: var(--space-5); display: grid; gap: var(--space-4); }
+.ez-proposal-body h4 { font-size: 1.125rem; }
+.ez-change { margin: 0; display: grid; gap: 0; font-size: .875rem; }
+.ez-change > div { display: grid; grid-template-columns: minmax(90px, 30%) 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.ez-change dt { color: var(--ink-soft); }
+.ez-change dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.ez-proposal-foot { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; padding: var(--space-4) var(--space-5); border-top: 1px solid var(--rule); }
+.ez-proposal.is-confirmed .ez-proposal-head { background: var(--surface-alt); }
+
+/* ---- Source: where an answer was read from -------------------------------- */
+.ez-sources { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.ez-source { display: inline-flex; align-items: center; gap: var(--space-2); max-width: 100%; padding: var(--space-1) var(--space-3); border: 1px solid var(--rule); border-radius: var(--radius-sm); background: var(--surface-alt); font: .8125rem/1.45 var(--font-mono); color: var(--ink-soft); text-decoration: none; overflow-wrap: anywhere; }
+a.ez-source:hover { border-color: var(--rule-strong); color: var(--ink); }
+.ez-source b { font-weight: 500; color: var(--ink); }
+
+/* ---- Answer pane ------------------------------------------------------------ */
+.ez-answer { border: 1px solid var(--rule); border-radius: var(--radius-lg); background: var(--surface); padding: var(--space-5); display: grid; gap: var(--space-4); }
+.ez-answer-q { font-size: 1.125rem; font-weight: 600; letter-spacing: -.01em; margin: 0; }
+.ez-answer-a { margin: 0; color: var(--ink); white-space: pre-line; }
+.ez-answer-meta { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between; padding-top: var(--space-3); border-top: 1px solid var(--rule); }
+
+/* ---- Receipt: a ledger entry ------------------------------------------------- */
+.ez-receipt { border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--surface-alt); padding: var(--space-5); display: grid; gap: var(--space-4); }
+.ez-receipt-top { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); flex-wrap: wrap; font: .8125rem/1.45 var(--font-mono); color: var(--ink-soft); }
+.ez-receipt dl { margin: 0; font-size: .875rem; }
+.ez-receipt dl > div { display: grid; grid-template-columns: minmax(96px, 34%) 1fr; gap: var(--space-3); padding: var(--space-2) 0; border-bottom: 1px solid var(--rule); }
+.ez-receipt dt { color: var(--ink-soft); }
+.ez-receipt dd { margin: 0; font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.ez-receipt dd.ez-mono { font-weight: 400; }
+
+/* ---- Run log: what the agent did, in order --------------------------------- */
+.ez-run { list-style: none; margin: 0; padding: 0; display: grid; }
+.ez-run li { display: grid; grid-template-columns: 32px 1fr auto; gap: var(--space-3); align-items: start; padding: var(--space-3) 0; position: relative; }
+.ez-run li:not(:last-child)::after { content: ""; position: absolute; left: 15.5px; top: 44px; bottom: -4px; border-left: 1px solid var(--rule-strong); }
+.ez-run-n { width: 32px; height: 32px; border-radius: var(--radius-full); border: 1px solid var(--rule-strong); display: grid; place-items: center; font: .75rem/1 var(--font-mono); color: var(--ink-soft); background: var(--surface); }
+.ez-run li.is-done .ez-run-n { border-color: var(--brand); color: var(--brand); }
+.ez-run li.is-waiting .ez-run-n { background: var(--signal-quiet); border-color: var(--ink); color: var(--ink); }
+.ez-run li.is-blocked .ez-run-n { background: var(--amber); border-color: var(--amber); color: var(--on-amber); }
+.ez-run strong { display: block; font-weight: 600; }
+.ez-run small { display: block; font-size: .8125rem; color: var(--ink-soft); }
+.ez-run time { font: .75rem/1.6 var(--font-mono); color: var(--ink-faint); white-space: nowrap; }
+
+/* ---- Metric: a number, or the honest absence of one ------------------------ */
+.ez-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--space-3); }
+.ez-metric { border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--surface); padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-2); min-width: 0; }
+.ez-metric-label { font: 600 .875rem/1.4 var(--font-sans); color: var(--ink-soft); }
+.ez-metric-value { font: 600 3.5rem/1 var(--font-sans); letter-spacing: -.04em; color: var(--ink); }
+.ez-metric-value.is-unmeasured { font-size: 1.125rem; letter-spacing: 0; line-height: 3.5rem; color: var(--ink-faint); }
+.ez-metric-note { font: .8125rem/1.45 var(--font-mono); color: var(--ink-faint); margin-top: auto; }
+
+/* ---- Field -------------------------------------------------------------------- */
+.ez-field { display: grid; gap: var(--space-2); font-size: .875rem; font-weight: 600; color: var(--ink); }
+.ez-field input, .ez-field select, .ez-field textarea, .ez-input { width: 100%; box-sizing: border-box; min-height: 44px; padding: var(--space-3) var(--space-4); border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); font: 400 1rem/1.4 var(--font-sans); transition: border-color var(--duration-fast) var(--ease); }
+.ez-field textarea { min-height: 112px; resize: vertical; }
+.ez-field input:focus-visible, .ez-field textarea:focus-visible, .ez-field select:focus-visible, .ez-input:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }
+.ez-help { font-weight: 400; font-size: .8125rem; color: var(--ink-soft); }
+.ez-field.is-invalid input, .ez-field.is-invalid textarea { border-color: var(--danger); }
+.ez-error { font-weight: 400; font-size: .8125rem; color: var(--danger); }
+.ez-lang { font: 500 .6875rem/1 var(--font-mono); letter-spacing: .08em; color: var(--ink-soft); border: 1px solid var(--rule); border-radius: var(--radius-sm); padding: 3px 6px; margin-left: var(--space-2); vertical-align: middle; }
+
+/* ---- Notice ------------------------------------------------------------------- */
+.ez-notice { border-radius: var(--radius-md); padding: var(--space-4) var(--space-5); background: var(--surface-alt); color: var(--ink); font-size: .9375rem; display: grid; gap: var(--space-1); }
+.ez-notice b { font: 600 .9375rem/1.4 var(--font-sans); color: var(--ink); }
+.ez-notice-warn { background: var(--amber); color: var(--on-amber); }
+.ez-notice-warn b { color: var(--on-amber); }
+.ez-notice-danger { background: var(--danger-quiet); color: var(--ink); }
+.ez-notice-danger b { color: var(--danger); }
+
+/* ---- Bands ---------------------------------------------------------------------- */
+.ez-band-alt { background: var(--surface-alt); border-block: 1px solid var(--rule); }
+.ez-band-deep {
+  /* A band DECLARES its palette and never inherits it (v1 rule): these are the Deep values from tokens.json,
+     restated so every component inside renders correctly whatever the viewer's theme. Keep in step with tokens.json. */
+  --canvas: #09241f; --surface: #102c26; --surface-alt: #163a32; --ink: #f5f7f6; --ink-soft: #bfd0c8; --ink-faint: #8fa89c;
+  --rule: rgba(255,255,255,.15); --rule-strong: #7d978b; --brand: #6cc39a; --danger: #f29a88; --danger-quiet: rgba(242,154,136,.14);
+  --signal-quiet: rgba(219,255,116,.12); --focus: #f0a35e; --pending-text: #f0c27a;
+  background: var(--canvas); color: var(--ink); color-scheme: dark; border-block: 1px solid var(--rule);
+}
+.ez-band-deep .ez-eyebrow { color: var(--signal); }
+.ez-band-deep p { color: var(--ink-soft); }
+.ez-band-signal { background: var(--signal); color: var(--signal-ink); padding-block: var(--space-5); }
+.ez-band-signal .ez-eyebrow { color: var(--signal-ink); margin: 0; }
+.ez-sequence { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-6); font-weight: 600; font-size: 1.0625rem; }
+.ez-sequence span + span { padding-left: var(--space-6); border-left: 1px solid currentColor; }
+
+/* ---- Header --------------------------------------------------------------------- */
+.ez-header { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; padding-block: var(--space-4); border-bottom: 1px solid var(--rule); }
+.ez-brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; font-weight: 700; font-size: 1.5rem; letter-spacing: -.05em; line-height: 1; }
+.ez-mark { position: relative; width: 40px; height: 40px; border-radius: 25%; background: var(--brand-deep); flex: none; }
+/* The E is the exact path from the mark (viewBox 64), used as a mask so it takes var(--signal). */
+.ez-mark::before { content: ""; position: absolute; inset: 0; background: var(--signal); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M17 18h31v9H28v6h17v8H28v6h21v9H17z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M17 18h31v9H28v6h17v8H28v6h21v9H17z'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.ez-brand small { display: block; font: 500 .5625rem/1.4 var(--font-mono); letter-spacing: .26em; margin-top: 4px; color: var(--ink-soft); }
+.ez-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); font-size: .9375rem; font-weight: 600; }
+.ez-nav a { color: var(--ink); text-decoration: none; }
+.ez-nav a:hover { text-decoration: underline; }
+
+/* ---- Table ----------------------------------------------------------------------- */
+.ez-table-wrap { overflow-x: auto; max-width: 100%; }
+.ez-table { width: 100%; border-collapse: collapse; font-size: .875rem; text-align: left; }
+.ez-table caption { caption-side: top; text-align: left; font-size: .8125rem; color: var(--ink-soft); padding-bottom: var(--space-3); }
+.ez-table th { font: 600 .8125rem/1.4 var(--font-sans); color: var(--ink-soft); padding: var(--space-3); border-bottom: 1px solid var(--rule-strong); }
+.ez-table td { padding: var(--space-3); border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ez-table th:first-child, .ez-table td:first-child { padding-left: 0; }
+.ez-table td.ez-num { font-family: var(--font-mono); text-align: right; }
+
+.ez-live { display: inline-block; width: 8px; height: 8px; border-radius: var(--radius-full); background: var(--signal); box-shadow: 0 0 0 2px var(--signal-ink); animation: ez-live 2.4s var(--ease) infinite; }
+@keyframes ez-live { 50% { opacity: .45; } }
+.ez-metric .ez-truth, .ez-answer-meta .ez-truth { align-self: flex-start; }
+.ez-field > .ez-lang, .ez-field .ez-label { justify-self: start; }
+.ez-mark { box-shadow: inset 0 0 0 1px var(--rule); }
+
+/* ---- Card: an object in a grid; one may be heavier (v1 rule) --------------- */
+.ez-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.ez-card { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); text-decoration: none; min-width: 0; transition: border-color var(--duration-fast) var(--ease); }
+a.ez-card:hover { border-color: var(--rule-strong); color: var(--ink); }
+.ez-card h4 { font-size: 1.125rem; }
+.ez-card p { margin: 0; font-size: .9375rem; color: var(--ink-soft); }
+.ez-card .ez-truth { align-self: flex-start; margin-top: var(--space-2); }
+.ez-card-lead { background: var(--surface-alt); border-color: var(--rule-strong); }
+.ez-card-lead h4 { font-size: 1.5rem; letter-spacing: -.02em; }
+
+/* ---- Tile: an app in the signed-in directory --------------------------------- */
+.ez-tile { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-3); align-items: start; padding: var(--space-4) var(--space-5); border: 1px solid var(--rule); border-radius: var(--radius-md); background: var(--surface); color: var(--ink); text-decoration: none; min-height: 44px; }
+a.ez-tile:hover { border-color: var(--rule-strong); color: var(--ink); }
+.ez-tile strong { font-weight: 600; }
+.ez-tile small { grid-column: 1 / -1; font: .8125rem/1.45 var(--font-mono); color: var(--ink-faint); }
+.ez-tile-off { background: var(--surface-alt); }
+.ez-pill { font: 500 .75rem/1.4 var(--font-sans); padding: 2px var(--space-2); border: 1px solid var(--rule-strong); border-radius: var(--radius-sm); color: var(--ink-soft); white-space: nowrap; }
+
+/* ---- Divider: two ways of doing one thing ----------------------------------- */
+.ez-divider { display: flex; align-items: center; gap: var(--space-3); margin-block: var(--space-5); font: 500 .75rem/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.ez-divider::before, .ez-divider::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+
+/* ---- Reveal: the finished state is the resting state (v1 rule) --------------
+   No opacity:0 outside the keyframe, so reduced motion leaves everything visible. */
+.ez-reveal { animation: ez-rise var(--duration-base) var(--ease) both; animation-delay: var(--d, 0s); }
+@keyframes ez-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
