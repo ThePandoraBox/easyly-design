@@ -22,6 +22,7 @@ export class BahiFrame extends LitElement {
     this.height = 'auto';
   }
 
+  // HARDCODED: the frame's padding 14px 16px and zero minimum height; source: this story frame's own choice, seen in the bahi-* snapshots.
   protected render() {
     return html`<div class="em" data-theme=${this.theme} lang="hi" style="min-height:0;padding:14px 16px;height:${this.height}">${unsafeHTML(this.body)}</div>`;
   }

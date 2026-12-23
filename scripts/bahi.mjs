@@ -6,6 +6,8 @@ import vm from 'node:vm';
 
 const SOURCE = 'artifact/components/bundle.css';
 const OUT = 'packages/design-kit/bahi';
+const CONTEXT = 60; // HARDCODED: characters of CSS quoted in a parse error; source: this script's own choice
+const LANGS = ['hi', 'en']; // HARDCODED: the languages of the parts; source: setLanguage in artifact/components/bundle.js
 
 // The files in load order. A part owns every rule whose first class is on its list; the order keeps later files stronger.
 const MODULES = [
@@ -48,7 +50,7 @@ function parse(text) {
       const open = css.indexOf('{', at);
       const close = css.indexOf('}', at);
       if (open < 0 || (close >= 0 && close < open)) {
-        if (css.slice(at, close < 0 ? undefined : close).trim()) throw new Error('text outside a rule near: ' + css.slice(at, at + 60));
+        if (css.slice(at, close < 0 ? undefined : close).trim()) throw new Error('text outside a rule near: ' + css.slice(at, at + CONTEXT));
         at = close < 0 ? css.length : close + 1;
         return rules;
       }
@@ -152,7 +154,7 @@ async function checkMarkup() {
   const { cases } = await import(path.resolve('src/bahi/cases.ts'));
   const bad = [];
   const covered = new Set(['esc', 'setLanguage']);
-  for (const lang of ['hi', 'en']) {
+  for (const lang of LANGS) {
     theirs.setLanguage(lang);
     ours.setLanguage(lang);
     for (const [name, ...args] of cases) {
@@ -162,9 +164,10 @@ async function checkMarkup() {
   }
   if (theirs.esc(`<a b="c">&'`) !== ours.esc(`<a b="c">&'`)) bad.push('esc differs');
   for (const name of Object.keys(theirs)) if (!(name in ours) || !covered.has(name)) bad.push(`${name} is in the artifact but is not covered here`);
-  return { bad, count: cases.length * 2 };
+  return { bad, count: cases.length * LANGS.length };
 }
 
+// HARDCODED: exit code 1 below means the split or the check failed; source: the Node.js process.exit convention.
 const check = process.argv.includes('--check');
 const source = fs.readFileSync(SOURCE, 'utf8');
 const files = build(source);
