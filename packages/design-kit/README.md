@@ -8,7 +8,7 @@ Install it from git, pinned by commit:
 "@easyly/design-kit": "git+https://github.com/ThePandoraBox/easyly-design.git#<40-hex commit>&path:/packages/design-kit"
 ```
 
-The exports are `./kit/base.css`, `./kit/fonts.css`, `./kit/print.css`, `./kit/tokens.css`, `./parts/em-screen.ts` and `./parts/icons.ts`. The parts are TypeScript source: the consumer's bundler compiles them. `lit` is a peer dependency.
+The `exports` map in `package.json` lists every path you can import. The parts are TypeScript source: the consumer's bundler compiles them. `lit` is a peer dependency.
 
 `bahi/` holds the ledger look (design system version 4), one file per part:
 
