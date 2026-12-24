@@ -1,0 +1,38 @@
+<!-- @dsCard height=288 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&display=swap">
+<style>
+  .cv { position: relative; width: 960px; height: 288px; background: var(--canvas); overflow: hidden; }
+  .cv svg { position: absolute; inset: 0; }
+  .cv .deep { fill: var(--brand-deep); }
+  .cv .sig { fill: var(--signal); }
+  .cv .brand { fill: var(--brand); }
+  .cv .amber { fill: var(--amber); }
+  .cv .rung-open { fill: none; stroke: var(--signal); stroke-width: 1.5; stroke-dasharray: 4 4; }
+  .cv .rung-done { fill: var(--signal); }
+  .cv .t { position: absolute; left: 40px; bottom: 36px; max-width: 440px; }
+  .cv .t h1 { font-family: var(--font-sans); font-weight: 600; font-size: 120px; line-height: .92; letter-spacing: -.05em; color: var(--ink); margin: 0; max-width: none; }
+  .cv .t p { font-family: var(--font-sans); font-size: 14px; color: var(--ink-soft); margin: 14px 0 0; max-width: none; }
+</style>
+<div class="cv">
+  <svg viewBox="0 0 960 288" width="960" height="288" aria-hidden="true">
+    <!--
+      blocks: brand-deep 400x176 (bleeds top and right), signal 160x112 (bleeds bottom and right), brand 96x112, amber 144x56; corners square (blocks), radius-sm on the rungs
+      arrangement: one deep slab with satellites below it, like the deep band over the lime sequence strip on the portfolio site
+      pattern: the evidence ladder. Five rungs rising left to right inside the slab: the first filled lime (Built, verified), four dashed lime outlines (not verified). Chosen because the README's first principle is evidence before polish
+      steps and radii: space-8 (72) pitch between rungs, space-6 (32) rung size, space-5 (24) rise, radius-sm 6
+    -->
+    <rect class="deep" x="560" y="0" width="400" height="176"/>
+    <rect class="sig" x="800" y="176" width="160" height="112"/>
+    <rect class="brand" x="704" y="176" width="96" height="112"/>
+    <rect class="amber" x="560" y="232" width="144" height="56"/>
+    <rect class="rung-done" x="592" y="120" width="32" height="32" rx="6"/>
+    <rect class="rung-open" x="664" y="96" width="32" height="32" rx="6"/>
+    <rect class="rung-open" x="736" y="72" width="32" height="32" rx="6"/>
+    <rect class="rung-open" x="808" y="48" width="32" height="32" rx="6"/>
+    <rect class="rung-open" x="880" y="24" width="32" height="32" rx="6"/>
+  </svg>
+  <div class="t">
+    <h1>Easyly</h1>
+    <p>The machine proposes. A person confirms. Every claim shows its proof.</p>
+  </div>
+</div>

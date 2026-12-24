@@ -1,0 +1,178 @@
+{
+  "manifestVersion": 3,
+  "name": "Easyly",
+  "namespace": "Easyly",
+  "files": [
+    "assets/Logos/README.md",
+    "assets/Mark/README.md",
+    "components/Button/README.md",
+    "components/Choice/README.md",
+    "components/ClothHeader/README.md",
+    "components/Draft/README.md",
+    "components/FoldedLine/README.md",
+    "components/FormLine/README.md",
+    "components/JobButton/README.md",
+    "components/Khata/README.md",
+    "components/LedgerLine/README.md",
+    "components/Note/README.md",
+    "components/Numbers/README.md",
+    "components/Popup/README.md",
+    "components/SingleColumn/README.md",
+    "components/Status/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "A press that does something."
+    },
+    {
+      "name": "Choice",
+      "group": "Forms",
+      "summary": "Small options to tap instead of typing."
+    },
+    {
+      "name": "ClothHeader",
+      "group": "Structure",
+      "summary": "The red cloth cover at the top of an app, with a running white stitch along its edge."
+    },
+    {
+      "name": "Draft",
+      "group": "Actions",
+      "summary": "What the app understood from one spoken or typed sentence, shown before anything is saved."
+    },
+    {
+      "name": "FoldedLine",
+      "group": "Forms",
+      "summary": "Says in one line what has already been decided, with a link to change it."
+    },
+    {
+      "name": "FormLine",
+      "group": "Forms",
+      "summary": "A question and its answer on one ruled line, the way a slip is filled in."
+    },
+    {
+      "name": "JobButton",
+      "group": "Actions",
+      "summary": "The four things a person does every day, one tap each, always in the same place."
+    },
+    {
+      "name": "Khata",
+      "group": "Ledger",
+      "summary": "Two facing sides of a ledger with a double red margin between them and a total at the foot."
+    },
+    {
+      "name": "LedgerLine",
+      "group": "Ledger",
+      "summary": "One entry: date, particulars, up to two numbers, and where it stands now."
+    },
+    {
+      "name": "Note",
+      "group": "Feedback",
+      "summary": "One plain sentence beside the thing it is about: what happened and what to do next."
+    },
+    {
+      "name": "Numbers",
+      "group": "Structure",
+      "summary": "The day in one ruled strip: at most five numbers, never boxes."
+    },
+    {
+      "name": "Popup",
+      "group": "Structure",
+      "summary": "A paper slip laid over the page for one job."
+    },
+    {
+      "name": "SingleColumn",
+      "group": "Structure",
+      "summary": "The page for the person on the other side of the counter: a farmer, a trader, a patient."
+    },
+    {
+      "name": "Status",
+      "group": "Feedback",
+      "summary": "A small word on a tinted ground that says where money or work stands."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Mark",
+      "tile": "l",
+      "order": [
+        "easyly-mark-bahi.svg",
+        "easyly-mark.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Mark/easyly-mark-bahi.svg",
+          "id": "1381da3393fd9f7776089aedd9b66787"
+        },
+        {
+          "path": "assets/Mark/easyly-mark.svg",
+          "id": "bd27df9286a8c0394c6d52b1b1cc85d6"
+        }
+      ]
+    },
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "favicon.svg",
+        "icon.png",
+        "og.png"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/favicon.svg",
+          "id": "5e7b713ad829909458255accc1aa4bdf"
+        },
+        {
+          "path": "assets/Logos/icon.png",
+          "id": "e5ac727f4065a06129b0fd124dcfa6c5"
+        },
+        {
+          "path": "assets/Logos/og.png",
+          "id": "c7a9a90e4e767d11b4c96f7a04baaed0"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Logos/favicon.svg": {
+        "store": "blob",
+        "id": "5e7b713ad829909458255accc1aa4bdf",
+        "bytes": 392,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/icon.png": {
+        "store": "blob",
+        "id": "e5ac727f4065a06129b0fd124dcfa6c5",
+        "bytes": 1291,
+        "type": "image/png"
+      },
+      "assets/Logos/og.png": {
+        "store": "blob",
+        "id": "c7a9a90e4e767d11b4c96f7a04baaed0",
+        "bytes": 65712,
+        "type": "image/png"
+      },
+      "assets/Mark/easyly-mark-bahi.svg": {
+        "store": "blob",
+        "id": "1381da3393fd9f7776089aedd9b66787",
+        "bytes": 193,
+        "type": "image/svg+xml"
+      },
+      "assets/Mark/easyly-mark.svg": {
+        "store": "blob",
+        "id": "bd27df9286a8c0394c6d52b1b1cc85d6",
+        "bytes": 193,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 67781
+  }
+}

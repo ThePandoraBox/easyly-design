@@ -1,0 +1,16 @@
+<!-- @dsCard height=300 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700&family=Tiro+Devanagari+Hindi&display=swap">
+<style>
+.cv{position:relative;width:960px;height:300px;background:var(--paper) var(--fibre);overflow:hidden}.cv svg{position:absolute;inset:0}
+.cv .cloth{fill:var(--cloth)}.cv .act{fill:var(--act)}.cv .card{fill:var(--card)}.cv .ink{fill:var(--ink)}.cv .lena{fill:var(--lena)}.cv .st{stroke:var(--on);stroke-width:3;stroke-dasharray:14 9;fill:none}.cv .cord{stroke:var(--on);stroke-width:7}.cv .m{stroke:var(--cloth);stroke-width:2}
+.cv .t{position:absolute;left:40px;bottom:34px;max-width:440px}.cv h1{font:400 112px/.95 var(--font-title);color:var(--ink);margin:0;max-width:none}.cv p{font:400 14px/1.4 var(--font-body);color:var(--mut);margin:12px 0 0;max-width:none}
+</style>
+<div class="cv"><svg viewBox="0 0 960 300" width="960" height="300" aria-hidden="true">
+<!-- blocks: cloth 400x300 (the closed bahi, bleeds top, right and bottom), act 80x300 (its spine), one card label with ink and lena bars
+arrangement: one tall book lying shut on the page, tied once with a cord
+pattern: a running stitch, because the README says the bahi is the model: a stitched cloth cover over one sheet of paper
+steps and radii: space-4 stitch inset, space-4 label inset, square corners -->
+<rect class="cloth" x="560" width="400" height="300"/><rect class="act" x="560" width="72" height="300"/>
+<path class="st" d="M648 300V18H960M648 282H960M576 0V300"/><path class="cord" d="M560 204H960"/>
+<path class="m" d="M512 0V300M518 0V300"/><rect class="card" x="720" y="64" width="176" height="96"/><rect class="ink" x="736" y="120" width="144" height="8"/><rect class="lena" x="736" y="136" width="96" height="8"/>
+</svg><div class="t"><h1>Easyly</h1><p>One sheet of paper under a cloth cover. The machine proposes, a person confirms.</p></div></div>
