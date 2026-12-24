@@ -103,6 +103,7 @@ jobs:
 
   preview:
     runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-latest"') }}
+    if: ${{ vars.PREVIEW_DEPLOY == 'on' }}
     timeout-minutes: 20 # E16 changeable: builder's choice, not a paper constant
     permissions:
       contents: read

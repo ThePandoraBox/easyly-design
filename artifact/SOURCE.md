@@ -5,7 +5,7 @@ Title: Easyly
 Fetch time: 2026-12-24T00:29:25+0530 (ZIP export, sha256 9e06661672839b2c06c63530139a0fce9e08a88957094836f4fb6c17a7b78e17)
 File count: 104
 
-The files beside this one are the export as is. sha256 of each, path relative to artifact/:
+The files beside this one are the export as is, except those listed under "Changed after export". sha256 of each, path relative to artifact/:
 
 ```
 f88243ee5be67c1bd8363a8e84c4651ba1d9baf4ce3d49c90dfb834f7aa85a5d  README.md
@@ -46,7 +46,7 @@ e2d8256fe1190ebcb2197a01d044601b7b0e22a80ae225f543b9e0232b6b35fa  archived/v3-ev
 1198a6a5f58ab5add471d56ac8ef4af9122fa6597fe7607d037a83e4e6f5340c  archived/v3-evidence-ledger/components/EvidenceLadder/README.md
 8c5e7cc1d937b6d909d7c8e20b075899847f882d721b64be99b55453e449b901  archived/v3-evidence-ledger/components/EvidenceLadder/preview.html
 f1a992e64ebcadfb6ecb63b79c375f09869889b8ebb324b857e535efd49e8560  archived/v3-evidence-ledger/components/Field/README.md
-946bfc985a81df5179f3601e439b3a5b7649b60ffe9dd12e828f56137f3eeeef  archived/v3-evidence-ledger/components/Field/preview.html
+925949b8d504f6268d090f02fe20420b3da3f2c842af925f66920b6543e1a266  archived/v3-evidence-ledger/components/Field/preview.html
 f0ff5b2642fcbac703722fd2f84d2d430a544fc7f857e9d33da4027bf11fa5cc  archived/v3-evidence-ledger/components/Header/README.md
 ebc58e4446240f1ee75798682e426912d9089e0f45d90caea6911ef66c21d47d  archived/v3-evidence-ledger/components/Header/preview.html
 f808dae463b7c856f0738a86bf9a717b30c5b33140b7cf76e218475c28c7be90  archived/v3-evidence-ledger/components/Metric/README.md
@@ -93,7 +93,7 @@ f6b9c749d1325828777906b52871693875969d89e3d1228f6fb12c44573d5c5b  components/For
 e3ece459b90f9764cb67591aed2af493d60c749ed077a00a8aee4bc1cf5b75f6  components/JobButton/README.md
 012cf5246bebf2ff37e1a00f9576333801d12f848d3c407f697787b67d5854d7  components/JobButton/preview.html
 7155d709f58a6c0e13e765030f2d9c0362b4914ff28eb12eb0d260d3f667b6e8  components/Khata/README.md
-14bf7670a018f84f305eb9b8c84683a5d782bea8ae0aead43ef81b1e65fcb4a1  components/Khata/preview.html
+173bb813c0454c929c5a802bfb80cb50d7a12ac4adadda27015df02acf591ac2  components/Khata/preview.html
 6a2042377248221ace80b11297bb6e709be9569dd8865938d525561107f33bb1  components/LedgerLine/README.md
 47fa4af78ffdaa341f484bd62734db19eb6f474054d2e89d5ceed1c62d215f33  components/LedgerLine/preview.html
 c1813cfde3c97bd72f2000736767b4d62394e5f9dc6dd56c0c0296cf018fdfcc  components/Note/README.md
@@ -103,7 +103,7 @@ d1404b89a4fcc35db929651259fecce1bfcce2ee6ddd1f560da438d92c0763ee  components/Not
 c073c27068ddd050027b96ec61e9a1cf8b717e26ddaa725aef0fb4dd222d2214  components/Popup/README.md
 3d23f98384f3a19d751ef94c3ff02030fe62bc82e9b41ed4e70525683d578e60  components/Popup/preview.html
 516dda333234f56e21b0231232f218322b3b3bfca57908bb86f65b4bee2c61cd  components/SingleColumn/README.md
-52ee1eb27be97df598831983f46cf1849967393b1aeab1a44e603fb9d77fdb33  components/SingleColumn/preview.html
+cd4f29019e9472ae216278b2943697327ecdb0efe26b3f5b35616c8fbdfc306f  components/SingleColumn/preview.html
 52aaa69a6158cc0678b8a558c7685fe19a01bdc8406ed4b4a32bed0533697f43  components/Status/README.md
 ea983622b5d0b035bcf3553d7dc4348068011043e09ad86f0586ea5291eaedc2  components/Status/preview.html
 82af6f234d68f009618db63fe92ae216f334021d3992b4744ed9085abfab2f50  components/bundle.css
@@ -113,3 +113,9 @@ ca8526366771ab1df2ad642b152d5b69a72e0aa41ef5b0a56a37ba4eca70fcdf  components/ind
 09348efe5f8fca6cefada30574225e12d929a4f130f1b6057b07820ed2cfb620  tokens.css
 4227fe37676db313053f3b4c3362bdb7587f934cf7b02e1585895ad108125ddf  tokens.json
 ```
+
+## Changed after export (M ruling 2ea6e038 points 3-4)
+
+- components/Khata/preview.html: person-looking names replaced with invented ones.
+- components/SingleColumn/preview.html: person-looking name replaced with an invented one.
+- archived/v3-evidence-ledger/components/Field/preview.html: phone number replaced with an all-zero one.
