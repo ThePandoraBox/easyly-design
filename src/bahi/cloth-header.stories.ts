@@ -1,3 +1,4 @@
+// provenance: made up. A made-up firm, made-up farmers and traders, made-up figures; no real person or firm.
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { expect } from 'storybook/test';
 import { icon } from '../parts/icons.ts';

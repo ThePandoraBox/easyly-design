@@ -1,3 +1,4 @@
+// provenance: made up. A made-up firm, made-up farmers and traders, made-up figures; no real person or firm.
 // provenance: made up. The arguments scripts/bahi.mjs draws with both the artifact's bundle.js and the parts here; the two must agree.
 export const cases: [string, ...unknown[]][] = [
   ['Numbers', [{ l: 'लेना', v: '₹3,37,149', s: '3 पार्टी', i: 'down', c: 'lena', d: { a: 'det', id: 'x"y' } }, { l: 'आज', v: '0' }]],
