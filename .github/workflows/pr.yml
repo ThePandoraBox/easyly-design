@@ -20,7 +20,7 @@ env:
 
 jobs:
   check:
-    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-26.04"') }}
     timeout-minutes: 30 # E16 changeable: builder's choice, not a paper constant
     steps:
       # Actions are pinned by full commit id.
@@ -81,7 +81,7 @@ jobs:
           if-no-files-found: ignore
 
   kinds-canary:
-    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-26.04"') }}
     timeout-minutes: 40 # E16 changeable: builder's choice, not a paper constant
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
@@ -102,7 +102,7 @@ jobs:
         run: pnpm run canary
 
   preview:
-    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-26.04"') }}
     if: ${{ vars.PREVIEW_DEPLOY == 'on' }}
     timeout-minutes: 20 # E16 changeable: builder's choice, not a paper constant
     permissions:
