@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "cb37f511ac3a3ab49b3b24a9b40eba2f14e7745792a3e50d3b44b389d1f03742"
+      "sha256": "87bbbbe2dc893b18df50f4fbbef9ae9ecc183a3683b30b19673ad8cd349bef2e"
     },
     {
       "path": "bahi/css/base.css",
@@ -109,7 +109,7 @@
     },
     {
       "path": "bahi/index.ts",
-      "sha256": "9cb0cbcff206788eef274cbe4be31942e72239aac4a0b401247de83daf2386d1"
+      "sha256": "0415a2284673ac3b08deaa0f7e0c84321bcb880e036b68dca59c5df7e63202b3"
     },
     {
       "path": "bahi/parts/button.ts",
@@ -161,7 +161,7 @@
     },
     {
       "path": "bahi/parts/text.ts",
-      "sha256": "356b64c52ccd04a9d3c22d4e70c86be9890a5bd5d70fcf62bc3134b6400aed09"
+      "sha256": "fc98f80ca86e681ec72175c24f67b1785d425f7f57c6e9d7b7f3d37b4f45c067"
     },
     {
       "path": "bahi/tokens.css",

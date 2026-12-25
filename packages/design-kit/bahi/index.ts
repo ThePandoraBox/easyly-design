@@ -1,4 +1,4 @@
-// The parts of the ledger look. Each returns markup to place inside an element with class "em"; esc every value a person can type first.
+// The parts of the ledger look. Each returns markup to place inside an element with class "em"; data values, FormLine value and placeholder and FormSelect values are escaped by the part, so pass those raw; esc every other value a person can type first.
 export { Button } from './parts/button.ts';
 export { Choice } from './parts/choice.ts';
 export { FoldedLine } from './parts/folded-line.ts';

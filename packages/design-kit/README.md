@@ -21,7 +21,7 @@ The CSS files are made from `artifact/` by `node scripts/bahi.mjs`; edit the art
 What a consumer must know:
 
 - Type checking the parts needs `allowImportingTsExtensions` on and `noImplicitOverride` off.
-- The `bahi` parts put their arguments in unescaped. Give every value a person can type to `esc` first.
+- The `bahi` parts escape these themselves, so pass them raw: the values of `data-` attributes (`values`, `d`), the `value` and `placeholder` of `FormLine`, and the option values of `FormSelect` (pass its selected `value` raw too). Every other argument goes in unescaped, labels, ids, option texts and the names in a data object included: give any of those a person can type to `esc` first.
 - `body`, `sheet` and `extra` of `em-screen` are trusted markup, drawn unescaped. Escape every value a person can type before it goes in.
 - `kit/print.css` is global: on paper it hides everything outside `.doc` and `.tbl`. Load it only where a kit paper is printed.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
