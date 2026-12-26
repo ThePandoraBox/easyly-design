@@ -12,9 +12,9 @@ export type J3AccountsPaperData = (
   | { section: 'table'; columns: string[]; rows: Row[] }
 )[];
 
-// Figures stand on the right. The kit's class for that also keeps them on one line, and on a phone they then run
-// into the next column, so the cell says it itself and a long figure takes a second line.
-const side = (column: string) => (column === 'balance' ? 'right' : 'left');
+// Four columns are too narrow for a phone, so a row takes two lines, the balance and last entry under the others.
+const second = (column: string) => ['balance', 'last-entry'].includes(column);
+const lines = (columns: string[]) => [columns.filter((c) => !second(c)), columns.filter(second)];
 
 // The printed list of accounts: its sections, top to bottom, in the order they are given.
 export class J3AccountsPaper extends LitElement {
@@ -62,8 +62,8 @@ export class J3AccountsPaper extends LitElement {
         return html`<div class="ttl"><span>${say(w, s.key)}</span> <span>${say(w, s.group)}</span></div>`;
       case 'table':
         return html`<table>
-          <thead><tr>${s.columns.map((c) => html`<th scope="col" align=${side(c)}>${say(w, c)}</th> `)}</tr></thead>
-          <tbody>${s.rows.map((r) => html`<tr>${s.columns.map((c) => html`<td align=${side(c)}>${this.cell(c, r)}</td> `)}</tr> `)}</tbody>
+          <thead>${lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<th scope="col" align="left">${say(w, c)}</th> `)}</tr> `)}</thead>
+          <tbody>${s.rows.map((r) => lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<td>${this.cell(c, r)}</td> `)}</tr> `))}</tbody>
         </table>`;
       default:
         return nothing;

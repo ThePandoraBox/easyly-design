@@ -21,8 +21,12 @@ export type J3LedgerPaperData = (
 )[];
 
 // Figures stand on the right. The kit's class for that also keeps them on one line, and on a phone they then run
-// into the next column, so the cell says it itself and a long figure takes a second line.
-const side = (column: string) => (['debit', 'credit', 'balance'].includes(column) ? 'right' : 'left');
+// into the next column, so the cell says it itself.
+const figure = (column: string) => ['debit', 'credit', 'balance'].includes(column);
+const side = (column: string) => (figure(column) ? 'right' : 'left');
+// Five columns are too narrow for a phone, so a row takes two lines, the figures under the date and particulars.
+const lines = (columns: readonly string[]) => [columns.filter((c) => !figure(c)), columns.filter(figure)];
+const span = (column: string) => (column === 'particulars' ? 2 : 1);
 
 // The printed ledger: its sections, top to bottom, in the order they are given.
 export class J3LedgerPaper extends LitElement {
@@ -75,11 +79,11 @@ export class J3LedgerPaper extends LitElement {
       case 'title':
         return html`<div class="ttl">${say(w, s.key)}</div>`;
       case 'account':
-        return html`<div class="two">${pair(own('account'), s.name)}${maybe('village', s.village)}${maybe('tax-id', s.taxId)}${period(s.period)}</div>`;
+        return html`<div>${pair(own('account'), s.name)}${maybe('village', s.village)}${maybe('tax-id', s.taxId)}${period(s.period)}</div>`;
       case 'table':
         return html`<table>
-          <thead><tr>${s.columns.map((c) => html`<th scope="col" align=${side(c)}>${say(w, c)}</th> `)}</tr></thead>
-          <tbody>${s.rows.map((r) => html`<tr>${s.columns.map((c) => html`<td align=${side(c)}>${this.cell(c, r)}</td> `)}</tr> `)}</tbody>
+          <thead>${lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<th scope="col" colspan=${span(c)} align=${side(c)}>${say(w, c)}</th> `)}</tr> `)}</thead>
+          <tbody>${s.rows.map((r) => lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<td colspan=${span(c)} align=${side(c)}>${this.cell(c, r)}</td> `)}</tr> `))}</tbody>
         </table>`;
       case 'closing':
         return html`<div class="two">${pair(own('closing'), balance(s.balance, w))} <div>${given(s.note) ? show(say(w, `${s.note}`)) : nothing}</div></div>`;
@@ -93,9 +97,10 @@ export class J3LedgerPaper extends LitElement {
   }
 
   protected render() {
-    return html`<div class="scrim"><div class="sheet wide"><div class="sb" tabindex="0"><div class="doc">
+    // No sheet around the paper: the kit's sheet scrolls, and on a phone the foot of the ledger was then out of sight.
+    return html`<div><div class="doc">
       ${(this.data ?? []).map((s) => html`${this.section(s)} `)}
-    </div></div></div></div>`;
+    </div></div>`;
   }
 }
 

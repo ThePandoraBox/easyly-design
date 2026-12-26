@@ -24,7 +24,7 @@ export const Default: Story = {
     await expect(part.textContent).not.toContain('j3-');
     const doc = part.querySelector('.doc');
     await expect([...part.querySelectorAll('th')].map((cell) => cell.textContent)).toEqual(['Date', 'Particulars', 'Debit', 'Credit', 'Balance']);
-    await expect([...part.querySelectorAll('tbody tr')].map((row) => row.children[3].textContent?.trim())).toEqual(['', '1,23,456.78', '', '', '1,23,456.78']);
+    await expect([...part.querySelectorAll('tbody tr')].map((row) => row.children[1].textContent?.trim()).filter((_, i) => i % 2)).toEqual(['', '1,23,456.78', '', '', '1,23,456.78']);
     await expect(doc?.querySelector('.wd')?.textContent?.trim().split(/\s+/)).toEqual(['fifteen', 'thousand', 'seven', 'hundred', 'six', 'twenty-eight', 'paise']);
     await expect(doc?.textContent?.trim()).toBe(part.textContent?.trim());
     // No figure or name is cut off or runs out of its cell, at the width the test runs at.
