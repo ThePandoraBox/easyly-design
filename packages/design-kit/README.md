@@ -1,6 +1,6 @@
 # @easyly/design-kit
 
-The four stylesheets and the two Lit parts of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
+The four stylesheets, the two Lit parts of the sample kit and the eight journey 3 parts of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
 
 Install it from git, pinned by commit:
 
@@ -17,6 +17,13 @@ The `exports` map in `package.json` lists every path you can import. The parts a
 - `bahi/parts/<part>.ts`: functions that return a part's markup. `bahi/index.ts` gives all of them.
 
 The CSS files are made from `artifact/` by `node scripts/bahi.mjs`; edit the artifact, not these. `kit/` and `bahi/` use the same class names, so a page loads one or the other.
+
+`parts/j3-<name>.ts` holds the journey 3 parts, one Lit element `em-j3-<name>` per file: `voucher-dialog`, `voucher-paper`, `ledger`, `ledger-paper`, `accounts`, `accounts-paper`, `bank-tiles` and `banks-settings`. Each takes two properties:
+
+- `data`: what to show, in the type its file gives (`J3LedgerData` for `j3-ledger`). Money, dates and signs arrive as text, ready to show. The part does no maths and no formatting.
+- `wording`: a plain object from key to word. A key it does not hold is drawn as the key. A part's own labels have keys that start with its file name, like `j3-ledger-totals`.
+
+They only show: they raise no events and hold no form fields. They draw unstyled unless the four `kit/` stylesheets are loaded and a parent element has the class `em`.
 
 What a consumer must know:
 
