@@ -1,0 +1,31 @@
+/* The calm page for the other side of a trade. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.solo{flex:1;min-height:0;overflow:auto;padding:14px 16px 18px}
+.solo>div{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.solo .card{margin:0}
+.hero{background:var(--cloth);color:var(--on);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.hero small{color:var(--onmut);display:block}
+.hero h2{font-size:calc(19px*var(--fs));margin-bottom:8px}
+.hero .amt{font-size:calc(34px*var(--fs));font-weight:800;line-height:1.1}
+.hero .acts .btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3)!important;color:#fff}
+.hero select{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:8px;padding:3px 6px;font-size:calc(12px*var(--fs));max-width:160px}
+.hero select option{color:#111}
+.h5{font-weight:700;font-size:calc(14px*var(--fs));display:flex;gap:7px;align-items:center;margin-bottom:8px}
+.rgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.rt{background:var(--sunk);border-radius:10px;padding:7px 8px;text-align:center;line-height:1.2}
+.rt small{display:block;color:var(--mut);font-size:calc(11.5px*var(--fs))}
+.rt b{font-size:calc(15px*var(--fs))}
+@media(max-width:700px){
+  .rgrid{grid-template-columns:1fr 1fr}
+}
+.solo{background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 3px),rgba(90,55,35,.09) calc(12.5% - 1px),rgba(255,255,255,.20) 12.5%)}
+[data-theme=dark] .solo{background-image:none}
+.h5{font:400 calc(19px*var(--fs))/1.25 var(--t)}
+.solo{padding:12px 16px 20px}
+.solo>div{gap:10px}
+.hero{background:none;color:var(--ink);border-radius:0;padding:4px 0 8px;border-bottom:3px double var(--cloth)}
+.hero small{color:var(--mut)}
+.hero h2{font:400 calc(24px*var(--fs))/1.3 var(--t);margin:0}
+.hero .amt{font:400 calc(36px*var(--fs))/1.2 var(--t)}
+.hero .acts .btn,.hero select{background:none;border-color:var(--mut)!important;color:var(--ink)}
+.rt{background:none;border-radius:0;border-bottom:1px solid var(--line);padding:4px}
+.rgrid{gap:0 10px}

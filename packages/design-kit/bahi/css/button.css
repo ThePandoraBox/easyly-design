@@ -1,0 +1,17 @@
+/* Buttons and text links. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.btn{display:inline-flex;gap:6px;align-items:center;justify-content:center;min-height:36px;padding:6px 14px;border-radius:10px;border:1px solid var(--line)!important;background:var(--card);font-weight:600;font-size:calc(13px*var(--fs));white-space:nowrap}
+.btn:hover{border-color:var(--katha)!important}
+.btn.pri{background:var(--act);border-color:var(--act)!important;color:var(--on)}
+.btn.gold{background:var(--katha);border-color:var(--katha)!important;color:#fff}
+.btn.big{min-height:var(--tap);padding:8px 18px;font-size:calc(14.5px*var(--fs))}
+.btn.wa{background:#1fa855;border-color:#1fa855!important;color:#fff}
+.btn kbd{font:inherit;font-size:.78em;opacity:.7;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+.lnk{color:var(--act);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.btn{border-radius:var(--r);background:none;border-color:var(--mut)!important}
+.btn.pri,.btn.gold{background:var(--act);border-color:var(--act)!important;color:var(--on)}
+.btn.wa{background:none;border-color:var(--mut)!important;color:var(--ink)}
+.btn:not(.pri):not(.gold):hover{background:var(--shade)}
+.btn kbd{display:none}
+.lnk{color:var(--act)}
+[data-theme=dark] .lnk{color:var(--dena)}

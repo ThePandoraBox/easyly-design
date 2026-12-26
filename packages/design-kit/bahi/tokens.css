@@ -1,0 +1,119 @@
+/* Easyly — generated from tokens.json */
+:root, [data-theme="light"] {
+  --paper: #efe8dc; /* The page. Always carries the paper fibre texture. */
+  --card: #f7f2e8; /* A slip on top of the page: popups, the gate, book labels. */
+  --sunk: #e5dccd; /* Pressed paper: a draft message, a quiet fill. */
+  --ink: #241c18; /* All writing, single rules under a heading, a chosen Choice. */
+  --mut: #65574d; /* Labels, dates and second lines. Passes 4.5:1 on paper, card and sunk. */
+  --line: #cfc2b0; /* The hairline between two ledger lines. Decorative. */
+  --cloth: #741f1d; /* The cover: header bar, books, the gate, and the double red margin. Always carries the weave. */
+  --act: #8a2623; /* The one action that matters on a screen. A fill, with on as its text. Never text in the dark theme. */
+  --on: #fbf6ec; /* Text and stitching on cloth and on act. */
+  --onmut: #e5c8bc; /* Second-line text on cloth. */
+  --katha: #75432f; /* Quiet brown for a hover or a small mark. */
+  --shade: #e6dac8; /* Hover and the selected ledger line. */
+  --lena: #27406a; /* Money to receive, in indigo ink. Also done or arrived. */
+  --lena-bg: #dbe0e6; /* Ground for a receive Status. */
+  --dena: #9c2520; /* Money to pay, in red ink. Also text links in the dark theme. */
+  --dena-bg: #eed8cf; /* Ground for a pay Status. */
+  --wait: #6f4413; /* Late, missing or waiting. Always with its word. */
+  --wait-bg: #e8dac3; /* Ground for a waiting Status. */
+  --shadow: 0 10px 30px rgba(50,25,15,.22); /* Popups and the guide tip. */
+}
+[data-theme="dark"] {
+  --paper: #1c1614;
+  --card: #241d1a;
+  --sunk: #2f2622;
+  --ink: #efe6d9;
+  --mut: #b3a496;
+  --line: #463a33;
+  --cloth: #561817;
+  --act: #a63a33;
+  --on: #fbf6ec;
+  --onmut: #dcb9ad;
+  --katha: #cfa28c;
+  --shade: #3a2e28;
+  --lena: #a6bfe2;
+  --lena-bg: #27313f;
+  --dena: #f09a8b;
+  --dena-bg: #45231e;
+  --wait: #dcb684;
+  --wait-bg: #3a2e1f;
+  --shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+:root {
+  --space-1: 4px; /* Above and below a second line. */
+  --space-2: 8px; /* Between Choices and between buttons. */
+  --space-3: 12px; /* Phone page margin. */
+  --space-4: 16px; /* Desktop page margin. */
+  --space-5: 24px; /* Between two sections of a page. */
+  --space-6: 40px; /* Around a page title. */
+  --radius-sm: 2px; /* Status, tick boxes, book labels. */
+  --radius-md: 4px; /* Buttons, Choices, popups. Nothing is rounder than this. */
+  --font-title: "Tiro Devanagari Hindi", "Noto Serif Devanagari", Georgia, serif;
+  --font-body: "Mukta", "Noto Sans Devanagari", system-ui, sans-serif;
+  --text-title-page: 400 42px/1.15 var(--font-title); /* One per page. */
+  --text-title-amount: 400 36px/1.2 var(--font-title); /* The one amount on a single-column page. */
+  --text-title-popup: 400 20px/1.25 var(--font-title); /* Popup titles and the firm name. */
+  --text-title-side: 400 18px/1.4 var(--font-title); /* Headings inside a page, with a rule under them. */
+  --text-figure: 700 21px/1.2 var(--font-body); /* The five numbers. Tabular figures, Indian grouping. */
+  --text-answer: 600 17px/1.4 var(--font-body); /* What a person typed or chose in a form. */
+  --text-body: 400 15px/1.4 var(--font-body); /* Ledger lines and running text. */
+  --text-second: 400 13px/1.3 var(--font-body); /* Second lines, dates, column heads. */
+}
+.title-page {
+  font-family: var(--font-title);
+  font-size: 42px;
+  line-height: 1.15;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title-amount {
+  font-family: var(--font-title);
+  font-size: 36px;
+  line-height: 1.2;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title-popup {
+  font-family: var(--font-title);
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.title-side {
+  font-family: var(--font-title);
+  font-size: 18px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.figure {
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.answer {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body {
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.second {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.3;
+  font-weight: 400;
+  letter-spacing: 0;
+}

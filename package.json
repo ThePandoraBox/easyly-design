@@ -12,6 +12,7 @@
     "screenshots": "playwright test",
     "fonts": "node scripts/fonts.mjs",
     "kinds": "node scripts/kinds.mjs",
+    "bahi": "node scripts/bahi.mjs --check",
     "canary": "node scripts/canary.mjs"
   },
   "devDependencies": {

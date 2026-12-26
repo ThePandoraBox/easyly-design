@@ -20,7 +20,7 @@ env:
 
 jobs:
   check:
-    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-26.04"') }} # HARDCODED: runner image of the snapshot baselines; source: M ruling 50a6657b point 4
     timeout-minutes: 30 # E16 changeable: builder's choice, not a paper constant
     steps:
       # Actions are pinned by full commit id.
@@ -46,6 +46,10 @@ jobs:
       # Devanagari and Gurmukhi fonts (SIL OFL-1.1): downloaded from pinned notofonts releases into the runner user's font folder, sha256 checked; no sudo, nothing committed.
       - name: Fonts
         run: pnpm run fonts
+
+      # The ledger look's files per part are the design artifact, split; a drift between the two fails here.
+      - name: Bahi matches the artifact
+        run: pnpm run bahi
 
       - name: Build
         run: pnpm run build
@@ -77,7 +81,7 @@ jobs:
           if-no-files-found: ignore
 
   kinds-canary:
-    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-26.04"') }} # HARDCODED: runner image of the snapshot baselines; source: M ruling 50a6657b point 4
     timeout-minutes: 40 # E16 changeable: builder's choice, not a paper constant
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0 E16 source: pin of easyly-runtime .github/workflows/pr.yml
@@ -98,7 +102,7 @@ jobs:
         run: pnpm run canary
 
   preview:
-    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-latest"') }}
+    runs-on: ${{ fromJSON(vars.CHECK_RUNS_ON || '"ubuntu-26.04"') }} # HARDCODED: runner image of the snapshot baselines; source: M ruling 50a6657b point 4
     if: ${{ vars.PREVIEW_DEPLOY == 'on' }}
     timeout-minutes: 20 # E16 changeable: builder's choice, not a paper constant
     permissions:

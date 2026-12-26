@@ -6,12 +6,14 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 
 - `src/screens/<id>.stories.ts` is one story file per kit screen: `title: 'Screens/<id>'`, one export `Default`, a `play` function with `expect`.
 - `packages/design-kit/` is the package `@easyly/design-kit`: the files of `src/kit` and `src/parts` live there, and those two paths are symlinks into it. A changed file there takes a new sha256 in its `contract/<version>/manifest.json`.
+- `packages/design-kit/bahi/` is the ledger look, one file per part. Its `css/` and `tokens.css` are made from `artifact/` by `node scripts/bahi.mjs` and never edited by hand; its `parts/` must draw the same markup as `artifact/components/bundle.js`.
+- `src/bahi/` holds one story per ledger part, drawn in a shadow root (`frame.ts`) in both themes, and `cases.ts`, the arguments the markup check uses.
 - `src/parts/` holds the Lit parts. A part takes every string as an argument and imports no fixture.
 - `src/fixtures/data.sample.ts` is the one fixture: made-up data, figures fixed in it, a `provenance:` line in its first lines.
 - `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it) and `fonts.css`, which names Noto Sans Devanagari and Gurmukhi (SIL OFL-1.1) by family; the fonts are installed on the runner by `scripts/fonts.mjs` and are never committed.
 - `.storybook/preview.ts` switches the accessibility test to `error` for every story. A story file never changes it.
 - `snapshots/` holds the committed screenshots `<storyId>__<view>.png`, view `desktop`, `phone` or `print`. They are made on the CI runner only.
-- `scripts/` holds `fonts.mjs` (the runner font install), `shots.ts` (the screenshots), `kinds.mjs` (the test-kinds count), `canary.mjs` (the breakage proof) and `kit-install.mjs` (a clean consumer install of the package).
+- `scripts/` holds `fonts.mjs` (the runner font install), `shots.ts` (the screenshots), `kinds.mjs` (the test-kinds count), `canary.mjs` (the breakage proof), `bahi.mjs` (the split of the artifact and its check) and `kit-install.mjs` (a clean consumer install of the package).
 - `.github/workflows/pr.yml` is the pull-request check. The commands below are the ones it runs.
 
 ## Commands
@@ -20,6 +22,7 @@ Run from the repository root, in this order:
 
 - Install: `pnpm install --frozen-lockfile --ignore-scripts`, then once `pnpm exec playwright install chromium` for the browser
 - Fonts (downloads the two pinned Noto fonts into the user font folder, checks sha256 and licence text): `pnpm run fonts`
+- Bahi (the ledger look's files match `artifact/`): `pnpm run bahi`. After a new artifact export run `node scripts/bahi.mjs`, then update the manifest
 - Build: `pnpm run build`
 - Test (interaction and accessibility, every story): `pnpm run test`
 - Screenshots (compare with `snapshots/`, after the build): `pnpm run screenshots`

@@ -1,0 +1,5 @@
+/* What is already decided, in one line. Made by scripts/bahi.mjs from artifact/; do not edit. */
+.more{display:flex;justify-content:space-between;gap:10px;align-items:center;min-height:var(--tap);width:100%;border-bottom:1px solid var(--line)!important;color:var(--mut);font-size:calc(14.5px*var(--fs))!important}
+.more b{color:var(--ink);font-weight:600}
+.more u{color:var(--act);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+[data-theme=dark] .more u{color:var(--dena)}

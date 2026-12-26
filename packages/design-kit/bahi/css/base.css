@@ -1,0 +1,25 @@
+/* Text size, tap size, faces, money colours and what every part shares. Made by scripts/bahi.mjs from artifact/; do not edit. */
+:root{--r:var(--radius-md);--r2:var(--radius-sm);--fs:1;--tap:44px;--f:var(--font-body);--t:var(--font-title)}
+.em[data-scale="2"]{--fs:1.12;--tap:48px}
+.em[data-scale="3"]{--fs:1.26;--tap:54px}
+.em,.em *{box-sizing:border-box}
+.em{position:relative;overflow:hidden;background:var(--paper);color:var(--ink);font:400 calc(14px*var(--fs))/1.45 var(--f);display:flex;flex-direction:column;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+.em :where(button){font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0;text-align:inherit}
+.em :where(a){color:inherit;text-decoration:none}
+.em input,.em select{font:inherit;color:inherit}
+.em h1,.em h2,.em h3,.em h4,.em p{margin:0}
+.ic{width:1.25em;height:1.25em;flex:none;vertical-align:-.22em}
+.em :focus-visible{outline:2px solid var(--katha);outline-offset:2px}
+.hint{color:var(--mut);font-size:calc(12px*var(--fs))}
+.lena{color:var(--lena)}
+.dena{color:var(--dena)}
+.warnc{color:var(--wait)}
+@media(max-width:700px){
+  .em{height:auto;min-height:780px}
+}
+.em{background:var(--paper) var(--fibre);font-size:calc(15px*var(--fs));line-height:1.4}
+.em ::selection{background:var(--shade)}
+.em :focus-visible{outline-color:var(--act)}
+.lena{color:var(--lena)}
+.dena{color:var(--dena)}
+[data-theme=dark] :focus-visible{outline-color:var(--ink)}
