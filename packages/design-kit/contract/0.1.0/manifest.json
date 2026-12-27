@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "ff192745bd536bae8a912411d25a820cd945fd476e9d3b38fda0f3c549806dfa"
+      "sha256": "96874ecfdc1e0b19b13875502a218ba4428179e7c3992096a1ecaf876dc11afe"
     },
     {
       "path": "bahi/css/base.css",
@@ -185,7 +185,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "cd10fed61a96a7fc0e52ea2a325e2f8c5ad10a16372348f336d47c7e3997f938"
+      "sha256": "99fd3671bc234228b41c80c924df1b824107cbf4ade76d3dc386ae9699fccc61"
     },
     {
       "path": "parts/em-screen.ts",
@@ -194,14 +194,6 @@
     {
       "path": "parts/icons.ts",
       "sha256": "e561a88d69f7cbd246beb9c7aac9a8bcd23e6c6b9ac528847a096d1adc2dd78b"
-    },
-    {
-      "path": "parts/j3-accounts-paper.ts",
-      "sha256": "c72a0f3314981207b5bad388683723487cb14dbb1042c05fd23ca6c3d14f4153"
-    },
-    {
-      "path": "parts/j3-accounts.ts",
-      "sha256": "a6214044cfda209db1265ca6dcbf7d467705d90e3aca0cda99b7a4d527fd18d6"
     },
     {
       "path": "parts/j3-bank-tiles.ts",
@@ -214,18 +206,6 @@
     {
       "path": "parts/j3-common.ts",
       "sha256": "c7d9bd9cdcd4a108f9e60f5acdc1db1f32b6b0d76c409dec9da9d10e566329d2"
-    },
-    {
-      "path": "parts/j3-ledger-paper.ts",
-      "sha256": "387dbe4434cb42e5d908839f6778a6438225fd72f534eda65cc8b59dc845c0b7"
-    },
-    {
-      "path": "parts/j3-ledger.ts",
-      "sha256": "7d82391f360682ca675d7857e2d52f6ba020a685d33af300fc5553e1270f05b8"
-    },
-    {
-      "path": "parts/j3-voucher-dialog.ts",
-      "sha256": "1d6dcc5100391939c0fe32275ffa810f65a7c59d056e7846ba9ce3c8e5fb6dc0"
     },
     {
       "path": "parts/j3-voucher-paper.ts",
