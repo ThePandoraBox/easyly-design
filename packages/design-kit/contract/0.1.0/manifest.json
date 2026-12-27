@@ -217,7 +217,7 @@
     },
     {
       "path": "parts/j3-ledger-paper.ts",
-      "sha256": "f58d271b6c2e4b7e93f061d3db6433bc71ee0845981952fd7b7dd24b063b1c1f"
+      "sha256": "c10c599d503db2ce911331e6a1580a2196c6957f9141469eec71dbb7e671da80"
     },
     {
       "path": "parts/j3-ledger.ts",

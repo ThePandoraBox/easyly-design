@@ -45,6 +45,12 @@ export class J3LedgerPaper extends LitElement {
     return this;
   }
 
+  // The part itself is what the kit's screen lays out, so it must be able to shrink for the box inside it to scroll.
+  connectedCallback() {
+    super.connectedCallback();
+    Object.assign(this.style, { display: 'flex', flexDirection: 'column', minHeight: '0' });
+  }
+
   // One cell, by the name of its column, so the cells keep the order of the columns.
   private cell(column: string, r: Row) {
     switch (column) {
@@ -97,8 +103,9 @@ export class J3LedgerPaper extends LitElement {
   }
 
   protected render() {
-    // No sheet around the paper: the kit's sheet scrolls, and on a phone the foot of the ledger was then out of sight.
-    return html`<div><div class="doc">
+    // No sheet around the paper: the kit's sheet has a height limit, and on a phone the foot of the ledger was then out
+    // of sight. This box scrolls only where the kit's screen has a fixed height; on a phone the screen grows instead.
+    return html`<div style="min-height:0;overflow:auto" tabindex="0"><div class="doc">
       ${(this.data ?? []).map((s) => html`${this.section(s)} `)}
     </div></div>`;
   }
