@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import type { AddressInfo } from 'node:net';
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 // One screenshot per story and view: <storyId>__desktop.png, __phone.png, __print.png in snapshots/.
 // The built Storybook (pnpm run build) is served from a small server whose port the system chooses.
@@ -34,6 +34,28 @@ test.afterAll(() => {
   server.close();
 });
 
+// The paper tables at phone width: every run of non-space characters is on one line and inside its own cell. A picture
+// with a split or a run-out figure is never taken as the reference, so this runs before the comparison.
+const brokenTokens = (page: Page) =>
+  page.evaluate(() => {
+    const bad: string[] = [];
+    for (const cell of document.querySelectorAll('.doc table :is(th,td)')) {
+      const box = cell.getBoundingClientRect();
+      const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
+      for (let node = walk.nextNode(); node; node = walk.nextNode()) {
+        for (const m of (node.textContent ?? '').matchAll(/\S+/g)) {
+          const range = document.createRange();
+          range.setStart(node, m.index);
+          range.setEnd(node, m.index + m[0].length);
+          const rects = [...range.getClientRects()].filter((r) => r.width > 0);
+          if (rects.some((r) => Math.abs(r.top + r.bottom - rects[0].top - rects[0].bottom) > rects[0].height)) bad.push('split ' + m[0]);
+          if (rects.some((r) => r.left < box.left - 0.5 || r.right > box.right + 0.5)) bad.push('out of its cell ' + m[0]);
+        }
+      }
+    }
+    return bad;
+  });
+
 // The view is the project of playwright.config.ts: desktop, phone (360 wide) or print (794 wide, print media).
 // The file written is snapshots/<storyId>__<view>.png, for the print view snapshots/<storyId>__print.png.
 for (const id of ids) {
@@ -43,6 +65,7 @@ for (const id of ids) {
     // The kit hides every screen but a paper when printing, so the element is waited for as attached, not visible.
     await page.waitForSelector('.sb-show-main .em', { state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
+    if (info.project.name === 'phone') expect(await brokenTokens(page), 'paper table at phone width').toEqual([]);
     await expect(page).toHaveScreenshot(id + '.png', { fullPage: true });
   });
 }
