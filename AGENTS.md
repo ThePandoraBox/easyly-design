@@ -7,6 +7,7 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 - `src/screens/<id>.stories.ts` is one story file per kit screen: `title: 'Screens/<id>'`, one export `Default`, a `play` function with `expect`.
 - `packages/design-kit/` is the package `@easyly/design-kit`: the files of `src/kit` and `src/parts` live there, and those two paths are symlinks into it. A changed file there takes a new sha256 in its `contract/<version>/manifest.json`.
 - `packages/design-kit/bahi/` is the ledger look, one file per part. Its `css/` and `tokens.css` are made from `artifact/` by `node scripts/bahi.mjs` and never edited by hand; its `parts/` must draw the same markup as `artifact/components/bundle.js`.
+- `src/paper-table/` holds two stories of a paper table with long made-up figures and words, from `src/fixtures/paper-table.sample.ts`.
 - `src/bahi/` holds one story per ledger part, drawn in a shadow root (`frame.ts`) in both themes, and `cases.ts`, the arguments the markup check uses.
 - `src/parts/` holds the Lit parts. A part takes every string as an argument and imports no fixture.
 - `src/parts/j3-*.ts` are the eight journey 3 parts (voucher, ledger, accounts and banks) and `j3-common.ts`, their shared helper. They draw `data` with words looked up in `wording`, and do no maths and no formatting. They look a word up by its key, and draw the key when `wording` has none.
@@ -15,7 +16,7 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 - `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it) and `fonts.css`, which names Noto Sans Devanagari and Gurmukhi (SIL OFL-1.1) by family; the fonts are installed on the runner by `scripts/fonts.mjs` and are never committed.
 - `.storybook/preview.ts` switches the accessibility test to `error` for every story. A story file never changes it.
 - `snapshots/` holds the committed screenshots `<storyId>__<view>.png`, view `desktop`, `phone` or `print`. They are made on the CI runner only.
-- `scripts/` holds `fonts.mjs` (the runner font install), `shots.ts` (the screenshots), `kinds.mjs` (the test-kinds count), `canary.mjs` (the breakage proof), `bahi.mjs` (the split of the artifact and its check) and `kit-install.mjs` (a clean consumer install of the package).
+- `scripts/` holds `fonts.mjs` (the runner font install), `shots.ts` (the screenshots; in the phone view it also fails on a `.doc` table that splits a figure or word or runs it out of its cell), `kinds.mjs` (the test-kinds count), `canary.mjs` (the breakage proof), `bahi.mjs` (the split of the artifact and its check) and `kit-install.mjs` (a clean consumer install of the package).
 - `.github/workflows/pr.yml` is the pull-request check. The commands below are the ones it runs.
 
 ## Commands
