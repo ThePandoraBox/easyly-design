@@ -63,7 +63,7 @@ export class J3AccountsPaper extends LitElement {
       case 'table':
         return html`<table>
           <thead>${lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<th scope="col" align="left">${say(w, c)}</th> `)}</tr> `)}</thead>
-          <tbody>${s.rows.map((r) => lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<td>${this.cell(c, r)}</td> `)}</tr> `))}</tbody>
+          <tbody>${s.rows.map((r) => lines(s.columns).map((line, i) => html`<tr style=${i ? nothing : 'break-after:avoid'}>${line.map((c) => html`<td>${this.cell(c, r)}</td> `)}</tr> `))}</tbody>
         </table>`;
       default:
         return nothing;

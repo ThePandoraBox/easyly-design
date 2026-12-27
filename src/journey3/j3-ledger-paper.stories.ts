@@ -27,6 +27,11 @@ export const Default: Story = {
     await expect([...part.querySelectorAll('tbody tr')].map((row) => row.children[1].textContent?.trim()).filter((_, i) => i % 2)).toEqual(['', '1,23,456.78', '', '', '1,23,456.78']);
     await expect(doc?.querySelector('.wd')?.textContent?.trim().split(/\s+/)).toEqual(['fifteen', 'thousand', 'seven', 'hundred', 'six', 'twenty-eight', 'paise']);
     await expect(doc?.textContent?.trim()).toBe(part.textContent?.trim());
+    // Every heading stands over its figures.
+    const sides = (selector: string) => [...part.querySelectorAll(selector)].map((cell) => getComputedStyle(cell).textAlign.replace('-webkit-', ''));
+    await expect(sides('thead th')).toEqual(sides('tbody tr:nth-child(-n+2) td'));
+    // A printed page does not end between the two lines of an entry.
+    await expect([...part.querySelectorAll('tbody tr')].map((row) => getComputedStyle(row).breakAfter === 'avoid')).toEqual([...part.querySelectorAll('tbody tr')].map((_, i) => i % 2 === 0));
     // No figure or name is cut off or runs out of its cell, at the width the test runs at.
     for (const cell of part.querySelectorAll('td')) await expect(cell.scrollWidth).toBeLessThanOrEqual(cell.clientWidth);
   },

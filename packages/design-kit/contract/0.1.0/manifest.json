@@ -197,7 +197,7 @@
     },
     {
       "path": "parts/j3-accounts-paper.ts",
-      "sha256": "c738ee53960982bc4527001712222df80b738bf42d76481809188e780d653472"
+      "sha256": "c72a0f3314981207b5bad388683723487cb14dbb1042c05fd23ca6c3d14f4153"
     },
     {
       "path": "parts/j3-accounts.ts",
@@ -217,7 +217,7 @@
     },
     {
       "path": "parts/j3-ledger-paper.ts",
-      "sha256": "c10c599d503db2ce911331e6a1580a2196c6957f9141469eec71dbb7e671da80"
+      "sha256": "387dbe4434cb42e5d908839f6778a6438225fd72f534eda65cc8b59dc845c0b7"
     },
     {
       "path": "parts/j3-ledger.ts",

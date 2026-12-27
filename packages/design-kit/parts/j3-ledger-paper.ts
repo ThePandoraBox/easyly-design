@@ -21,7 +21,7 @@ export type J3LedgerPaperData = (
 )[];
 
 // Figures stand on the right. The kit's class for that also keeps them on one line, and on a phone they then run
-// into the next column, so the cell says it itself.
+// into the next column, so the cell says it itself. The kit puts headings on the left, so a heading says it as a style.
 const figure = (column: string) => ['debit', 'credit', 'balance'].includes(column);
 const side = (column: string) => (figure(column) ? 'right' : 'left');
 // Five columns are too narrow for a phone, so a row takes two lines, the figures under the date and particulars.
@@ -88,8 +88,8 @@ export class J3LedgerPaper extends LitElement {
         return html`<div>${pair(own('account'), s.name)}${maybe('village', s.village)}${maybe('tax-id', s.taxId)}${period(s.period)}</div>`;
       case 'table':
         return html`<table>
-          <thead>${lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<th scope="col" colspan=${span(c)} align=${side(c)}>${say(w, c)}</th> `)}</tr> `)}</thead>
-          <tbody>${s.rows.map((r) => lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<td colspan=${span(c)} align=${side(c)}>${this.cell(c, r)}</td> `)}</tr> `))}</tbody>
+          <thead>${lines(s.columns).map((line) => html`<tr>${line.map((c) => html`<th scope="col" colspan=${span(c)} style="text-align:${side(c)}">${say(w, c)}</th> `)}</tr> `)}</thead>
+          <tbody>${s.rows.map((r) => lines(s.columns).map((line, i) => html`<tr style=${i ? nothing : 'break-after:avoid'}>${line.map((c) => html`<td colspan=${span(c)} align=${side(c)}>${this.cell(c, r)}</td> `)}</tr> `))}</tbody>
         </table>`;
       case 'closing':
         return html`<div class="two">${pair(own('closing'), balance(s.balance, w))} <div>${given(s.note) ? show(say(w, `${s.note}`)) : nothing}</div></div>`;
