@@ -17,17 +17,18 @@
 .doc .wd{margin-top:8px;border:1px solid #999;border-radius:4px;padding:4px 8px;font-size:11.5px}
 .doc .sign{display:flex;justify-content:space-between;margin-top:26px;font-size:11.5px;color:#444}
 /* Phone: a table of four or more columns draws each row as a grid, so that no figure or word is split or run into its neighbour.
-   Header and body rows share the columns: three, or two for a table of four. Screen only; paper and desktop keep the table. */
+   Header and body rows share the columns: three, or two for a table of four. Screen only; paper and desktop keep the table.
+   The three journey 3 papers lay their own rows out, so none of these rules reaches them. */
 @media screen and (max-width:640px){
-  .doc{padding:12px 8px}
-  .doc th,.doc td{padding:4px 3px;overflow-wrap:normal}
-  .doc table:has(th:nth-child(4)),.doc table:has(th:nth-child(4)) :is(thead,tbody){display:block}
-  .doc table:has(th:nth-child(4)) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px dotted #bbb}
-  .doc table:has(th:nth-child(4):last-child) tr{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .doc table:has(th:nth-child(4)) :is(th,td){width:auto!important;min-width:0;border:0;white-space:normal}
-  .doc table:has(th:nth-child(4)) thead tr{border-top:1px solid #111;border-bottom:1px solid #111}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)){padding:12px 8px}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) th,.doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) td{padding:4px 3px;overflow-wrap:normal}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) table:has(th:nth-child(4)),.doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) table:has(th:nth-child(4)) :is(thead,tbody){display:block}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) table:has(th:nth-child(4)) tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px dotted #bbb}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) table:has(th:nth-child(4):last-child) tr{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) table:has(th:nth-child(4)) :is(th,td){width:auto!important;min-width:0;border:0;white-space:normal}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) table:has(th:nth-child(4)) thead tr{border-top:1px solid #111;border-bottom:1px solid #111}
   /* Five columns: the date and the particulars, then debit, credit and balance side by side under them. */
-  .doc table:has(th:nth-child(5):last-child) tr>:nth-child(2){grid-column:span 2}
+  .doc:where(:not(:is(em-j3-accounts-paper,em-j3-ledger-paper,em-j3-voucher-paper) .doc)) table:has(th:nth-child(5):last-child) tr>:nth-child(2){grid-column:span 2}
 }
 @media print{
   body *{visibility:hidden!important}
