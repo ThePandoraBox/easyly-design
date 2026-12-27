@@ -30,7 +30,7 @@ const STYLE = `
 .ash{margin:0;min-height:100vh;background:var(--paper);color:var(--ink);font:400 15px/1.5 var(--f);font-variant-numeric:tabular-nums}
 .ash-skip{position:fixed;left:8px;top:-60px;z-index:2;padding:10px 14px;border-radius:var(--r2);background:var(--card);color:var(--brand)}
 .ash-skip:focus{top:8px}
-.ash-nav{position:fixed;inset:0 auto 0 0;z-index:1;width:216px;padding:20px 12px;overflow-y:auto;background:var(--brand);color:var(--on)}
+.ash-nav[data-easyly-admin-nav]{position:fixed;inset:0 auto 0 0;z-index:1;width:216px;padding:20px 12px;overflow-y:auto;background:var(--brand);color:var(--on)}
 .ash-nav ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}
 .ash-nav a{display:flex;align-items:center;min-height:var(--tap);padding:0 12px;border-radius:var(--r2);color:var(--on);text-decoration:none;white-space:nowrap}
 .ash-nav a:hover{text-decoration:underline}
@@ -45,11 +45,11 @@ const STYLE = `
 .ash-main th{background:var(--sunk)}
 .ash-main td.n{text-align:right;white-space:nowrap}
 @media (max-width:720px){
-  .ash-nav{position:sticky;inset:0 0 auto 0;width:auto;padding:8px;overflow:auto hidden}
+  .ash-nav[data-easyly-admin-nav]{position:sticky;inset:0 0 auto 0;width:auto;padding:8px;overflow:auto hidden}
   .ash-nav ul{flex-direction:row}
   .ash-main{margin-left:0;padding:16px 16px 32px}
 }
-@media print{.ash-nav,.ash-skip{display:none}.ash-main{margin:0;max-width:none}}
+@media print{.ash-nav[data-easyly-admin-nav],.ash-skip{display:none}.ash-main{margin:0;max-width:none}}
 `;
 
 const esc = (text: string): string =>
