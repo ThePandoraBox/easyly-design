@@ -34,6 +34,7 @@ What a consumer must know:
 - `body`, `sheet` and `extra` of `em-screen` are trusted markup, drawn unescaped. Escape every value a person can type before it goes in.
 - `kit/print.css` is global: on paper it hides everything outside `.doc` and `.tbl`. Load it only where a kit paper is printed.
 - Up to 640px wide on screen, `kit/print.css` draws each row of a `.doc` table of four or more columns as a grid, in two or three columns. Every row needs one cell per column: a `colspan` is ignored there. A `.doc` inside `em-j3-accounts-paper`, `em-j3-ledger-paper` or `em-j3-voucher-paper` is excluded: those papers lay their own rows out.
+- Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
 `contract/0.1.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
