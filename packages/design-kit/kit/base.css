@@ -192,6 +192,19 @@
 .tbl .r{text-align:right;white-space:nowrap}.tbl tfoot td{font-weight:700;background:var(--sunk)}
 .tbl tr.c{cursor:pointer}.tbl tr.c:hover td{background:var(--gold2)}
 .tbl td small{display:block;color:var(--mut)}
+/* Phone: a table of four or more columns draws each row as a grid of twelve tracks, so that no figure is cut off.
+   Three cells to a line, or two for a table of four. Screen only; paper and desktop keep the table. */
+@media screen and (max-width:640px){
+  .tbl:has(th:nth-child(4)),.tbl:has(th:nth-child(4)) :is(thead,tbody,tfoot){display:block}
+  .tbl:has(th:nth-child(4)) tr{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:1px solid var(--line)}
+  .tbl:has(th:nth-child(4)) thead tr{border-top:0}
+  .tbl:has(th:nth-child(4)) :is(thead,tfoot) tr{background:var(--sunk)}
+  .tbl:has(th:nth-child(4)) :is(th,td){grid-column:span 4;width:auto!important;border-top:0;padding:4px 8px;overflow:visible}
+  .tbl:has(th:nth-child(4):last-child) :is(th,td){grid-column:span 6}
+  /* Seven columns, the register: date, number, name and crop, then the three figures side by side under them. */
+  .tbl:has(th:nth-child(7):last-child) tr>:is(:nth-child(1),:nth-child(4)){grid-column:span 3}
+  .tbl:has(th:nth-child(7):last-child) tr>:nth-child(2){grid-column:span 2}
+}
 .empty{text-align:center;color:var(--mut);padding:22px 10px}
 .bubwa{background:#e7f8d9;color:#1c2b24;border-radius:10px 10px 10px 2px;padding:10px 12px;white-space:pre-wrap;font-size:calc(13px*var(--fs));border:1px solid #cfe9ba}
 .voice{display:flex;flex-direction:column;gap:6px}
