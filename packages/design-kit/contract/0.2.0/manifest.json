@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "cf2ff471f6ab2c4a8e9a0c5e8253ab40c26958e8c44539c2c895207027cea22a"
+      "sha256": "f57121ecbde78d5f2dae030f210f6a990ef3e62ac96b91302ff42e3b515a8550"
     },
     {
       "path": "bahi/css/base.css",
@@ -169,7 +169,7 @@
     },
     {
       "path": "kit/base.css",
-      "sha256": "6d27bdc6f0d4a99f883bdf362cbc7cebcaa3de817630e0dd7e9577d1f7fdf518"
+      "sha256": "23928dbcd86bdd67858b781df76b7413b62345085cf3344135a8346353f58b6a"
     },
     {
       "path": "kit/fonts.css",

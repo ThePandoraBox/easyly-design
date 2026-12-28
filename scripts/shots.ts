@@ -34,12 +34,12 @@ test.afterAll(() => {
   server.close();
 });
 
-// The paper tables at phone width: every run of non-space characters is on one line and inside its own cell. A picture
-// with a split or a run-out figure is never taken as the reference, so this runs before the comparison.
+// The paper tables and the kit's screen tables at phone width: every run of non-space characters is on one line and
+// inside its own cell. A picture with a split or a run-out figure is never taken as the reference, so this runs first.
 const brokenTokens = (page: Page) =>
   page.evaluate(() => {
     const bad: string[] = [];
-    for (const cell of document.querySelectorAll('.doc table :is(th,td)')) {
+    for (const cell of document.querySelectorAll(':is(.doc table,.tbl) :is(th,td)')) {
       const box = cell.getBoundingClientRect();
       const walk = document.createTreeWalker(cell, NodeFilter.SHOW_TEXT);
       for (let node = walk.nextNode(); node; node = walk.nextNode()) {
@@ -65,7 +65,7 @@ for (const id of ids) {
     // The kit hides every screen but a paper when printing, so the element is waited for as attached, not visible.
     await page.waitForSelector('.sb-show-main .em', { state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
-    if (info.project.name === 'phone') expect(await brokenTokens(page), 'paper table at phone width').toEqual([]);
+    if (info.project.name === 'phone') expect(await brokenTokens(page), 'table at phone width').toEqual([]);
     await expect(page).toHaveScreenshot(id + '.png', { fullPage: true });
   });
 }
