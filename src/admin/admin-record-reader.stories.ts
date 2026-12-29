@@ -37,7 +37,7 @@ export const Edit: Story = {
   play: async ({ canvasElement }) => {
     const root = await drawn(canvasElement);
     const form = root.querySelector('form')!;
-    await expect([...new FormData(form).entries()]).toEqual([['version', '7'], ['name', rows[0]!['name']], ['state', 'on'], ['note', 'Opened in April.\r\nPays on time.']]);
+    await expect([...new FormData(form).entries()]).toEqual([['version', '7'], ['name', rows[0]!['name']], ['state', 'on'], ['note', 'Opened in April.\nPays on time.']]);
     // What can't be typed here is still drawn, over the form.
     await expect([...root.querySelectorAll('dt')].map((t) => t.textContent)).toEqual(['Bills', 'Message key', 'Code']);
     const name = root.querySelector('[name=name]')!;
@@ -49,6 +49,9 @@ export const Edit: Story = {
     // A row that lacks a value is an error in a form too, never an empty box.
     const { note: _, ...lacking } = rows[0]!;
     await expect(() => adminRecordReader({ ...base, mode: 'edit', ...post, row: lacking })).toThrow('no value for note');
+    // Saving must not change a value: line breaks get a box that keeps them. A refusal with no box is still told.
+    await expect(adminRecordReader({ ...base, mode: 'edit', ...post, row: { ...rows[0]!, name: 'A\nB' } })).toContain('<textarea id="adm-name"');
+    await expect(adminRecordReader({ ...base, mode: 'edit', ...post, refusals: { version: 'Changed meanwhile.' } })).toContain('Changed meanwhile.');
     const add = adminRecordReader({ ...base, mode: 'add', ...post, row: {} });
     await expect(add).toContain('name="code"');
     await expect(() => adminRecordReader({ ...base, mode: 'read', row: { ...rows[0]!, secret: 'sk-1' } })).toThrow('masked');

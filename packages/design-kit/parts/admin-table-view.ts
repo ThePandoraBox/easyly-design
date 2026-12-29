@@ -88,8 +88,10 @@ export function adminTableView(args: AdminTableViewArgs): string {
   const body = rows.map((row) => {
     const cells = shown.map((f, i) => {
       const text = fieldText(f, row, words);
-      if (i === 0) return `<th scope="row"><a href="${esc(sitePath(recordHref(row)))}">${text}</a></th>`;
-      return `<td${f.kind === 'number' ? ' class="n"' : ''}>${text}</td>`;
+      const cls = f.kind === 'number' ? ' class="n"' : '';
+      // The link to the record always has something to read and press.
+      if (i === 0) return `<th scope="row"${cls}><a href="${esc(sitePath(recordHref(row)))}">${text || esc(words.none)}</a></th>`;
+      return `<td${cls}>${text}</td>`;
     });
     return `<tr>${cells.join('')}</tr>`;
   });
@@ -104,9 +106,12 @@ export function adminTableView(args: AdminTableViewArgs): string {
     : '';
   const add = addHref !== undefined ? `<a class="adm-add" href="${esc(sitePath(addHref))}">${esc(words.add)}</a>` : '';
 
+  // From a page past the end, Previous goes to the last page that has rows.
+  const last = Math.max(1, Math.ceil(rowCount / ask.pageSize));
+
   return `<section class="adm">${search || add ? `<div class="adm-bar">${search}${add}</div>` : ''}
 <div class="adm-scroll" role="region" aria-label="${esc(title)}" tabindex="0"><table><caption>${esc(title)}</caption>
 <thead><tr>${head.join('')}</tr></thead><tbody>${body.join('\n')}</tbody></table></div>
 ${rows.length ? '' : `<p class="adm-empty">${esc(words.empty)}</p>`}
-<div class="adm-pages" role="group" aria-label="${esc(words.pages)}">${step(words.previous, ask.page - 1, ask.page > 1, 'prev')}<span>${esc(words.pageLine)}</span>${step(words.next, ask.page + 1, ask.page * ask.pageSize < rowCount, 'next')}</div></section>`;
+<div class="adm-pages" role="group" aria-label="${esc(words.pages)}">${step(words.previous, Math.min(ask.page - 1, last), ask.page > 1, 'prev')}<span>${esc(words.pageLine)}</span>${step(words.next, ask.page + 1, ask.page * ask.pageSize < rowCount, 'next')}</div></section>`;
 }

@@ -1,4 +1,4 @@
-import { LitElement, html, unsafeCSS } from 'lit';
+import { LitElement, css, html, unsafeCSS } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import tokens from '../kit/tokens.css?inline';
 import styles from '../kit/admin-data.css?inline';
@@ -6,7 +6,8 @@ import styles from '../kit/admin-data.css?inline';
 // One admin data part in a shadow root with its own two stylesheets: the kit's base stylesheet, which Storybook loads, has no place on an admin page.
 class AdminDataFrame extends LitElement {
   static properties = { body: { type: String } };
-  static styles = unsafeCSS(tokens + styles);
+  // Storybook also loads kit/print.css, which hides everything under body in print; a page that draws these parts does not link it.
+  static styles = [unsafeCSS(tokens + styles), css`@media print { :host { visibility: visible !important; } }`];
 
   declare body: string;
 

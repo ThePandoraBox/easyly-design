@@ -8,7 +8,7 @@
 .adm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 12px}
 .adm-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-right:auto}
 /* :where() keeps the plain box below the weight of one class, so that Save, a delete button, a refused field and a textarea's padding can change it. */
-.adm :where(input:not([type=hidden]),select,textarea,button),.adm-bar>a{min-height:var(--tap);border:1px solid var(--mut);border-radius:var(--r2);padding:0 12px;background:var(--card);color:var(--ink);font:inherit}
+.adm :where(input:not([type=hidden]),select,textarea,button),.adm-bar>a{min-height:var(--tap);border:1px solid var(--mut);border-radius:var(--r2);padding:0 12px;box-sizing:border-box;background:var(--card);color:var(--ink);font:inherit}
 .adm-bar>a{display:inline-flex;align-items:center;text-decoration:none}
 .adm-bar>a:hover{text-decoration:underline}
 .adm button{cursor:pointer}

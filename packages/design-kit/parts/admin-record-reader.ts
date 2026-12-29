@@ -56,7 +56,7 @@ function input(f: AdminField, value: string, words: AdminRecordWords, refusal: s
   const options = f.options && [...(f.required && value !== '' ? [] : [['', words.none] as const]), ...(value === '' || f.options.some(([v]) => v === value) ? [] : [[value, value] as const]), ...f.options];
   const box = options
     ? `<select ${attrs}>${options.map(([v, text]) => `<option value="${esc(v)}"${v === value ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select>`
-    : f.kind === 'long'
+    : f.kind === 'long' || /[\r\n]/.test(value) // A one-line box drops line breaks, and saving would change the value.
       ? `<textarea ${attrs} rows="6">\n${esc(value)}</textarea>`
       : `<input ${attrs} type="text"${f.kind === 'number' ? ' inputmode="decimal"' : ''} autocomplete="off" value="${esc(value)}">`;
   return (
@@ -83,10 +83,13 @@ export function adminRecordReader(args: AdminRecordArgs): string {
   const typed = fields.filter((f) => f.writable === 'always' || (adding && f.writable === 'create'));
   const masked = typed.find((f) => f.kind === 'masked');
   if (masked) throw new Error(`admin parts: ${masked.key} is masked and can't be typed here`);
-  const clash = typed.find((f) => f.key in args.hidden);
+  const clash = typed.find((f) => Object.hasOwn(args.hidden, f.key));
   if (clash) throw new Error(`admin parts: ${clash.key} is both a field and a hidden value`);
   const refusals = args.refusals ?? {};
-  const inputs = typed.map((f) => input(f, boxValue(f, row, adding), words, refusals[f.key]));
-  const refused = Object.keys(refusals).length ? `<p class="adm-bad" role="alert">${esc(words.refused)}</p>` : '';
+  const inputs = typed.map((f) => input(f, boxValue(f, row, adding), words, Object.hasOwn(refusals, f.key) ? refusals[f.key] : undefined));
+  // A refusal with no box of its own (a field drawn as text, or a hidden value like the row's version) is told at the top.
+  const unboxed = Object.entries(refusals).filter(([key]) => !typed.some((f) => f.key === key));
+  const why = unboxed.map(([key, told]) => `<p class="adm-bad">${esc(fields.find((f) => f.key === key)?.label ?? '')} ${esc(told)}</p>`).join('');
+  const refused = Object.keys(refusals).length ? `<div role="alert"><p class="adm-bad">${esc(words.refused)}</p>${why}</div>` : '';
   return `<section class="adm">${refused}${adding ? '' : read(fields.filter((f) => !typed.includes(f)))}${form(inputs.join('\n'), words.save, 'adm-save')}</section>`;
 }

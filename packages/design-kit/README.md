@@ -1,6 +1,6 @@
 # @easyly/design-kit
 
-The four stylesheets, the two Lit parts of the sample kit, the eight journey 3 parts and the admin layout of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
+The stylesheets, the two Lit parts of the sample kit, the eight journey 3 parts, the admin layout and the admin data parts of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
 
 Install it from git, pinned by commit:
 

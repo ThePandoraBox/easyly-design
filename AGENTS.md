@@ -14,7 +14,7 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 - `src/admin/admin-shell.stories.ts` shows the admin layout, `src/parts/admin-shell.ts`: a function that returns a whole page as text, without Lit. The story draws that page's body and style in a shadow root.
 - `src/parts/admin-{fields,table-view,list-view,record-reader}.ts` draw a table's rows for an admin page, as text and with no script; their stylesheet is `src/kit/admin-data.css`, their stories are in `src/admin/`, drawn in `src/admin/frame.ts`.
 - `src/journey3/<id>.stories.ts` is one story per journey 3 part: `title: 'Journey3/<id>'`, one export `Default`.
-- `src/fixtures/` holds the two fixtures, `data.sample.ts` for the kit's screens and `journey3.sample.ts` for the journey 3 parts: made-up data, figures fixed in them, a `provenance:` line in their first lines.
+- `src/fixtures/` holds the fixtures, among them `data.sample.ts` for the kit's screens, `journey3.sample.ts` for the journey 3 parts and `admin-data.sample.ts` for the admin data parts: made-up data, figures fixed in them, a `provenance:` line in their first lines.
 - `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it) and `fonts.css`, which names Noto Sans Devanagari and Gurmukhi (SIL OFL-1.1) by family; the fonts are installed on the runner by `scripts/fonts.mjs` and are never committed.
 - `.storybook/preview.ts` switches the accessibility test to `error` for every story. A story file never changes it.
 - `snapshots/` holds the committed screenshots `<storyId>__<view>.png`, view `desktop`, `phone` or `print`. They are made on the CI runner only.

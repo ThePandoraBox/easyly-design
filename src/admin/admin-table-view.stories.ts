@@ -35,6 +35,8 @@ export const Default: Story = {
     await expect(root.querySelector('tbody th')?.textContent).toBe(rows[0]!['name']);
     await expect(root.querySelector('tbody tr')?.textContent).toContain('set, hidden');
     await expect(hrefs(root, '.adm-pages a')).toEqual(['/admin/tables/firms?sort=name', '/admin/tables/firms?sort=name&page=3']);
+    // Past the end, Previous goes to the last page.
+    await expect(adminTableView({ ...args, rows: [], ask: { page: 500, pageSize: 3 } })).toContain('rel="prev" href="/admin/tables/firms?page=3"');
     // An address that was written is read back the same, and one a stranger typed asks for the first page.
     const ask = { page: 3, pageSize: 3, search: 'a & b', sort: { key: 'bills', down: true } };
     await expect(askFrom(new URL(askHref('/t', ask), 'https://site.test').searchParams, fields, 3)).toEqual(ask);

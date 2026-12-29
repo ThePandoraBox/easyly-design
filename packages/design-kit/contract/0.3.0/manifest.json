@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "ee770c783f5d2863a9c19c851fe842b53e5c390ce518799b4f845659c73c7708"
+      "sha256": "e8202dd5d03c54d084e874e11b82c9f25580687ff419a44e48a778a0eef2db77"
     },
     {
       "path": "bahi/css/base.css",
@@ -169,7 +169,7 @@
     },
     {
       "path": "kit/admin-data.css",
-      "sha256": "cbfb5884f09c5fe2f2819e570a52c5d4dd468dbadd5e5ecb540a71143935d13d"
+      "sha256": "204978eefbb11228c9e8d6f5b94cc738996fdc053aad85ab96aeff22d0b558ee"
     },
     {
       "path": "kit/base.css",
@@ -201,7 +201,7 @@
     },
     {
       "path": "parts/admin-record-reader.ts",
-      "sha256": "218e53dc8939eb5fbb488e92bb80be7a46007ee6210c42c732ea42c7a7e1ad1a"
+      "sha256": "ea171db1868a9a7ce41bc4c73c67e6f7e8570c0dd56ab2ec5fd6f204b11d6e35"
     },
     {
       "path": "parts/admin-shell.ts",
@@ -209,7 +209,7 @@
     },
     {
       "path": "parts/admin-table-view.ts",
-      "sha256": "af37b03a3bd261079a9ae9842b691d71317b5807501cfd2e9bc03f862dc8a46f"
+      "sha256": "68652087dc7efd7e57dab42c14ca2c09472539144998dee0b5026e5d56ce39fe"
     },
     {
       "path": "parts/em-screen.ts",
