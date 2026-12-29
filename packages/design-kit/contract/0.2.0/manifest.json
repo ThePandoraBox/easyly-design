@@ -9,7 +9,7 @@
     },
     {
       "path": "bahi/all.css",
-      "sha256": "3f3abef9860e39df4c5ea928f4e72afbd72724c1a12536dfa4c9edca1afc9fd0"
+      "sha256": "58210c541e3c46bc0190adad8f700b2b96471e11032d943ea017c4b5a2cc658c"
     },
     {
       "path": "bahi/css/base.css",
@@ -41,7 +41,7 @@
     },
     {
       "path": "bahi/css/form-page.css",
-      "sha256": "cf2ff45c63a39ead1270fcf248dba9f6d60aaa3daf127b277d766a894639812d"
+      "sha256": "d2bbec6fbf37bb82b2e67f434ee107726bbc91cc40408b451250ce6d9fa42fbc"
     },
     {
       "path": "bahi/css/guide.css",
