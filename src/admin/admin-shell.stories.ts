@@ -1,6 +1,6 @@
 // provenance: made up. Made-up entries, firms and figures; no real person or firm.
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
-import { LitElement, html, unsafeCSS } from 'lit';
+import { LitElement, css, html, unsafeCSS } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import { expect } from 'storybook/test';
 import tokens from '../kit/tokens.css?inline';
@@ -11,7 +11,8 @@ const parse = (page: string): Document => new DOMParser().parseFromString(page, 
 // The page's body and style in a shadow root, as a browser draws them: the kit's base stylesheet, which Storybook loads, has no place on this page.
 class AdminShellFrame extends LitElement {
   static properties = { page: { type: String } };
-  static styles = unsafeCSS(tokens);
+  // Storybook also loads kit/print.css, which hides everything under body in print; the real page does not link it.
+  static styles = [unsafeCSS(tokens), css`@media print { :host { visibility: visible !important; } }`];
 
   declare page: string;
 
