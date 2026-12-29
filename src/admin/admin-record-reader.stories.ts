@@ -29,8 +29,10 @@ export const Read: Story = {
     await expect(root.querySelectorAll('.adm-bar a')).toHaveLength(2);
     // A long value that begins with a line break keeps it: <pre> drops the one straight after its tag.
     const led = document.createElement('div');
-    led.innerHTML = adminRecordReader({ ...base, mode: 'read', row: { ...rows[0]!, note: '\nSecond line' } });
-    await expect(led.querySelector('pre')?.textContent).toBe('\nSecond line');
+    for (const br of ['\n', '\r\n', '\r']) {
+      led.innerHTML = adminRecordReader({ ...base, mode: 'read', row: { ...rows[0]!, note: `${br}Second line` } });
+      await expect(led.querySelector('pre')?.textContent).toBe('\nSecond line');
+    }
     // With no address to change or delete it, neither is offered.
     await expect(adminRecordReader({ ...base, mode: 'read' })).not.toContain('<a');
   },

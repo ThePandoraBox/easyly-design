@@ -36,7 +36,8 @@ const hiddenInputs = (hidden: AdminHidden): string =>
 
 const line = (f: AdminField, row: AdminRow, words: AdminValueWords): string => {
   const text = fieldText(f, row, words);
-  return `<div><dt>${esc(f.label)}</dt><dd>${f.kind === 'long' ? `<pre>\n${text}</pre>` : text}</dd></div>`;
+  // <pre> drops a line break straight after its tag, so a value that begins with one gets another to be dropped.
+  return `<div><dt>${esc(f.label)}</dt><dd>${f.kind === 'long' ? `<pre>${/^[\r\n]/.test(text) ? '\n' : ''}${text}</pre>` : text}</dd></div>`;
 };
 
 const link = (href: string | undefined, word: string, cls: string): string => (href === undefined ? '' : `<a class="${cls}" href="${esc(sitePath(href))}">${esc(word)}</a>`);
