@@ -36,7 +36,7 @@ const hiddenInputs = (hidden: AdminHidden): string =>
 
 const line = (f: AdminField, row: AdminRow, words: AdminValueWords): string => {
   const text = fieldText(f, row, words);
-  return `<div><dt>${esc(f.label)}</dt><dd>${f.kind === 'long' ? `<pre>${text}</pre>` : text}</dd></div>`;
+  return `<div><dt>${esc(f.label)}</dt><dd>${f.kind === 'long' ? `<pre>\n${text}</pre>` : text}</dd></div>`;
 };
 
 const link = (href: string | undefined, word: string, cls: string): string => (href === undefined ? '' : `<a class="${cls}" href="${esc(sitePath(href))}">${esc(word)}</a>`);

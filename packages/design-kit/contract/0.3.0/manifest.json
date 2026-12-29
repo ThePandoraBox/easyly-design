@@ -201,7 +201,7 @@
     },
     {
       "path": "parts/admin-record-reader.ts",
-      "sha256": "ea171db1868a9a7ce41bc4c73c67e6f7e8570c0dd56ab2ec5fd6f204b11d6e35"
+      "sha256": "b93beea1024efbd06c3d00428fd30c1351efd637349147808fea623bfd018be3"
     },
     {
       "path": "parts/admin-shell.ts",
