@@ -11,6 +11,7 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 - `src/bahi/` holds one story per ledger part, drawn in a shadow root (`frame.ts`) in both themes, and `cases.ts`, the arguments the markup check uses.
 - `src/parts/` holds the Lit parts. A part takes every string as an argument and imports no fixture.
 - `src/parts/j3-*.ts` are the eight journey 3 parts (voucher, ledger, accounts and banks) and `j3-common.ts`, their shared helper. They draw `data` with words looked up in `wording`, and do no maths and no formatting. They look a word up by its key, and draw the key when `wording` has none.
+- `src/admin/admin-shell.stories.ts` shows the admin layout, `src/parts/admin-shell.ts`: a function that returns a whole page as text, without Lit. The story draws that page's body and style in a shadow root.
 - `src/journey3/<id>.stories.ts` is one story per journey 3 part: `title: 'Journey3/<id>'`, one export `Default`.
 - `src/fixtures/` holds the two fixtures, `data.sample.ts` for the kit's screens and `journey3.sample.ts` for the journey 3 parts: made-up data, figures fixed in them, a `provenance:` line in their first lines.
 - `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it) and `fonts.css`, which names Noto Sans Devanagari and Gurmukhi (SIL OFL-1.1) by family; the fonts are installed on the runner by `scripts/fonts.mjs` and are never committed.
