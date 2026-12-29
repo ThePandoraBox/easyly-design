@@ -5,7 +5,7 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "8e196f92a8a69fc37496bd7b267434b989f51c7841c8739157d3bd014ab8e3c2"
+      "sha256": "da20a72fc7ff14a1b82abdfe7125b554949f9ea91de5ca4cb524dd9774cee7e9"
     },
     {
       "path": "bahi/css/base.css",
@@ -213,7 +213,7 @@
     },
     {
       "path": "parts/j3-common.ts",
-      "sha256": "c7d9bd9cdcd4a108f9e60f5acdc1db1f32b6b0d76c409dec9da9d10e566329d2"
+      "sha256": "4f218a9895ab48d894635f7cb164cec2f8088b44b08981bc81557fccdcc5fe19"
     },
     {
       "path": "parts/j3-ledger-paper.ts",

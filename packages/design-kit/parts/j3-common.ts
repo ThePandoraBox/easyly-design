@@ -21,8 +21,11 @@ export const show = (value: string | number | null | undefined) => (given(value)
 export const balance = (amount: Amount, wording: Wording) =>
   html`<span>${amount.text}</span> ${amount.marker ? html`<small>${say(wording, amount.marker)}</small>` : nothing}`;
 
+// The params whose values are the product's own words. Any other value is text a person or an account supplied.
+const worded = ['kind', 'mode'];
+
 export const particulars = (saying: Saying, wording: Wording) =>
-  html`<span>${say(wording, saying.key)}</span> ${Object.values(saying.params ?? {}).map((value) => html`<span>${say(wording, `${value}`)}</span> `)}`;
+  html`<span>${say(wording, saying.key)}</span> ${Object.entries(saying.params ?? {}).map(([name, value]) => html`<span>${worded.includes(name) ? say(wording, `${value}`) : value}</span> `)}`;
 
 // One label and its value, side by side.
 export const pair = (label: string, value: unknown) => html`<div><span>${label}</span> <b>${value}</b></div> `;
