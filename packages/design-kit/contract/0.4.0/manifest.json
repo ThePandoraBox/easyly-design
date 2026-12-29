@@ -1,11 +1,11 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "83f8be2abc1914b60f02d032a1ccb0d0350a4051a711138de3b68bef2f039b3e"
+      "sha256": "0b30f2386874e6daf89d78750770078ca6d3df02cc203275a76befe2c2c40932"
     },
     {
       "path": "bahi/css/base.css",
@@ -168,6 +168,10 @@
       "sha256": "8d4111798f7cc7d866e64f70b657d6b61e2af431667e2c13f62bf263f233dd30"
     },
     {
+      "path": "kit/admin-data.css",
+      "sha256": "a0eec8b53d81112fe042d1114f4b0ccb9ea19aaf882a53a4229feec7ee60c50d"
+    },
+    {
       "path": "kit/base.css",
       "sha256": "23928dbcd86bdd67858b781df76b7413b62345085cf3344135a8346353f58b6a"
     },
@@ -185,11 +189,27 @@
     },
     {
       "path": "package.json",
-      "sha256": "7ddac92933da846417c2eba77898d9d7270a8f23aa876903698beb5153257d90"
+      "sha256": "1f092969026a469becf6f0f499e9811bd12752fe63786e5ae24cf6018177d3bc"
+    },
+    {
+      "path": "parts/admin-fields.ts",
+      "sha256": "dedada2522773a57d0f6d4ab7ad87acb527881cfd93d2726db930939fa07db59"
+    },
+    {
+      "path": "parts/admin-list-view.ts",
+      "sha256": "a6a31b88596e7aadb3b6588358c10ad50aa0145b711be7fdc0bcd1c296c59745"
+    },
+    {
+      "path": "parts/admin-record-reader.ts",
+      "sha256": "702c3ae1c3b5bcc61cf79d7286cd492c21a4aee4726ce3f5bf84ba9e7288ade9"
     },
     {
       "path": "parts/admin-shell.ts",
       "sha256": "7b643508ad5a60a43cc2933218895dd1dee003b359287efd8445c970f18ae0df"
+    },
+    {
+      "path": "parts/admin-table-view.ts",
+      "sha256": "68652087dc7efd7e57dab42c14ca2c09472539144998dee0b5026e5d56ce39fe"
     },
     {
       "path": "parts/em-screen.ts",
