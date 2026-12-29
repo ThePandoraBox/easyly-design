@@ -1,6 +1,6 @@
 {
   "name": "@easyly/design-kit",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -20,6 +20,7 @@
     "./parts/j3-banks-settings.ts": "./parts/j3-banks-settings.ts",
     "./bahi/index.ts": "./bahi/index.ts",
     "./bahi/tokens.css": "./bahi/tokens.css",
+    "./bahi/all.css": "./bahi/all.css",
     "./bahi/css/index.css": "./bahi/css/index.css",
     "./bahi/css/base.css": "./bahi/css/base.css",
     "./bahi/css/button.css": "./bahi/css/button.css",
@@ -28,6 +29,7 @@
     "./bahi/css/draft.css": "./bahi/css/draft.css",
     "./bahi/css/folded-line.css": "./bahi/css/folded-line.css",
     "./bahi/css/form-line.css": "./bahi/css/form-line.css",
+    "./bahi/css/form-page.css": "./bahi/css/form-page.css",
     "./bahi/css/guide.css": "./bahi/css/guide.css",
     "./bahi/css/job-button.css": "./bahi/css/job-button.css",
     "./bahi/css/khata.css": "./bahi/css/khata.css",
@@ -49,6 +51,7 @@
     "./bahi/parts/choice.ts": "./bahi/parts/choice.ts",
     "./bahi/parts/folded-line.ts": "./bahi/parts/folded-line.ts",
     "./bahi/parts/form-line.ts": "./bahi/parts/form-line.ts",
+    "./bahi/parts/form-page.ts": "./bahi/parts/form-page.ts",
     "./bahi/parts/job-button.ts": "./bahi/parts/job-button.ts",
     "./bahi/parts/khata.ts": "./bahi/parts/khata.ts",
     "./bahi/parts/ledger-line.ts": "./bahi/parts/ledger-line.ts",
