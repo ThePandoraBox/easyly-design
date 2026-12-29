@@ -171,7 +171,11 @@ async function checkMarkup() {
 const check = process.argv.includes('--check');
 const source = fs.readFileSync(SOURCE, 'utf8');
 const files = build(source);
-files['tokens.css'] = fs.readFileSync('artifact/tokens.css', 'utf8');
+const tokens = fs.readFileSync('artifact/tokens.css', 'utf8');
+// A root with no data-theme follows the device; its dark values are the text of the artifact's own dark block.
+const dark = tokens.match(/^\[data-theme="dark"\] \{\n([^]*?)\n\}/m);
+if (!dark) throw new Error('no [data-theme="dark"] block found in artifact/tokens.css');
+files['tokens.css'] = `${tokens}@media screen and (prefers-color-scheme: dark) {\n:root:not([data-theme]) {\n${dark[1]}\n}\n}\n`;
 
 const before = atoms(parse(source)).sort();
 const after = atoms(parse(MODULES.map(([name]) => files[`css/${name}.css`]).join('\n'))).sort();

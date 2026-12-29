@@ -67,5 +67,12 @@ for (const id of ids) {
     await page.evaluate(() => document.fonts.ready);
     if (info.project.name === 'phone') expect(await brokenTokens(page), 'table at phone width').toEqual([]);
     await expect(page).toHaveScreenshot(id + '.png', { fullPage: true });
+    // The one story with no data-theme is drawn a second time, as a dark device draws it.
+    if (id === 'bahi-device--default' && info.project.name === 'desktop') {
+      const light = await page.screenshot({ fullPage: true });
+      await page.emulateMedia({ colorScheme: 'dark' });
+      expect((await page.screenshot({ fullPage: true })).equals(light), 'the dark picture equals the light one').toBe(false);
+      await expect(page).toHaveScreenshot(['dark', id + '.png'], { fullPage: true });
+    }
   });
 }
