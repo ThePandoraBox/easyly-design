@@ -1,6 +1,6 @@
 # @easyly/design-kit
 
-The four stylesheets, the two Lit parts of the sample kit and the eight journey 3 parts of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
+The four stylesheets, the two Lit parts of the sample kit, the eight journey 3 parts and the admin layout of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
 
 Install it from git, pinned by commit:
 
@@ -28,6 +28,13 @@ They only show: they raise no events and hold no form fields. They draw unstyled
 
 `em-j3-ledger-paper` must be a direct child of the element with class `em`: it scrolls a long ledger itself, inside the height that element gives it.
 
+`parts/admin-shell.ts` is the admin layout: `adminShell({ title, nav, current, inner, tokensHref })` returns a whole HTML page as text, for a server to send. It draws one fixed navigation (`<nav data-easyly-admin-nav>`) and one `<main>`, needs no `lit` and holds no script.
+
+- `title`: the page's title and its one `h1`. `nav`: the entries, each an `href` and a `text`; give every admin page the same list. `current`: the `href` of the entry the page belongs to.
+- `inner`: the page's own markup, drawn unescaped inside `<main>`. Escape every value a person can type before it goes in. It holds no `h1`, `nav` or `main`.
+- `tokensHref`: where you serve `kit/tokens.css`. Left out, it is `/design-kit/kit/tokens.css`. The page loads no other stylesheet; do not load `kit/base.css` on it.
+- An `href` in `nav` that is not a path of your own site throws.
+
 What a consumer must know:
 
 - Type checking the parts needs `allowImportingTsExtensions` on and `noImplicitOverride` off.
@@ -39,4 +46,4 @@ What a consumer must know:
 - Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
-`contract/0.2.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
+`contract/0.3.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.

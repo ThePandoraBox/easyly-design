@@ -1,11 +1,11 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "afecb3bfdf9b5ab1c9a2c397e264822f045254ba92c092e53685543fd2f2e0de"
+      "sha256": "fbaa8f440381ce35d07392ca0d7efc5cfe860982cb1c058a97efb9613096e260"
     },
     {
       "path": "bahi/all.css",
@@ -197,7 +197,11 @@
     },
     {
       "path": "package.json",
-      "sha256": "363480aad4c844a63b9e1fb0422c572018ece2590b83be392611a850a879dc37"
+      "sha256": "d40d38ae2e4fc6503ddbe3975f06b78f4484e95ae44c2f6dbc08548589dc643a"
+    },
+    {
+      "path": "parts/admin-shell.ts",
+      "sha256": "7b643508ad5a60a43cc2933218895dd1dee003b359287efd8445c970f18ae0df"
     },
     {
       "path": "parts/em-screen.ts",
