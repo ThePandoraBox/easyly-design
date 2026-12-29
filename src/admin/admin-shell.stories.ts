@@ -73,7 +73,7 @@ export const Default: StoryObj<AdminShellArgs> = {
     await expect(links.filter((a) => a.getAttribute('aria-current') === 'page').map((a) => a.getAttribute('href'))).toEqual([args.current]);
     // A page that belongs to no entry marks none, and an address outside the site is refused.
     await expect(adminShell({ ...args, current: '/admin/other' })).not.toContain('aria-current=');
-    for (const href of ['//example.com', '/\\example.com', 'https://example.com', 'javascript:0', '']) {
+    for (const href of ['//example.com', '/\\example.com', '/\t/example.com', '/\n/example.com', '/\r/example.com', '/admin\n', 'https://example.com', 'javascript:0', '']) {
       await expect(() => adminShell({ ...args, nav: [{ href, text: 'x' }] })).toThrow('a path of this site');
     }
     const frame = canvasElement.querySelector<AdminShellFrame>('admin-shell-frame')!;

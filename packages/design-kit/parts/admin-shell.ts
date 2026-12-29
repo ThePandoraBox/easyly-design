@@ -56,8 +56,9 @@ const esc = (text: string): string =>
   text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 
 function entry({ href, text }: AdminNavEntry, current: string): string {
-  // One slash first: a path of this site, never another site's address or a script.
-  if (!/^\/(?![/\\])/.test(href)) throw new Error('adminShell: a navigation entry takes a path of this site');
+  // One slash first: a path of this site, never another site's address or a script. No tab or line break: a browser
+  // drops those, and "/<tab>/example.com" is then another site's address.
+  if (!/^\/(?![/\\])[^\t\n\r]*$/.test(href)) throw new Error('adminShell: a navigation entry takes a path of this site');
   return `<li><a href="${esc(href)}"${href === current ? ' aria-current="page"' : ''}>${esc(text)}</a></li>`;
 }
 
