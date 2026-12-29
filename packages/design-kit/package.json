@@ -1,6 +1,6 @@
 {
   "name": "@easyly/design-kit",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -8,7 +8,12 @@
     "./kit/fonts.css": "./kit/fonts.css",
     "./kit/print.css": "./kit/print.css",
     "./kit/tokens.css": "./kit/tokens.css",
+    "./kit/admin-data.css": "./kit/admin-data.css",
     "./parts/admin-shell.ts": "./parts/admin-shell.ts",
+    "./parts/admin-fields.ts": "./parts/admin-fields.ts",
+    "./parts/admin-list-view.ts": "./parts/admin-list-view.ts",
+    "./parts/admin-record-reader.ts": "./parts/admin-record-reader.ts",
+    "./parts/admin-table-view.ts": "./parts/admin-table-view.ts",
     "./parts/em-screen.ts": "./parts/em-screen.ts",
     "./parts/icons.ts": "./parts/icons.ts",
     "./parts/j3-voucher-dialog.ts": "./parts/j3-voucher-dialog.ts",
