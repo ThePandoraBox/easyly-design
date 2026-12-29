@@ -1,6 +1,6 @@
 # @easyly/design-kit
 
-The four stylesheets, the two Lit parts of the sample kit, the eight journey 3 parts and the admin layout of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
+The stylesheets, the two Lit parts of the sample kit, the eight journey 3 parts, the admin layout and the admin data parts of Easyly's design library, as one package. `src/kit` and `src/parts` of this repository are symlinks into this folder, so each file exists once.
 
 Install it from git, pinned by commit:
 
@@ -35,6 +35,15 @@ They only show: they raise no events and hold no form fields. They draw unstyled
 - `tokensHref`: where you serve `kit/tokens.css`. Left out, it is `/design-kit/kit/tokens.css`. The page loads no other stylesheet; do not load `kit/base.css` on it.
 - An `href` in `nav` that is not a path of your own site throws.
 
+`parts/admin-table-view.ts`, `parts/admin-list-view.ts` and `parts/admin-record-reader.ts` draw the rows of any table on an admin page. Each is a function that returns a fragment as text, for the `inner` of `adminShell` or any page of your own. They need no `lit`, hold no script, and read no data: you give them fields and rows. Link `kit/tokens.css` and `kit/admin-data.css` on the page (a `<link rel="stylesheet">` may stand in `inner`) and give a parent element the class `em`.
+
+- One list of `AdminField` describes a table once, for all three. Values arrive as text, ready to show; `null` is a value the row does not have. A row that leaves a field's key out is an error, in a form too; only the form that adds takes a row without it. A `masked` field is a secret: give it `true` or `false`, it throws on text.
+- `adminTableView(args)`: one page of rows, with sorting, a search box and page links. They are links and a form back to `href`; read the address with `askFrom(query, fields, pageSize)`, and let your database sort, search and count. A row's first field links to its record.
+- `adminListView(args)`: things to open, in groups: the list of tables, or a table's rows on a phone.
+- `adminRecordReader(args)`: one row, whole, in one `mode`: `read`, `edit`, `add` or `remove`. The last three post a plain form to `action`, with your `hidden` values (the page's one-time value, the row's version). Leave `editHref` or `removeHref` out for a person who can't do it.
+- A link not drawn stops nobody. The server that takes a post checks who sends it, its one-time value, the row's version and every value again, and takes only the fields that are `writable`.
+- Every string is escaped here: pass them raw. An address that is not a path of your own site throws.
+
 What a consumer must know:
 
 - Type checking the parts needs `allowImportingTsExtensions` on and `noImplicitOverride` off.
@@ -46,4 +55,4 @@ What a consumer must know:
 - Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
-`contract/0.3.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
+`contract/0.4.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
