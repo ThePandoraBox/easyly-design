@@ -24,6 +24,7 @@ export interface AdminShellArgs {
 const TOKENS_HREF = '/design-kit/kit/tokens.css';
 
 // HARDCODED: the sizes below (navigation 216px wide, sideways up to 720px, main 1100px at most); source: this part's own choice, seen in its snapshots.
+// scroll-padding-top there is the navigation's 60px and 8px of air: without it a jump or a Tab leaves its target under the navigation.
 // Colours, radius and font come from kit/tokens.css, which sets them on .em.
 const STYLE = `
 *{box-sizing:border-box}
@@ -45,6 +46,7 @@ const STYLE = `
 .ash-main th{background:var(--sunk)}
 .ash-main td.n{text-align:right;white-space:nowrap}
 @media (max-width:720px){
+  html{scroll-padding-top:68px}
   .ash-nav[data-easyly-admin-nav]{position:sticky;inset:0 0 auto 0;width:auto;padding:8px;overflow:auto hidden}
   .ash-nav ul{flex-direction:row}
   .ash-main{margin-left:0;padding:16px 16px 32px}

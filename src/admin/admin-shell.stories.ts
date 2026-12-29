@@ -79,5 +79,19 @@ export const Default: StoryObj<AdminShellArgs> = {
     const frame = canvasElement.querySelector<AdminShellFrame>('admin-shell-frame')!;
     await frame.updateComplete;
     await expect(['fixed', 'sticky']).toContain(getComputedStyle(frame.shadowRoot!.querySelector('nav')!).position);
+    // On a phone, a jump to the page leaves its heading under the navigation's lower edge. In a frame of its own, because the rule is on html.
+    const phone = document.createElement('iframe');
+    phone.style.cssText = 'width:360px;height:480px';
+    phone.srcdoc = adminShell({ ...args, inner: '<p>line</p>'.repeat(80) }).replace('</head>', `<style>${tokens}</style></head>`);
+    const drawn = new Promise((done) => phone.addEventListener('load', done, { once: true }));
+    canvasElement.append(phone);
+    await drawn;
+    const inPhone = phone.contentDocument!;
+    inPhone.querySelector('main')!.scrollIntoView();
+    const heading = inPhone.querySelector('h1')!.getBoundingClientRect().top;
+    const covered = inPhone.querySelector('nav')!.getBoundingClientRect().bottom;
+    phone.remove();
+    await expect(covered).toBeGreaterThan(0);
+    await expect(heading).toBeGreaterThanOrEqual(covered);
   },
 };

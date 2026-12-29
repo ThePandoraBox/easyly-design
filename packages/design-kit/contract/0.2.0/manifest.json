@@ -189,7 +189,7 @@
     },
     {
       "path": "parts/admin-shell.ts",
-      "sha256": "91ad6db0a9e42f77fff0ba514e236794d577c213b3ed1e3d1cc564fda5c8e702"
+      "sha256": "7b643508ad5a60a43cc2933218895dd1dee003b359287efd8445c970f18ae0df"
     },
     {
       "path": "parts/em-screen.ts",
