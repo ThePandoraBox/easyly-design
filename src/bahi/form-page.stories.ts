@@ -2,11 +2,13 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { expect } from 'storybook/test';
 import { Button, ErrorLine, FormLine, FormPage, FormSelect, HiddenField, LinkButton, OrLine, RadioLine } from '../../packages/design-kit/bahi/index.ts';
-import { both, drawn } from './frame.ts';
+import { html } from 'lit';
+import { drawn } from './frame.ts';
 
 type Args = { body: string; height?: string };
 
-const meta: Meta<Args> = { title: 'Bahi/form-page', render: both };
+// Drawn once, in light, as a served page shows it: a document holds one main landmark, so two themes cannot share it.
+const meta: Meta<Args> = { title: 'Bahi/form-page', render: ({ body }) => html`<bahi-frame .body=${body}></bahi-frame>` };
 
 export default meta;
 
