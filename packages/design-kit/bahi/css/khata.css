@@ -1,6 +1,9 @@
 /* Two facing sides with a total at the foot. Made by scripts/bahi.mjs from artifact/; do not edit. */
 .khata{background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 3px),rgba(90,55,35,.09) calc(12.5% - 1px),rgba(255,255,255,.20) 12.5%)}
 [data-theme=dark] .khata{background-image:none}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .khata:where(:not([data-theme],[data-theme] *)){background-image:none}
+}
 .khata{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .khata>div{display:flex;flex-direction:column;padding:0 14px 0 0}
 .khata>div+div{padding:0 0 0 14px;border-left:3px double var(--cloth)}

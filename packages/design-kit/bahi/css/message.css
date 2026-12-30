@@ -35,6 +35,9 @@
 .rbtn.go{background:none;color:var(--act)}
 .fine{font-size:calc(12px*var(--fs));padding:4px 16px 8px}
 [data-theme=dark] .rbtn.go{color:var(--dena)}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .rbtn.go:where(:not([data-theme],[data-theme] *)){color:var(--dena)}
+}
 .bubwa{background:var(--sunk);border:0;color:var(--ink);border-radius:var(--r);font-size:calc(14.5px*var(--fs))}
 @media(max-width:700px){
   .comp,.comp:focus-within{margin:4px 12px 0}

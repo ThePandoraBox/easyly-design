@@ -23,3 +23,11 @@
 .lena{color:var(--lena)}
 .dena{color:var(--dena)}
 [data-theme=dark] :focus-visible{outline-color:var(--ink)}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) :focus-visible:where(:not([data-theme],[data-theme] *)){outline-color:var(--ink)}
+}
+[data-theme=light]{color-scheme:light}
+[data-theme=dark]{color-scheme:dark}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])){color-scheme:dark}
+}

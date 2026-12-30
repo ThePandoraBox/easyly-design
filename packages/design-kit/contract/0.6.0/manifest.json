@@ -1,23 +1,23 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "6dc4a54fc6aea014f73c6333e64d7907ff4ca0427a50e0b090733424f751a948"
+      "sha256": "bf8caee59f8546cdf8ec19c5fe96709cfbf2f9b6d456c405e12441468f08b044"
     },
     {
       "path": "bahi/all.css",
-      "sha256": "fa3a8357d0a4c0f1410e9197b93328b3158a51077fa88d55324e9dfed4450c8f"
+      "sha256": "ed0b26ab415e31d3f6b56e86dc07c6146b6f4cd1903d72af6b818cf79356a3d9"
     },
     {
       "path": "bahi/css/base.css",
-      "sha256": "b5ac6b1fd7916cb4e743e64b0f31269644c5c38867464afb5a336007cbd5dc62"
+      "sha256": "1277f4334c39f8c3d24f3a010c647fd01626b9d3081fb857a1546b3590326b74"
     },
     {
       "path": "bahi/css/button.css",
-      "sha256": "c3d91f7565dbd47a06a435783610e65a264b3b21253e1246ce6793e200a3a1fa"
+      "sha256": "108972350d638a649d22b2ef1653238cfd7219bb7e85d87a518766bd4dea745d"
     },
     {
       "path": "bahi/css/choice.css",
@@ -33,7 +33,7 @@
     },
     {
       "path": "bahi/css/folded-line.css",
-      "sha256": "732bd20f6e23f39fe11d5ace6bada32deb25cae99630dbd3f7a032f58e93e47f"
+      "sha256": "e6f2d552cd58e942123fc8cbf07c71fbef4bb42fcfdbfe46aadd515505d083c8"
     },
     {
       "path": "bahi/css/form-line.css",
@@ -57,7 +57,7 @@
     },
     {
       "path": "bahi/css/khata.css",
-      "sha256": "13e27a0ffbdfc8a50b229087b0bbd2099bf2b2c4ca67815ab40c5ad8efa77870"
+      "sha256": "7a14749da1bcdff6d21c4f14283325b068e7cc8cb8dc8c6cff85a4c4acea7849"
     },
     {
       "path": "bahi/css/kit-view.css",
@@ -69,7 +69,7 @@
     },
     {
       "path": "bahi/css/message.css",
-      "sha256": "31236fc61b3c5c156228c24b950649187df0930370e47e29c27377b47f9785a1"
+      "sha256": "af4db96746f2a94f985944e069fe03ae86a23acd56666c6504b8ffb216fbb052"
     },
     {
       "path": "bahi/css/note.css",
@@ -81,7 +81,7 @@
     },
     {
       "path": "bahi/css/page.css",
-      "sha256": "3b991a24667f50944f7427b9d7c12b2160d3386996d17767c778980834c37431"
+      "sha256": "30efa3841bf3f778d4a2a4e9ca3b560412c716a4948112e095459ad299ad3d5f"
     },
     {
       "path": "bahi/css/popup.css",
@@ -93,11 +93,11 @@
     },
     {
       "path": "bahi/css/settings.css",
-      "sha256": "f0d2b91d911661fd602e45d662d136fe65e260c4574079d891d842c00ded1add"
+      "sha256": "7101fa4eb3a1a56af76479ab250c84f0589f399cb58a9ddb394e582d2bd13283"
     },
     {
       "path": "bahi/css/single-column.css",
-      "sha256": "699fb598c6b7a8aba7abfd3e1787e62824e17925f5efe13774193ee9d1a86913"
+      "sha256": "af0bcb4ed320b81a7bc84605982ab043f0b5f8027f3a07db6ff6b26976ee5fbf"
     },
     {
       "path": "bahi/css/status.css",
@@ -201,7 +201,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "d674715200d929acc6dc6c8d66ef8c8a93a7df51197fefb77005124b0603f79b"
+      "sha256": "07744ee7c45589e8000e8c85a1a17c6d8bb2722db65ed1b3ca600d65d9e89331"
     },
     {
       "path": "parts/admin-fields.ts",

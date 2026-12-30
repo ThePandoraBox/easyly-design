@@ -3,3 +3,6 @@
 .more b{color:var(--ink);font-weight:600}
 .more u{color:var(--act);font-weight:600;text-underline-offset:3px;white-space:nowrap}
 [data-theme=dark] .more u{color:var(--dena)}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .more u:where(:not([data-theme],[data-theme] *)){color:var(--dena)}
+}

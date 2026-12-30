@@ -56,6 +56,41 @@ const brokenTokens = (page: Page) =>
     return bad;
   });
 
+// The computed value of each part with a dark rule of its own, in the shadow root of the one frame: [selector, pseudo-element, property].
+const PARTS: [string, string, string][] = [
+  ['.lnk', '', 'color'],
+  ['.more u', '', 'color'],
+  ['.rbtn.go', '', 'color'],
+  ['.snav button.on', '', 'color'],
+  ['.tg.on', '::after', 'color'],
+  ['.lnk', 'focus', 'outline-color'],
+  ['.msgs', '', 'background-image'],
+  ['.solo', '', 'background-image'],
+  ['.khata', '', 'background-image'],
+  ['input', '', 'color-scheme'],
+  ['select', '', 'color-scheme'],
+];
+
+const readParts = (page: Page, media: 'screen' | 'print', colorScheme: 'light' | 'dark', theme = '') =>
+  page.emulateMedia({ media, colorScheme }).then(() =>
+    page.evaluate(
+      ({ parts, theme }) => {
+        const root = document.querySelector('bahi-frame')!.shadowRoot!;
+        const em = root.querySelector('.em')!;
+        if (theme) em.setAttribute('data-theme', theme);
+        else em.removeAttribute('data-theme');
+        return parts.map(([selector, pseudo, property]) => {
+          const el = root.querySelector<HTMLElement>(selector)!;
+          if (pseudo === 'focus') el.focus({ focusVisible: true } as FocusOptions);
+          const value = getComputedStyle(el, pseudo.startsWith('::') ? pseudo : null).getPropertyValue(property);
+          el.blur();
+          return `${selector} ${property}: ${value}`;
+        });
+      },
+      { parts: PARTS, theme },
+    ),
+  );
+
 // The view is the project of playwright.config.ts: desktop, phone (360 wide) or print (794 wide, print media).
 // The file written is snapshots/<storyId>__<view>.png, for the print view snapshots/<storyId>__print.png.
 for (const id of ids) {
@@ -67,12 +102,19 @@ for (const id of ids) {
     await page.evaluate(() => document.fonts.ready);
     if (info.project.name === 'phone') expect(await brokenTokens(page), 'table at phone width').toEqual([]);
     await expect(page).toHaveScreenshot(id + '.png', { fullPage: true });
-    // The one story with no data-theme is drawn a second time, as a dark device draws it.
-    if (id === 'bahi-device--default' && info.project.name === 'desktop') {
+    // The stories with no data-theme are drawn a second time, as a dark device draws them.
+    if ((id === 'bahi-device--default' || id === 'bahi-device--parts') && info.project.name === 'desktop') {
       const light = await page.screenshot({ fullPage: true });
       await page.emulateMedia({ colorScheme: 'dark' });
       expect((await page.screenshot({ fullPage: true })).equals(light), 'the dark picture equals the light one').toBe(false);
       await expect(page).toHaveScreenshot(['dark', id + '.png'], { fullPage: true });
+      if (id === 'bahi-device--parts') {
+        const light = await readParts(page, 'screen', 'light');
+        const dark = await readParts(page, 'screen', 'dark');
+        light.forEach((value, i) => expect(dark[i], 'the same dark as light').not.toBe(value));
+        expect(dark, 'the device and data-theme="dark" differ').toEqual(await readParts(page, 'screen', 'light', 'dark'));
+        expect(await readParts(page, 'print', 'dark'), 'print takes the device dark').toEqual(await readParts(page, 'print', 'light'));
+      }
     }
   });
 }
