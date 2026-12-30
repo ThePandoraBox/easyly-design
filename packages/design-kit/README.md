@@ -55,4 +55,4 @@ What a consumer must know:
 - Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
-`contract/0.6.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
+`contract/0.5.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
