@@ -6,9 +6,9 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 
 - `src/screens/<id>.stories.ts` is one story file per kit screen: `title: 'Screens/<id>'`, one export `Default`, a `play` function with `expect`.
 - `packages/design-kit/` is the package `@easyly/design-kit`: the files of `src/kit` and `src/parts` live there, and those two paths are symlinks into it. A changed file there takes a new sha256 in its `contract/<version>/manifest.json`.
-- `packages/design-kit/bahi/` is the ledger look, one file per part. Its `css/` and `tokens.css` are made from `artifact/` by `node scripts/bahi.mjs` and never edited by hand; its `parts/` must draw the same markup as `artifact/components/bundle.js`.
+- `packages/design-kit/bahi/` is the ledger look, one file per part. Its `css/`, `tokens.css` and `all.css` are made from `artifact/` by `node scripts/bahi.mjs` and never edited by hand; a part that `artifact/components/bundle.js` draws must draw the same markup in `parts/`. The one-form page (`parts/form-page.ts`) has no counterpart there; its CSS is the `form-page` module of `artifact/components/bundle.css`, and a later design export must keep that block.
 - `src/paper-table/` holds two stories of a paper table with long made-up figures and words, from `src/fixtures/paper-table.sample.ts`.
-- `src/bahi/` holds one story per ledger part, drawn in a shadow root (`frame.ts`) in both themes, and `cases.ts`, the arguments the markup check uses.
+- `src/bahi/` holds one story per ledger part, drawn in a shadow root (`frame.ts`) in both themes (`form-page` in light only: a document holds one `main`), and `cases.ts`, the arguments the markup check uses.
 - `src/parts/` holds the Lit parts. A part takes every string as an argument and imports no fixture.
 - `src/parts/j3-*.ts` are the eight journey 3 parts (voucher, ledger, accounts and banks) and `j3-common.ts`, their shared helper. They draw `data` with words looked up in `wording`, and do no maths and no formatting. They look a word up by its key, and draw the key when `wording` has none.
 - `src/admin/admin-shell.stories.ts` shows the admin layout, `src/parts/admin-shell.ts`: a function that returns a whole page as text, without Lit. The story draws that page's body and style in a shadow root.

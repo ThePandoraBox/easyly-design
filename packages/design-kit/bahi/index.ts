@@ -1,8 +1,9 @@
-// The parts of the ledger look. Each returns markup to place inside an element with class "em"; data values, FormLine value and placeholder and FormSelect values are escaped by the part, so pass those raw; esc every other value a person can type first.
-export { Button } from './parts/button.ts';
+// The parts of the ledger look. Each returns markup to place inside an element with class "em"; data values, FormLine value and placeholder, FormSelect values, what a field, button or link sends or points at, and the words of FormPage's title, OrLine, ErrorLine and RadioLine are escaped by the part, so pass those raw; esc every other value a person can type first.
+export { Button, LinkButton } from './parts/button.ts';
 export { Choice } from './parts/choice.ts';
 export { FoldedLine } from './parts/folded-line.ts';
-export { FormLine, FormRow, FormSelect } from './parts/form-line.ts';
+export { FormLine, FormRow, FormSelect, HiddenField, RadioLine, type Field } from './parts/form-line.ts';
+export { ErrorLine, FormPage, OrLine } from './parts/form-page.ts';
 export { JobButton } from './parts/job-button.ts';
 export { Khata, type KhataRow, type KhataSide } from './parts/khata.ts';
 export { LedgerHead, LedgerLine, type Entry } from './parts/ledger-line.ts';

@@ -14,6 +14,7 @@ The `exports` map in `package.json` lists every path you can import. The parts a
 
 - `bahi/tokens.css`: the light and dark values. Load it first.
 - `bahi/css/<part>.css`: the part's stylesheet. `bahi/css/index.css` loads all of them in the order that must be kept.
+- `bahi/all.css`: `tokens.css` and every part in one file, for a page that serves one stylesheet. It replaces the two above.
 - `bahi/parts/<part>.ts`: functions that return a part's markup. `bahi/index.ts` gives all of them.
 
 The CSS files are made from `artifact/` by `node scripts/bahi.mjs`; edit the artifact, not these. `kit/` and `bahi/` use the same class names, so a page loads one or the other.
@@ -46,11 +47,12 @@ They only show: they raise no events and hold no form fields. They draw unstyled
 What a consumer must know:
 
 - Type checking the parts needs `allowImportingTsExtensions` on and `noImplicitOverride` off.
-- The `bahi` parts escape these themselves, so pass them raw: the values of `data-` attributes (`values`, `d`), the `value` and `placeholder` of `FormLine`, and the option values of `FormSelect` (pass its selected `value` raw too). Every other argument goes in unescaped, labels, ids, option texts and the names in a data object included: give any of those a person can type to `esc` first.
+- The `bahi` parts escape these themselves, so pass them raw: the values of `data-` attributes (`values`, `d`), the `value` and `placeholder` of `FormLine`, the option values of `FormSelect` (pass its selected `value` raw too), the field arguments of `FormLine` and `FormSelect`, the `type`, `name` and `value` of `Button`, both arguments of `HiddenField`, all of `RadioLine`, the `href` of `LinkButton`, the `title` of `FormPage`, and the words of `OrLine` and `ErrorLine`. Every other argument goes in unescaped, labels, ids, option texts and the names in a data object included: give any of those a person can type to `esc` first.
+- `FormPage({ title, inner })` draws the one-form page and brings its own element with class `em`; `inner` is trusted markup. A field posts only when `FormLine` or `FormSelect` is given its last argument, which holds its `name`. `LinkButton` throws on an `href` that is not a path of the same site.
 - `body`, `sheet` and `extra` of `em-screen` are trusted markup, drawn unescaped. Escape every value a person can type before it goes in.
 - `kit/print.css` is global: on paper it hides everything outside `.doc` and `.tbl`. Load it only where a kit paper is printed.
 - Up to 640px wide on screen, `kit/print.css` draws each row of a `.doc` table of four or more columns as a grid, in two or three columns. Every row needs one cell per column: a `colspan` is ignored there. A `.doc` inside `em-j3-accounts-paper`, `em-j3-ledger-paper` or `em-j3-voucher-paper` is excluded: those papers lay their own rows out.
 - Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
-`contract/0.3.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
+`contract/0.4.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
