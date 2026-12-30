@@ -1,0 +1,49 @@
+/* The admin data parts: table view, list view, record reader. Colours, radius and font come from tokens.css, which sets them on .em. */
+/* HARDCODED: the widths and paddings below; source: these parts' own choice, seen in their snapshots. */
+.adm{font-variant-numeric:tabular-nums}
+.adm a{color:var(--brand2)}
+.adm :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.adm-mut{color:var(--mut)}
+.adm-bad{color:var(--bad)}
+.adm-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 12px}
+.adm-find{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-right:auto}
+/* :where() keeps the plain box below the weight of one class, so that Save, a delete button, a refused field and a textarea's padding can change it. */
+.adm :where(input:not([type=hidden]),select,textarea,button),.adm-bar>a{min-height:var(--tap);border:1px solid var(--mut);border-radius:var(--r2);padding:0 12px;box-sizing:border-box;background:var(--card);color:var(--ink);font:inherit}
+.adm-bar>a{display:inline-flex;align-items:center;text-decoration:none}
+.adm-bar>a:hover{text-decoration:underline}
+.adm button{cursor:pointer}
+.adm :is(.adm-add,.adm-save){background:var(--brand);border-color:var(--brand);color:var(--on)}
+.adm .adm-remove{border-color:var(--bad);color:var(--bad)}
+.adm-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.adm .adm-scroll table{width:100%;border-collapse:collapse;margin:0}
+.adm caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.adm .adm-scroll :is(th,td){border:0;border-bottom:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;max-width:320px;overflow-wrap:break-word}
+.adm .adm-scroll tbody tr:last-child>*{border-bottom:0}
+.adm .adm-scroll thead th{background:var(--sunk);white-space:nowrap}
+.adm .adm-scroll tbody th{background:none;font-weight:600}
+.adm .adm-scroll .n{text-align:right;white-space:nowrap}
+.adm-empty{margin:16px 0;color:var(--mut)}
+.adm-pages{display:flex;flex-wrap:wrap;gap:16px;align-items:center;margin:12px 0 0;min-height:var(--tap)}
+.adm-list{list-style:none;margin:0 0 20px;padding:0;border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.adm-list li{padding:4px 14px 10px}
+.adm-list li+li{border-top:1px solid var(--line)}
+.adm-list li>a{display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:var(--tap);font-weight:600}
+.adm-end{color:var(--mut);font-weight:400}
+.adm dl{margin:0}
+.adm-list dl{display:flex;flex-wrap:wrap;gap:4px 18px}
+.adm-list dl div{display:flex;gap:6px}
+.adm dt{color:var(--mut)}
+.adm dd{margin:0;overflow-wrap:anywhere}
+.adm-record{border:1px solid var(--line);border-radius:var(--r2);background:var(--card)}
+.adm .adm-record{margin:0 0 16px}
+.adm-record>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;padding:10px 14px}
+.adm-record>div+div{border-top:1px solid var(--line)}
+.adm-record pre{margin:0;font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}
+.adm-line{margin:0 0 16px;max-width:560px}
+.adm-line label{display:block;margin:0 0 4px;font-weight:600}
+.adm-line :is(input,select,textarea){width:100%}
+.adm-line textarea{padding:10px 12px}
+.adm-line p{margin:4px 0 0}
+.adm-line [aria-invalid]{border-color:var(--bad)}
+@media (max-width:720px){.adm-record>div{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media print{.adm :is(.adm-bar,.adm-pages,form button){display:none}.adm-scroll{overflow:visible}}

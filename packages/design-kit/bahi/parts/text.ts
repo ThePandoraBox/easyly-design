@@ -16,7 +16,7 @@ const MARKS: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', 
 
 // For values a person can type that a part puts in unescaped. Data values, FormLine value and placeholder and FormSelect values are escaped by the part: pass those raw.
 export function esc(value: unknown): string {
-  return String(value ?? '').replace(/[&<>"']/g, (c) => MARKS[c]);
+  return String(value ?? '').replace(/[&<>"']/g, (c) => MARKS[c] ?? c);
 }
 
 export function data(values?: Data): string {
