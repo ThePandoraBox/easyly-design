@@ -5,11 +5,11 @@
   "files": [
     {
       "path": "README.md",
-      "sha256": "baffd4e27b8f8b8656b97012beb89942d5e806400795d9b210fe939bc3591e7c"
+      "sha256": "40b699b1300143c12b16c53ec568ff427aa583cc8ff6562257d37feb8a8aaac9"
     },
     {
       "path": "bahi/all.css",
-      "sha256": "cee9dea6cba0b6980bbf35201a05f56d2ecf4e162b19e6365a4b5a04a00fab7b"
+      "sha256": "fe741e5c3c414d4a3910f5eb65cc7fbaa31fda8e8fda3d9a5372bc035356eb4c"
     },
     {
       "path": "bahi/css/base.css",
@@ -41,7 +41,7 @@
     },
     {
       "path": "bahi/css/form-page.css",
-      "sha256": "3a445b438bd820079f30d89e30bd70e45e140bd925affc4b56e96ceeb7285426"
+      "sha256": "02e4c322f88ae950014a21134c65c74368722da55fb60094d6a2dcc3c4e865a4"
     },
     {
       "path": "bahi/css/guide.css",

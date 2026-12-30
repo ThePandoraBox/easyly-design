@@ -12,7 +12,7 @@ The `exports` map in `package.json` lists every path you can import. The parts a
 
 `bahi/` holds the ledger look (design system version 4), one file per part:
 
-- `bahi/tokens.css`: the light and dark values. Load it first. With no `data-theme` on the document root, the values follow the device's light or dark setting on screen; `data-theme="light"` or `"dark"` chooses, on the root or an inner element. The parts' own dark rules and native controls do not follow the device yet.
+- `bahi/tokens.css`: the light and dark values. Load it first. With no `data-theme` on the document root, the values follow the device's light or dark setting on screen; `data-theme="light"` or `"dark"` chooses, on the root or an inner element. The parts' own dark rules and native controls do not follow the device yet, except the link of a `TextLine`.
 - `bahi/css/<part>.css`: the part's stylesheet. `bahi/css/index.css` loads all of them in the order that must be kept.
 - `bahi/all.css`: `tokens.css` and every part in one file, for a page that serves one stylesheet. It replaces the two above.
 - `bahi/parts/<part>.ts`: functions that return a part's markup. `bahi/index.ts` gives all of them.
