@@ -1,11 +1,15 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "0b30f2386874e6daf89d78750770078ca6d3df02cc203275a76befe2c2c40932"
+      "sha256": "782c2830e2dc5faebf5f1d621a3f40c00aac156a2687ed69d6f127e7033a6df8"
+    },
+    {
+      "path": "bahi/all.css",
+      "sha256": "fa3a8357d0a4c0f1410e9197b93328b3158a51077fa88d55324e9dfed4450c8f"
     },
     {
       "path": "bahi/css/base.css",
@@ -36,12 +40,16 @@
       "sha256": "fa0acf3351403a93f2dd605cc48a07800802665391f4472df4d46463b35784cb"
     },
     {
+      "path": "bahi/css/form-page.css",
+      "sha256": "d2bbec6fbf37bb82b2e67f434ee107726bbc91cc40408b451250ce6d9fa42fbc"
+    },
+    {
       "path": "bahi/css/guide.css",
       "sha256": "099b8b154faf6c527cc8d7856f7bba15cf5fdba524aaaac1efc423da68d177f4"
     },
     {
       "path": "bahi/css/index.css",
-      "sha256": "ace57d3172683d6324a776935d9c7faf9b9a0b401cf99da948fe31f849a8178a"
+      "sha256": "5e903a22bf767abbfc521d0f3916bebe72122d6842060034c4134f4fe08a461b"
     },
     {
       "path": "bahi/css/job-button.css",
@@ -109,11 +117,11 @@
     },
     {
       "path": "bahi/index.ts",
-      "sha256": "0415a2284673ac3b08deaa0f7e0c84321bcb880e036b68dca59c5df7e63202b3"
+      "sha256": "63e6c679501641d454d10d74685868c68d839878c10e80532f1466b4d81dab1c"
     },
     {
       "path": "bahi/parts/button.ts",
-      "sha256": "12379f556ea59111446993b5371d69311264445f26d8f987245a2c0aaa64fd44"
+      "sha256": "ff7f549476cfbdad039e8b89a7a740b84497b403760c45e059836f8e42dfa683"
     },
     {
       "path": "bahi/parts/choice.ts",
@@ -125,7 +133,11 @@
     },
     {
       "path": "bahi/parts/form-line.ts",
-      "sha256": "60eee97ce38d7b6418519c19603d9d856185d47b461b332f85a84a179f4773c3"
+      "sha256": "5797a035b62bce11a6578552b1407999dd18e17d9bea377166a0a306b181d2f5"
+    },
+    {
+      "path": "bahi/parts/form-page.ts",
+      "sha256": "91b82db39225346c217aab6844899816d7e3376617a0af8429011570f274939b"
     },
     {
       "path": "bahi/parts/job-button.ts",
@@ -161,7 +173,7 @@
     },
     {
       "path": "bahi/parts/text.ts",
-      "sha256": "fc98f80ca86e681ec72175c24f67b1785d425f7f57c6e9d7b7f3d37b4f45c067"
+      "sha256": "59ac537ee83942fa5d9b11192b510b6dbbca91fc6ff27d99d6397effe34e03f3"
     },
     {
       "path": "bahi/tokens.css",
@@ -189,7 +201,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "1f092969026a469becf6f0f499e9811bd12752fe63786e5ae24cf6018177d3bc"
+      "sha256": "d674715200d929acc6dc6c8d66ef8c8a93a7df51197fefb77005124b0603f79b"
     },
     {
       "path": "parts/admin-fields.ts",

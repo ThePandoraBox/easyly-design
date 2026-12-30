@@ -32,6 +32,7 @@ const MODULES = [
   ['table', 'A plain ruled table.', 'tbl'],
   ['settings', 'Ticks and the settings page.', 'set snav sw crt cht chl tg'],
   ['guide', 'The guided tour and the short message.', 'tour spot tip toast'],
+  ['form-page', 'One form on its own page.', 'fp fp-or fp-err fp-radio'],
   ['kit-view', 'The page that lists the parts.', 'kit kb kg kc swt flow fx mod'],
   ['print', 'The printed papers.', 'doc'],
   ['wire', 'The same parts as a wireframe.', 'wire'],
@@ -176,6 +177,8 @@ const tokens = fs.readFileSync('artifact/tokens.css', 'utf8');
 const dark = tokens.match(/^\[data-theme="dark"\] \{\n([^]*?)\n\}/m);
 if (!dark) throw new Error('no [data-theme="dark"] block found in artifact/tokens.css');
 files['tokens.css'] = `${tokens}@media screen and (prefers-color-scheme: dark) {\n:root:not([data-theme]) {\n${dark[1]}\n}\n}\n`;
+// One file for a page that cannot follow index.css: the values, then every part in its load order.
+files['all.css'] = ['tokens.css', ...MODULES.map(([name]) => `css/${name}.css`)].map((name) => files[name]).join('');
 
 const before = atoms(parse(source)).sort();
 const after = atoms(parse(MODULES.map(([name]) => files[`css/${name}.css`]).join('\n'))).sort();
