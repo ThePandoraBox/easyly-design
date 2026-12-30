@@ -1,11 +1,11 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "782c2830e2dc5faebf5f1d621a3f40c00aac156a2687ed69d6f127e7033a6df8"
+      "sha256": "8b164b3556b5f60ac6a300211350491d66c6e9dbd2ae4ccf1b0d0896e857c6c4"
     },
     {
       "path": "bahi/all.css",
@@ -201,7 +201,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "d674715200d929acc6dc6c8d66ef8c8a93a7df51197fefb77005124b0603f79b"
+      "sha256": "07744ee7c45589e8000e8c85a1a17c6d8bb2722db65ed1b3ca600d65d9e89331"
     },
     {
       "path": "parts/admin-fields.ts",
@@ -249,7 +249,7 @@
     },
     {
       "path": "parts/j3-common.ts",
-      "sha256": "c7d9bd9cdcd4a108f9e60f5acdc1db1f32b6b0d76c409dec9da9d10e566329d2"
+      "sha256": "4f218a9895ab48d894635f7cb164cec2f8088b44b08981bc81557fccdcc5fe19"
     },
     {
       "path": "parts/j3-ledger-paper.ts",
