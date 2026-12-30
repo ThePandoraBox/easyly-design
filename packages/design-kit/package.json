@@ -1,6 +1,6 @@
 {
   "name": "@easyly/design-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -58,6 +58,8 @@
     "./bahi/parts/folded-line.ts": "./bahi/parts/folded-line.ts",
     "./bahi/parts/form-line.ts": "./bahi/parts/form-line.ts",
     "./bahi/parts/form-page.ts": "./bahi/parts/form-page.ts",
+    "./bahi/parts/form-parts.ts": "./bahi/parts/form-parts.ts",
+    "./bahi/parts/handoff-page.ts": "./bahi/parts/handoff-page.ts",
     "./bahi/parts/job-button.ts": "./bahi/parts/job-button.ts",
     "./bahi/parts/khata.ts": "./bahi/parts/khata.ts",
     "./bahi/parts/ledger-line.ts": "./bahi/parts/ledger-line.ts",

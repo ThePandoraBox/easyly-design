@@ -1,15 +1,15 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "d2eb9d2c95edf521904c2cc6d4f351de2c9ff7bfc82fa1eb5d5433f1b5e64260"
+      "sha256": "56b96532d527d9a859b785758ef458d260c59bf4e747e6dd70485a26edf5109a"
     },
     {
       "path": "bahi/all.css",
-      "sha256": "58210c541e3c46bc0190adad8f700b2b96471e11032d943ea017c4b5a2cc658c"
+      "sha256": "65c4cf6d3f5a144d803fb889b0bf6c93ee1fdbe481117312d8f573558d28c91c"
     },
     {
       "path": "bahi/css/base.css",
@@ -41,7 +41,7 @@
     },
     {
       "path": "bahi/css/form-page.css",
-      "sha256": "d2bbec6fbf37bb82b2e67f434ee107726bbc91cc40408b451250ce6d9fa42fbc"
+      "sha256": "3a445b438bd820079f30d89e30bd70e45e140bd925affc4b56e96ceeb7285426"
     },
     {
       "path": "bahi/css/guide.css",
@@ -117,7 +117,7 @@
     },
     {
       "path": "bahi/index.ts",
-      "sha256": "63e6c679501641d454d10d74685868c68d839878c10e80532f1466b4d81dab1c"
+      "sha256": "8b50c0829525594e07a9997250a985d4de8814f123b63513bc4f9248431c9d78"
     },
     {
       "path": "bahi/parts/button.ts",
@@ -138,6 +138,14 @@
     {
       "path": "bahi/parts/form-page.ts",
       "sha256": "91b82db39225346c217aab6844899816d7e3376617a0af8429011570f274939b"
+    },
+    {
+      "path": "bahi/parts/form-parts.ts",
+      "sha256": "29b0fa0a1b6f423f650b401a4de0893a508ed233eb3f0e2bcbbf8e7d2f2efbe6"
+    },
+    {
+      "path": "bahi/parts/handoff-page.ts",
+      "sha256": "10981291cce8db8f2f53d997ea6b802c2e4bed0b7786703092477704f955d4a7"
     },
     {
       "path": "bahi/parts/job-button.ts",
@@ -201,7 +209,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "dd92de0edb02669afc39f6ba86cc11ad9fc2fa1dad9a1f74de32503b6584066d"
+      "sha256": "db7b5cb30201c630f075b61d32dc4e6aa149fb97e8cdc19c095e9bf2ae95ae89"
     },
     {
       "path": "parts/admin-fields.ts",
