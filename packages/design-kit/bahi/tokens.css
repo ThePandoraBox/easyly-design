@@ -117,3 +117,26 @@
   font-weight: 400;
   letter-spacing: 0;
 }
+@media screen and (prefers-color-scheme: dark) {
+:root:not([data-theme]) {
+  --paper: #1c1614;
+  --card: #241d1a;
+  --sunk: #2f2622;
+  --ink: #efe6d9;
+  --mut: #b3a496;
+  --line: #463a33;
+  --cloth: #561817;
+  --act: #a63a33;
+  --on: #fbf6ec;
+  --onmut: #dcb9ad;
+  --katha: #cfa28c;
+  --shade: #3a2e28;
+  --lena: #a6bfe2;
+  --lena-bg: #27313f;
+  --dena: #f09a8b;
+  --dena-bg: #45231e;
+  --wait: #dcb684;
+  --wait-bg: #3a2e1f;
+  --shadow: 0 10px 30px rgba(0,0,0,.5);
+}
+}

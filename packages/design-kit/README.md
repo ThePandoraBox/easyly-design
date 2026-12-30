@@ -12,7 +12,7 @@ The `exports` map in `package.json` lists every path you can import. The parts a
 
 `bahi/` holds the ledger look (design system version 4), one file per part:
 
-- `bahi/tokens.css`: the light and dark values. Load it first.
+- `bahi/tokens.css`: the light and dark values. Load it first. With no `data-theme` on the document root, the values follow the device's light or dark setting on screen; `data-theme="light"` or `"dark"` chooses, on the root or an inner element. The parts' own dark rules and native controls do not follow the device yet.
 - `bahi/css/<part>.css`: the part's stylesheet. `bahi/css/index.css` loads all of them in the order that must be kept.
 - `bahi/all.css`: `tokens.css` and every part in one file, for a page that serves one stylesheet. It replaces the two above.
 - `bahi/parts/<part>.ts`: functions that return a part's markup. `bahi/index.ts` gives all of them.
@@ -22,7 +22,7 @@ The CSS files are made from `artifact/` by `node scripts/bahi.mjs`; edit the art
 `parts/j3-<name>.ts` holds the journey 3 parts, one Lit element `em-j3-<name>` per file: `voucher-dialog`, `voucher-paper`, `ledger`, `ledger-paper`, `accounts`, `accounts-paper`, `bank-tiles` and `banks-settings`. Each takes two properties:
 
 - `data`: what to show, in the type its file gives (`J3LedgerData` for `j3-ledger`). Money, dates and signs arrive as text, ready to show. The part does no maths and no formatting.
-- `wording`: a plain object from key to word. A key it does not hold is drawn as the key. A part's own labels have keys that start with its file name, like `j3-ledger-totals`.
+- `wording`: a plain object from key to word. A key it does not hold is drawn as the key. Of a particulars line's `params`, only the values of `kind` and `mode` are looked up; every other value is drawn as given. A part's own labels have keys that start with its file name, like `j3-ledger-totals`.
 
 They only show: they raise no events and hold no form fields. They draw unstyled unless the four `kit/` stylesheets are loaded and a parent element has the class `em`.
 
@@ -57,4 +57,4 @@ What a consumer must know:
 - Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
-`contract/0.5.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
+`contract/0.6.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.

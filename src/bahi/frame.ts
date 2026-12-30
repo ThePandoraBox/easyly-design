@@ -1,4 +1,4 @@
-import { LitElement, html, unsafeCSS } from 'lit';
+import { LitElement, html, nothing, unsafeCSS } from 'lit';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
 import tokens from '../../packages/design-kit/bahi/tokens.css?inline';
 import styles from '../../packages/design-kit/bahi/css/index.css?inline';
@@ -9,7 +9,7 @@ const plain = '__vitest_browser__' in globalThis ? '.em,.em *,.em *::before,.em 
 // One part of the ledger look, drawn in a shadow root: its stylesheet and that of the sample kit use the same class names, so neither may reach the other.
 export class BahiFrame extends LitElement {
   static properties = { body: { type: String }, theme: { type: String }, height: { type: String } };
-  static styles = unsafeCSS((tokens + styles + plain).replaceAll(':root', ':host'));
+  static styles = unsafeCSS((tokens + styles + plain).replaceAll(':root:not([data-theme])', ':host(:not([data-theme]))').replaceAll(':root', ':host'));
 
   declare body: string;
   declare theme: string;
@@ -24,7 +24,7 @@ export class BahiFrame extends LitElement {
 
   // HARDCODED: the frame's padding 14px 16px and zero minimum height; source: this story frame's own choice, seen in the bahi-* snapshots.
   protected render() {
-    return html`<div class="em" data-theme=${this.theme} lang="hi" style="min-height:0;padding:14px 16px;height:${this.height}">${unsafeHTML(this.body)}</div>`;
+    return html`<div class="em" data-theme=${this.theme || nothing} lang="hi" style="min-height:0;padding:14px 16px;height:${this.height}">${unsafeHTML(this.body)}</div>`;
   }
 }
 

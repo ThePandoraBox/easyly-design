@@ -1,15 +1,15 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "56b96532d527d9a859b785758ef458d260c59bf4e747e6dd70485a26edf5109a"
+      "sha256": "baffd4e27b8f8b8656b97012beb89942d5e806400795d9b210fe939bc3591e7c"
     },
     {
       "path": "bahi/all.css",
-      "sha256": "65c4cf6d3f5a144d803fb889b0bf6c93ee1fdbe481117312d8f573558d28c91c"
+      "sha256": "cee9dea6cba0b6980bbf35201a05f56d2ecf4e162b19e6365a4b5a04a00fab7b"
     },
     {
       "path": "bahi/css/base.css",
@@ -185,7 +185,7 @@
     },
     {
       "path": "bahi/tokens.css",
-      "sha256": "09348efe5f8fca6cefada30574225e12d929a4f130f1b6057b07820ed2cfb620"
+      "sha256": "8d4111798f7cc7d866e64f70b657d6b61e2af431667e2c13f62bf263f233dd30"
     },
     {
       "path": "kit/admin-data.css",
@@ -209,7 +209,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "db7b5cb30201c630f075b61d32dc4e6aa149fb97e8cdc19c095e9bf2ae95ae89"
+      "sha256": "b37eeb5a7a4ac6f39e54f8230001258893941ecf504f2368cbda68a9ace97641"
     },
     {
       "path": "parts/admin-fields.ts",
@@ -257,7 +257,7 @@
     },
     {
       "path": "parts/j3-common.ts",
-      "sha256": "c7d9bd9cdcd4a108f9e60f5acdc1db1f32b6b0d76c409dec9da9d10e566329d2"
+      "sha256": "4f218a9895ab48d894635f7cb164cec2f8088b44b08981bc81557fccdcc5fe19"
     },
     {
       "path": "parts/j3-ledger-paper.ts",
