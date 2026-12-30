@@ -6,6 +6,7 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 
 - `src/screens/<id>.stories.ts` is one story file per kit screen: `title: 'Screens/<id>'`, one export `Default`, a `play` function with `expect`.
 - `packages/design-kit/` is the package `@easyly/design-kit`: the files of `src/kit` and `src/parts` live there, and those two paths are symlinks into it. A changed file there takes a new sha256 in its `contract/<version>/manifest.json`.
+- `packages/design-kit/worker/` and `exports.json` are the library `design-kit`, which serves the two v0.1.2 design files. `worker/design-files.mjs` is made by `node scripts/design-files.mjs` and never edited by hand.
 - `packages/design-kit/bahi/` is the ledger look, one file per part. Its `css/`, `tokens.css` and `all.css` are made from `artifact/` by `node scripts/bahi.mjs` and never edited by hand; a part that `artifact/components/bundle.js` draws must draw the same markup in `parts/`. The one-form page (`parts/form-page.ts`) has no counterpart there; its CSS is the `form-page` module of `artifact/components/bundle.css`, and a later design export must keep that block.
 - `src/paper-table/` holds two stories of a paper table with long made-up figures and words, from `src/fixtures/paper-table.sample.ts`.
 - `src/bahi/` holds one story per ledger part, drawn in a shadow root (`frame.ts`) in both themes (`form-page` in light only: a document holds one `main`), and `cases.ts`, the arguments the markup check uses.
@@ -18,7 +19,7 @@ Guidance for an agent or a person working in easyly-design: Easyly's design libr
 - `src/kit/` holds the kit's stylesheets (`tokens.css` is interim; DSN2 replaces it) and `fonts.css`, which names Noto Sans Devanagari and Gurmukhi (SIL OFL-1.1) by family; the fonts are installed on the runner by `scripts/fonts.mjs` and are never committed.
 - `.storybook/preview.ts` switches the accessibility test to `error` for every story. A story file never changes it.
 - `snapshots/` holds the committed screenshots `<storyId>__<view>.png`, view `desktop`, `phone` or `print`. They are made on the CI runner only.
-- `scripts/` holds `fonts.mjs` (the runner font install), `shots.ts` (the screenshots; in the phone view it also fails on a `.doc` or `.tbl` table that splits a figure or word or runs it out of its cell), `kinds.mjs` (the test-kinds count), `canary.mjs` (the breakage proof), `bahi.mjs` (the split of the artifact and its check) and `kit-install.mjs` (a clean consumer install of the package).
+- `scripts/` holds `fonts.mjs` (the runner font install), `shots.ts` (the screenshots; in the phone view it also fails on a `.doc` or `.tbl` table that splits a figure or word or runs it out of its cell), `kinds.mjs` (the test-kinds count), `canary.mjs` (the breakage proof), `bahi.mjs` (the split of the artifact and its check), `design-files.mjs` (the generator and check of the library's two files) and `kit-install.mjs` (a clean consumer install of the package).
 - `.github/workflows/pr.yml` is the pull-request check. The commands below are the ones it runs.
 
 ## Commands
@@ -28,6 +29,7 @@ Run from the repository root, in this order:
 - Install: `pnpm install --frozen-lockfile --ignore-scripts`, then once `pnpm exec playwright install chromium` for the browser
 - Fonts (downloads the two pinned Noto fonts into the user font folder, checks sha256 and licence text): `pnpm run fonts`
 - Bahi (the ledger look's files match `artifact/`): `pnpm run bahi`. After a new artifact export run `node scripts/bahi.mjs`, then update the manifest
+- Design files (the library `design-kit` answers the v0.1.2 bytes): `pnpm run design-files`
 - Build: `pnpm run build`
 - Test (interaction and accessibility, every story): `pnpm run test`
 - Screenshots (compare with `snapshots/`, after the build): `pnpm run screenshots`

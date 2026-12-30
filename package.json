@@ -13,7 +13,8 @@
     "fonts": "node scripts/fonts.mjs",
     "kinds": "node scripts/kinds.mjs",
     "bahi": "node scripts/bahi.mjs --check",
-    "canary": "node scripts/canary.mjs"
+    "canary": "node scripts/canary.mjs",
+    "design-files": "node scripts/design-files.mjs --check"
   },
   "devDependencies": {
     "@playwright/test": "^1.66.0",

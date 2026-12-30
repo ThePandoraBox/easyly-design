@@ -44,6 +44,13 @@ They only show: they raise no events and hold no form fields. They draw unstyled
 - A link not drawn stops nobody. The server that takes a post checks who sends it, its one-time value, the row's version and every value again, and takes only the fields that are `writable`.
 - Every string is escaped here: pass them raw. An address that is not a path of your own site throws.
 
+`worker/entry.mjs` is the library `design-kit` for a composed Worker, and `exports.json` says what it asks for. It serves two public files, byte for byte as tag v0.1.2 has them, with `content-type: text/css; charset=utf-8` and `cache-control: public, max-age=300`:
+
+- `/design/v0.1.2/tokens.css`
+- `/design/v0.1.2/components/bundle.css`
+
+It needs no binding, secret or sign-in. `worker/design-files.mjs` holds the two texts and is made by `node scripts/design-files.mjs`; do not edit it.
+
 What a consumer must know:
 
 - Type checking the parts needs `allowImportingTsExtensions` on and `noImplicitOverride` off.
@@ -55,4 +62,4 @@ What a consumer must know:
 - Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
-`contract/0.4.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
+`contract/0.5.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.

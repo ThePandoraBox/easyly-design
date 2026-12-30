@@ -1,6 +1,6 @@
 {
   "name": "@easyly/design-kit",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "exports": {
@@ -66,7 +66,9 @@
     "./bahi/parts/pair.ts": "./bahi/parts/pair.ts",
     "./bahi/parts/popup.ts": "./bahi/parts/popup.ts",
     "./bahi/parts/status.ts": "./bahi/parts/status.ts",
-    "./bahi/parts/text.ts": "./bahi/parts/text.ts"
+    "./bahi/parts/text.ts": "./bahi/parts/text.ts",
+    "./worker/entry.mjs": "./worker/entry.mjs",
+    "./exports.json": "./exports.json"
   },
   "peerDependencies": {
     "lit": "^3.3.3"
