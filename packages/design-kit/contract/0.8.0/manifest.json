@@ -1,15 +1,15 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.6.0",
+  "version": "0.8.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "bf8caee59f8546cdf8ec19c5fe96709cfbf2f9b6d456c405e12441468f08b044"
+      "sha256": "bc526b6d634fffb96fc253b3b9ea12001bda775940b3a5081123a2ad9e9b3747"
     },
     {
       "path": "bahi/all.css",
-      "sha256": "ed0b26ab415e31d3f6b56e86dc07c6146b6f4cd1903d72af6b818cf79356a3d9"
+      "sha256": "1ed89c174e6ea52eebee46868e394515c6a64178d8111bde6cd9688423629fd2"
     },
     {
       "path": "bahi/css/base.css",
@@ -41,7 +41,7 @@
     },
     {
       "path": "bahi/css/form-page.css",
-      "sha256": "d2bbec6fbf37bb82b2e67f434ee107726bbc91cc40408b451250ce6d9fa42fbc"
+      "sha256": "fd832a8b07f4d2e3f9067e7a09ae79c3636edc3571845fbded44a1313cd49c63"
     },
     {
       "path": "bahi/css/guide.css",
@@ -117,7 +117,7 @@
     },
     {
       "path": "bahi/index.ts",
-      "sha256": "63e6c679501641d454d10d74685868c68d839878c10e80532f1466b4d81dab1c"
+      "sha256": "8b50c0829525594e07a9997250a985d4de8814f123b63513bc4f9248431c9d78"
     },
     {
       "path": "bahi/parts/button.ts",
@@ -138,6 +138,14 @@
     {
       "path": "bahi/parts/form-page.ts",
       "sha256": "91b82db39225346c217aab6844899816d7e3376617a0af8429011570f274939b"
+    },
+    {
+      "path": "bahi/parts/form-parts.ts",
+      "sha256": "29b0fa0a1b6f423f650b401a4de0893a508ed233eb3f0e2bcbbf8e7d2f2efbe6"
+    },
+    {
+      "path": "bahi/parts/handoff-page.ts",
+      "sha256": "10981291cce8db8f2f53d997ea6b802c2e4bed0b7786703092477704f955d4a7"
     },
     {
       "path": "bahi/parts/job-button.ts",
@@ -180,6 +188,10 @@
       "sha256": "8d4111798f7cc7d866e64f70b657d6b61e2af431667e2c13f62bf263f233dd30"
     },
     {
+      "path": "exports.json",
+      "sha256": "c44a25c8bcbea300ca458e392b5986476376bc30d233a98072135c3a10948d62"
+    },
+    {
       "path": "kit/admin-data.css",
       "sha256": "a0eec8b53d81112fe042d1114f4b0ccb9ea19aaf882a53a4229feec7ee60c50d"
     },
@@ -201,7 +213,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "07744ee7c45589e8000e8c85a1a17c6d8bb2722db65ed1b3ca600d65d9e89331"
+      "sha256": "3e67984f8a74d094456fc75a438ed728b11da4ccede8c8e3ba18075764ac392b"
     },
     {
       "path": "parts/admin-fields.ts",
@@ -266,6 +278,14 @@
     {
       "path": "parts/j3-voucher-paper.ts",
       "sha256": "0ea752f1124d455a22d1adc06f6af83aa29f282629982eb726b3491266498ff9"
+    },
+    {
+      "path": "worker/design-files.mjs",
+      "sha256": "4701ca8482643173dabaf2cbe73acf845a7614cc69bd9dbf820b61a3e2f63d44"
+    },
+    {
+      "path": "worker/entry.mjs",
+      "sha256": "4ec8447b9523e1f306a21e7446cd969f6713e6c169f0816b12dd99ec97fbb8ac"
     }
   ]
 }

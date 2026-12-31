@@ -58,6 +58,7 @@ const brokenTokens = (page: Page) =>
 
 // The computed value of each part with a dark rule of its own, in the shadow root of the one frame: [selector, pseudo-element, property].
 const PARTS: [string, string, string][] = [
+  ['.tl a', '', 'color'],
   ['.lnk', '', 'color'],
   ['.more u', '', 'color'],
   ['.rbtn.go', '', 'color'],

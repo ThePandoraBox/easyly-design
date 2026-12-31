@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "library": "design-kit",
+  "entry": "worker/entry.mjs",
+  "access": [
+    {
+      "id": "design-kit.tokens",
+      "method": "GET",
+      "path": "/design/v0.1.2/tokens.css",
+      "access": "public",
+      "reason": "A stylesheet of the look, needed by a page before anyone signs in."
+    },
+    {
+      "id": "design-kit.bundle",
+      "method": "GET",
+      "path": "/design/v0.1.2/components/bundle.css",
+      "access": "public",
+      "reason": "A stylesheet of the components, needed by a page before anyone signs in."
+    }
+  ],
+  "roles": {},
+  "commands": [],
+  "bindings": [],
+  "crons": [],
+  "queues": [],
+  "secrets": [],
+  "vars": [],
+  "uses": [],
+  "inlined": [],
+  "provides": [],
+  "requires": [],
+  "assets": []
+}

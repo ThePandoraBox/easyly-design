@@ -2,7 +2,7 @@
 import type { Meta, StoryObj } from '@storybook/web-components-vite';
 import { html } from 'lit';
 import { expect } from 'storybook/test';
-import { FoldedLine, FormLine, FormSelect, Khata, LinkButton, Status } from '../../packages/design-kit/bahi/index.ts';
+import { FoldedLine, FormLine, FormSelect, Khata, LinkButton, Status, TextLine } from '../../packages/design-kit/bahi/index.ts';
 import { drawn } from './frame.ts';
 
 type Args = { body: string };
@@ -37,11 +37,12 @@ export const Parts: StoryObj<Args> = {
       Khata({ t: 'आया', rows: [{ n: 'गेहूँ', a: '₹ 500' }], f: '₹ 500' }, { t: 'गया', rows: [{ n: 'भाड़ा', a: '₹ 120' }], f: '₹ 120' }),
       FormLine('नाम', 'naam', 'गेहूँ'),
       FormSelect('किस्म', 'kism', 'a', [['a', 'पहली'], ['b', 'दूसरी']]),
+      TextLine([{ link: 'पूरा हिसाब', href: '/khata' }]),
     ].join(''),
   },
   play: async ({ canvasElement }) => {
     const root = await drawn(canvasElement);
-    for (const part of ['.lnk', '.more u', '.rbtn.go', '.snav button.on', '.tg.on', '.msgs', '.solo', '.khata', 'input', 'select']) await expect(root.querySelector(part)).not.toBeNull();
+    for (const part of ['.lnk', '.more u', '.rbtn.go', '.snav button.on', '.tg.on', '.msgs', '.solo', '.khata', 'input', 'select', '.tl a']) await expect(root.querySelector(part)).not.toBeNull();
     await expect(root.querySelector('[data-theme]')).toBeNull();
   },
 };

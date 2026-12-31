@@ -32,7 +32,7 @@ const MODULES = [
   ['table', 'A plain ruled table.', 'tbl'],
   ['settings', 'Ticks and the settings page.', 'set snav sw crt cht chl tg'],
   ['guide', 'The guided tour and the short message.', 'tour spot tip toast'],
-  ['form-page', 'One form on its own page.', 'fp fp-or fp-err fp-radio'],
+  ['form-page', 'One form on its own page.', 'fp fp-or fp-err fp-radio tl'],
   ['kit-view', 'The page that lists the parts.', 'kit kb kg kc swt flow fx mod'],
   ['print', 'The printed papers.', 'doc'],
   ['wire', 'The same parts as a wireframe.', 'wire'],
