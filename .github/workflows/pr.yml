@@ -65,6 +65,9 @@ jobs:
         if: ${{ !cancelled() }}
         run: pnpm run kinds
 
+      - name: Design files
+        run: pnpm run design-files
+
       # A clean consumer installs packages/design-kit from this commit and resolves every export.
       - name: Kit install
         run: node scripts/kit-install.mjs "$PWD"
