@@ -294,6 +294,18 @@ body:has(>.em.fp){margin:0}
 .fp-err{display:flex;align-items:flex-start;gap:7px}
 .fp-radio{display:flex;align-items:center;gap:8px;min-height:var(--tap)}
 .fp-radio input{width:18px;height:18px;accent-color:var(--act)}
+.tl{margin:0}
+.tl a{color:var(--act);text-decoration:underline;text-underline-offset:3px}
+@media screen{
+  [data-theme=dark] .tl a{color:var(--dena)}
+}
+@media screen and (prefers-color-scheme:dark){
+  :root:not([data-theme]) .tl a{color:var(--dena)}
+}
+.fp fieldset{display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;padding:0;border:0}
+.fp legend{padding:0;margin-bottom:8px;font-weight:700}
+.fp ul{margin:8px 0;padding-left:20px}
+.fp li{margin:4px 0}
 
 /* MODULE print: the two papers (farmer sale slip, trader tax invoice) and the party ledger. */
 .doc{background:#fff;color:#111;border:1px solid #cfc7b4;border-radius:6px;padding:16px 18px;font:400 12.5px/1.4 var(--f);max-width:640px;margin:0 auto}
