@@ -1,11 +1,11 @@
 {
   "package": "@easyly/design-kit",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "sourceRepository": "ThePandoraBox/easyly-design",
   "files": [
     {
       "path": "README.md",
-      "sha256": "6dc4a54fc6aea014f73c6333e64d7907ff4ca0427a50e0b090733424f751a948"
+      "sha256": "ea348080ae576d17effeb4b9c9fee4d833e56da0ec3b2a554efac74d72502e7e"
     },
     {
       "path": "bahi/all.css",
@@ -180,6 +180,10 @@
       "sha256": "8d4111798f7cc7d866e64f70b657d6b61e2af431667e2c13f62bf263f233dd30"
     },
     {
+      "path": "exports.json",
+      "sha256": "c44a25c8bcbea300ca458e392b5986476376bc30d233a98072135c3a10948d62"
+    },
+    {
       "path": "kit/admin-data.css",
       "sha256": "a0eec8b53d81112fe042d1114f4b0ccb9ea19aaf882a53a4229feec7ee60c50d"
     },
@@ -201,7 +205,7 @@
     },
     {
       "path": "package.json",
-      "sha256": "d674715200d929acc6dc6c8d66ef8c8a93a7df51197fefb77005124b0603f79b"
+      "sha256": "781faf9374d05788b0d22ef9bedd124170d446915dc37cc427cf8bcaec3fde64"
     },
     {
       "path": "parts/admin-fields.ts",
@@ -266,6 +270,14 @@
     {
       "path": "parts/j3-voucher-paper.ts",
       "sha256": "0ea752f1124d455a22d1adc06f6af83aa29f282629982eb726b3491266498ff9"
+    },
+    {
+      "path": "worker/design-files.mjs",
+      "sha256": "4701ca8482643173dabaf2cbe73acf845a7614cc69bd9dbf820b61a3e2f63d44"
+    },
+    {
+      "path": "worker/entry.mjs",
+      "sha256": "4ec8447b9523e1f306a21e7446cd969f6713e6c169f0816b12dd99ec97fbb8ac"
     }
   ]
 }
