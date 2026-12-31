@@ -296,12 +296,7 @@ body:has(>.em.fp){margin:0}
 .fp-radio input{width:18px;height:18px;accent-color:var(--act)}
 .tl{margin:0}
 .tl a{color:var(--act);text-decoration:underline;text-underline-offset:3px}
-@media screen{
-  [data-theme=dark] .tl a{color:var(--dena)}
-}
-@media screen and (prefers-color-scheme:dark){
-  :root:not([data-theme]) .tl a{color:var(--dena)}
-}
+[data-theme=dark] .tl a{color:var(--dena)}
 .fp fieldset{display:flex;flex-direction:column;gap:12px;min-width:0;margin:0;padding:0;border:0}
 .fp legend{padding:0;margin-bottom:8px;font-weight:700}
 .fp ul{margin:8px 0;padding-left:20px}

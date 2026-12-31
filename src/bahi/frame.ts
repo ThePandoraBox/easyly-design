@@ -9,7 +9,7 @@ const plain = '__vitest_browser__' in globalThis ? '.em,.em *,.em *::before,.em 
 // One part of the ledger look, drawn in a shadow root: its stylesheet and that of the sample kit use the same class names, so neither may reach the other.
 export class BahiFrame extends LitElement {
   static properties = { body: { type: String }, theme: { type: String }, height: { type: String } };
-  static styles = unsafeCSS((tokens + styles + plain).replaceAll(':root:not([data-theme])', ':host(:not([data-theme]))').replaceAll(':root', ':host'));
+  static styles = unsafeCSS((tokens + styles + plain).replaceAll(':root:where(:not([data-theme]))', ':host(:where(:not([data-theme])))').replaceAll(':root:not([data-theme])', ':host(:not([data-theme]))').replaceAll(':root', ':host'));
 
   declare body: string;
   declare theme: string;

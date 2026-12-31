@@ -29,7 +29,13 @@
   .crt.h{display:none}
 }
 [data-theme=dark] .snav button.on{color:var(--dena)}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .snav button.on:where(:not([data-theme],[data-theme] *)){color:var(--dena)}
+}
 [data-theme=dark] .tg.on::after{color:var(--dena)}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .tg.on:where(:not([data-theme],[data-theme] *))::after{color:var(--dena)}
+}
 .chl{padding:2px 0;border-bottom:1px solid var(--line)}
 .tg,.tg.on{width:24px;height:24px;border:1.5px solid var(--ink)!important;border-radius:var(--r2);background:none;margin:8px 4px}
 .tg::after,.tg.on::after{left:0;top:0;width:100%;height:100%;background:none;box-shadow:none;border-radius:0}

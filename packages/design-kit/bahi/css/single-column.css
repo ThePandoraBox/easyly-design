@@ -19,6 +19,9 @@
 }
 .solo{background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 3px),rgba(90,55,35,.09) calc(12.5% - 1px),rgba(255,255,255,.20) 12.5%)}
 [data-theme=dark] .solo{background-image:none}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .solo:where(:not([data-theme],[data-theme] *)){background-image:none}
+}
 .h5{font:400 calc(19px*var(--fs))/1.25 var(--t)}
 .solo{padding:12px 16px 20px}
 .solo>div{gap:10px}

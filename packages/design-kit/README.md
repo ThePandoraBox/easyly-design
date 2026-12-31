@@ -12,7 +12,7 @@ The `exports` map in `package.json` lists every path you can import. The parts a
 
 `bahi/` holds the ledger look (design system version 4), one file per part:
 
-- `bahi/tokens.css`: the light and dark values. Load it first. With no `data-theme` on the document root, the values follow the device's light or dark setting on screen; `data-theme="light"` or `"dark"` chooses, on the root or an inner element. The parts' own dark rules and native controls do not follow the device yet, except the link of a `TextLine`.
+- `bahi/tokens.css`: the light and dark values. Load it first. With no `data-theme` on the document root, the values follow the device's light or dark setting on screen; `data-theme="light"` or `"dark"` chooses, on the root or an inner element. The parts' own dark rules and native controls (`color-scheme`, set by `css/base.css`) follow in the same way; print does not take the device's dark. In your own shadow root, replace `:root:where(:not([data-theme]))` with `:host(:where(:not([data-theme])))`, then `:root` with `:host`; to stop the device choosing there, set `data-theme` on the shadow host as well as on the element that holds the parts.
 - `bahi/css/<part>.css`: the part's stylesheet. `bahi/css/index.css` loads all of them in the order that must be kept.
 - `bahi/all.css`: `tokens.css` and every part in one file, for a page that serves one stylesheet. It replaces the two above.
 - `bahi/parts/<part>.ts`: functions that return a part's markup. `bahi/index.ts` gives all of them.
@@ -64,4 +64,4 @@ What a consumer must know:
 - Up to 640px wide on screen, `kit/base.css` draws each row of a `.tbl` table of four or more columns as a grid. Every row needs one cell per column: a `colspan` is ignored there.
 - `kit/fonts.css` holds no font. Supply Noto Sans Devanagari and Noto Sans Gurmukhi yourself.
 
-`contract/0.7.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.
+`contract/0.8.0/manifest.json` lists every other file of this folder by its path in the folder, with its sha256. After a change to any file here, update its entry last.

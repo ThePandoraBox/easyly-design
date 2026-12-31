@@ -15,3 +15,6 @@
 .btn kbd{display:none}
 .lnk{color:var(--act)}
 [data-theme=dark] .lnk{color:var(--dena)}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .lnk:where(:not([data-theme],[data-theme] *)){color:var(--dena)}
+}

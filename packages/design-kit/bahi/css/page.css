@@ -42,6 +42,9 @@
 .msgs>*{flex:none}
 .msgs{background-image:repeating-linear-gradient(90deg,transparent 0 calc(12.5% - 3px),rgba(90,55,35,.09) calc(12.5% - 1px),rgba(255,255,255,.20) 12.5%)}
 [data-theme=dark] .msgs,.em[data-theme=dark] .msgs{background-image:none}
+@media screen and (prefers-color-scheme: dark){
+  :root:where(:not([data-theme])) .msgs:where(:not([data-theme],[data-theme] *)),:root:where(:not([data-theme])) .em .msgs:where(:not([data-theme],[data-theme] *)){background-image:none}
+}
 .msgs .khata,.msgs .bub .khata{background-image:none}
 .le small{font-size:calc(12.5px*var(--fs))}
 .le,.rate{border-bottom:1px solid var(--line);padding:5px 0;font-size:calc(14px*var(--fs))}

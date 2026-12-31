@@ -101,6 +101,42 @@ function home(selector) {
   return owner.get(name);
 }
 
+// A part's own dark rule, made again for a device set to dark with no data-theme chosen. The guards sit in :where(), so the weight stays that of the source rule.
+const DARK = '[data-theme=dark]';
+const DEVICE = '@media screen and (prefers-color-scheme: dark){';
+const ROOT = ':root:where(:not([data-theme]))';
+const UNDER = ':where(:not([data-theme],[data-theme] *))';
+const SCHEME = `[data-theme=light]{color-scheme:light}\n${DARK}{color-scheme:dark}\n${DEVICE}\n  ${ROOT}{color-scheme:dark}\n}\n`;
+
+function onDevice(selector) {
+  const rest = selector.replace(/(^|\s)\[data-theme=dark\]\s+(?=[^\s>+~])/, '$1');
+  // Left alone above, the attribute is dropped only from a compound that keeps something else.
+  const bare = rest !== selector ? rest : selector.replace(/(?<=[^\s>+~])\[data-theme=dark\]|\[data-theme=dark\](?=[^\s>+~])/, '');
+  if (bare === selector || /data-theme/i.test(bare)) throw new Error('unknown data-theme selector: ' + selector);
+  const [, last, pseudo] = bare.match(/^(.*?)((?:::[\w-]+|:(?:before|after|first-line|first-letter))*)$/);
+  return `${ROOT} ${last}${UNDER}${pseudo}`;
+}
+
+// Stops on a data-theme selector this script cannot make a device rule from, before anything is written.
+function known(rules, inside = false) {
+  for (const rule of rules) {
+    if (rule.rules) known(rule.rules, true);
+    else if (!rule.head.startsWith('@')) {
+      for (const s of selectors(rule.head).filter((x) => /data-theme/i.test(x))) {
+        const at = s.indexOf(DARK);
+        const open = s.slice(0, at).split('(').length - s.slice(0, at).split(')').length;
+        if (inside || at < 0 || open) throw new Error('unknown data-theme selector: ' + s);
+        onDevice(s);
+      }
+    }
+  }
+}
+
+function device(rule) {
+  const dark = rule.rules ? [] : selectors(rule.head).filter((s) => s.includes(DARK));
+  return dark.length ? [`${DEVICE}\n  ${dark.map(onDevice).join(',')}{${rule.body}}\n}`] : [];
+}
+
 // Puts each rule, cut by selector where parts share it, in the list of the part that owns it.
 function share(rules, wrap, into) {
   for (const rule of rules) {
@@ -124,8 +160,11 @@ const print = (rule, pad = '') => (rule.rules ? `${pad}${rule.head}{\n${rule.rul
 
 export function build(source) {
   const lists = new Map(MODULES.map(([name]) => [name, []]));
-  share(parse(source), '', (name, wrap, rule) => lists.get(name).push({ wrap, rule }));
+  const rules = parse(source);
+  known(rules);
+  share(rules, '', (name, wrap, rule) => lists.get(name).push({ wrap, rule }));
   const files = {};
+  const added = []; // the text no artifact rule has: the device rules and color-scheme
   for (const [name, says] of MODULES) {
     const list = lists.get(name);
     if (!list.length) throw new Error('the part ' + name + ' owns no rule');
@@ -133,13 +172,21 @@ export function build(source) {
     for (let i = 0; i < list.length; ) {
       const { wrap } = list[i];
       const run = [];
-      for (; i < list.length && list[i].wrap === wrap; i++) run.push(print(list[i].rule, wrap ? '  ' : ''));
+      for (; i < list.length && list[i].wrap === wrap; i++) {
+        const copies = device(list[i].rule);
+        added.push(...copies.map((c) => c + '\n'));
+        run.push(print(list[i].rule, wrap ? '  ' : ''), ...copies);
+      }
       text += wrap ? `${wrap}{\n${run.join('\n')}\n}\n` : run.join('\n') + '\n';
+    }
+    if (name === 'base') {
+      text += SCHEME;
+      added.push(SCHEME);
     }
     files[`css/${name}.css`] = text;
   }
   files['css/index.css'] = '/* Every part, in load order. Load tokens.css first. Made by scripts/bahi.mjs. */\n' + MODULES.map(([name]) => `@import "./${name}.css";`).join('\n') + '\n';
-  return files;
+  return { files, added };
 }
 
 // Every (media, selector, body) of a stylesheet, so nothing can be lost or added by the split.
@@ -171,7 +218,7 @@ async function checkMarkup() {
 // HARDCODED: exit code 1 below means the split or the check failed; source: the Node.js process.exit convention.
 const check = process.argv.includes('--check');
 const source = fs.readFileSync(SOURCE, 'utf8');
-const files = build(source);
+const { files, added } = build(source);
 const tokens = fs.readFileSync('artifact/tokens.css', 'utf8');
 // A root with no data-theme follows the device; its dark values are the text of the artifact's own dark block.
 const dark = tokens.match(/^\[data-theme="dark"\] \{\n([^]*?)\n\}/m);
@@ -181,7 +228,8 @@ files['tokens.css'] = `${tokens}@media screen and (prefers-color-scheme: dark) {
 files['all.css'] = ['tokens.css', ...MODULES.map(([name]) => `css/${name}.css`)].map((name) => files[name]).join('');
 
 const before = atoms(parse(source)).sort();
-const after = atoms(parse(MODULES.map(([name]) => files[`css/${name}.css`]).join('\n'))).sort();
+const split = added.reduce((text, extra) => text.replace(extra, ''), MODULES.map(([name]) => files[`css/${name}.css`]).join('\n'));
+const after = atoms(parse(split)).sort();
 if (before.join('\n') !== after.join('\n')) {
   console.error('FAIL the split lost or added a rule');
   process.exit(1);
