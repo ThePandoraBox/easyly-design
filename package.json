@@ -30,5 +30,10 @@
     "vite": "^7",
     "vitest": "^4",
     "wrangler": "4.174.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "miniflare>ws": "8.23.4"
+    }
   }
 }
