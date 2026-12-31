@@ -7,6 +7,7 @@ const desktop = devices['Desktop Chrome'].viewport;
 export default defineConfig({
   testDir: 'scripts',
   testMatch: 'shots.ts',
+  workers: 2,
   snapshotPathTemplate: 'snapshots/{arg}__{projectName}{ext}',
   reporter: 'list',
   expect: { toHaveScreenshot: { animations: 'disabled', caret: 'hide' } },
